@@ -180,9 +180,46 @@ Corollary~\ref{cor:relative-growing} gives relative profile balance,
 uniformly over all patterns, whenever $k=o(N^{1/4})$.
 \end{theorem}
 
-The $\Theta_k$ conclusion is a fixed-$k$ statement about the extremal
-minimum; the two growing-pattern assertions concern this one family, and
-the imported lower bound is not uniform in $k$.
+The $\Theta_k$ conclusion is a fixed-$k$ additive statement about the
+extremal minimum; the two growing-pattern assertions concern this one
+family.  The additive constants in \cite[Theorem~7]{BLL} depend on $k$.
+Relative discrepancy is nevertheless monotone, so the $k=4$ lower bound
+already supplies a uniform relative obstruction.
+
+\begin{lemma}[relative monotonicity]\label{lem:relative-mono}
+For $\pi\in\Ssym_N$ and $1\leq r\leq k\leq N$,
+\[
+ \frac{r!\,\delta_{\pi,r}}{\binom Nr}
+ \leq
+ \frac{k!\,\delta_{\pi,k}}{\binom Nk}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mu_k(\tau)=\#_\tau(\pi)/\binom Nk$.  A uniform $r$-subset of a
+uniform $k$-subset is a uniform $r$-subset, so
+$\mu_r(\sigma)=\sum_\tau\mu_k(\tau)K(\tau,\sigma)$, where
+$K(\tau,\sigma)$ is the probability that a random $r$-subset of $[k]$
+induces $\sigma$ in $\tau$.  The same kernel sends the uniform measure
+on $\Ssym_k$ to the uniform measure on $\Ssym_r$, and
+$\sum_\tau K(\tau,\sigma)=k!/r!$.  Therefore
+\[
+ \bigl|r!\mu_r(\sigma)-1\bigr|
+ =\Bigl|r!\sum_\tau\bigl(\mu_k(\tau)-k!^{-1}\bigr)K(\tau,\sigma)\Bigr|
+ \leq r!\frac{\delta_{\pi,k}}{\binom Nk}\sum_\tau K(\tau,\sigma)
+ =\frac{k!\,\delta_{\pi,k}}{\binom Nk}.
+\]
+\end{proof}
+
+Consequently, for every $4\leq k\leq N$,
+\[
+ \frac{k!\,\delta_k(N)}{\binom Nk}
+ \geq
+ \frac{24\,\delta_4(N)}{\binom N4}
+ =\Omega(N^{-1}),
+\]
+with an absolute implied constant.  This does not make the additive
+$\Omega_k(N^{k-1})$ constants independent of $k$.
 
 The proof separates four mechanisms.  Independent jitter replaces a
 coarse collision union bound and preserves cubic dependence on $k$.
@@ -921,10 +958,11 @@ Moreover, with ${\rm B}_j$ the $j$th Bell number,
  \leq\frac{2^j{\rm B}_j^2}{j!}\rho^{d/2}A^{j-d/2}.
 \]
 Consequently, for fixed $k$, bounded $\rho$, and $s=O(\sqrt A)$,
+with implied constants depending on $k$ and those bounds,
 \[
- \delta_{\Pi(F),k}=O_k(N^{k-1})
+ \delta_{\Pi(F),k}=O(N^{k-1})
  \quad\Longleftrightarrow\quad
- \mathcal K_k(H,Q)=O_k(A^{k-1}),
+ \mathcal K_k(H,Q)=O(A^{k-1}),
  \qquad N=2|F|.
 \]
 \end{theorem}

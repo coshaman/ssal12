@@ -23,8 +23,9 @@ This is the sole frontier. A finding is closed only after integration or an evid
 | GEN-002 | P1 | CLOSED—INTEGRATED | Three arithmetic subsequences did not exhaust fixed boundary offsets. | Integrated all fixed nonnegative `(r,epsilon)` leading profiles for every fixed `k`. Independent direct interpolation checked both parities. |
 | GEN-003 | P1 | CLOSED—INTEGRATED | Exterior-row stability was one-sided and only sufficient. | Replaced with a two-sided kernel theorem for additions and holes, an explicit finite remainder, an iff critical-scale criterion, an exterior-row corollary, and an explicit account of why second-order perturbation terms enter beyond the `sqrt(A)` first-order scale. |
 | GEN-004 | P1 | CLOSED—INTEGRATED | Previous relative-balance threshold `k!k^4=o(N)` was an artifact of the coarse ledger. | Exact composition envelopes preserve both factorials and prove relative error `O(k^4/N)` for `k=o(N^(1/4))`; coarse jitter gives absolute balance through `k=o(N^(1/3))`. |
-| GEN-005 | P2 | CLOSED—OBSTRUCTED | Could the paper determine the exact positive square maximizer for all `k`? | Complete enumeration through `k=12` and exact optimization farther show nontrivial changes; the explicit family gives scale and dominance but not a universal optimizer. Claiming one would be unsupported and disproportionate. |
-| GEN-006 | P2 | CLOSED—OBSTRUCTED | Could the `k=o(N^(1/4))` relative threshold be sharpened within the current composition estimates? | Exponential remainders depend on `k^2/sqrt(A)`; without new cancellation their vanishing exactly requires `k=o(A^(1/4))=o(N^(1/4))`. The paper states no optimality claim. |
+| GEN-005 | P1 | CLOSED—INTEGRATED | The imported BLL lower bound was described as non-uniform in `k` for relative discrepancy. | Added relative-monotonicity: `r! delta_r / C(N,r) <= k! delta_k / C(N,k)`. Thus `k! delta_k(N)/C(N,k) = Omega(1/N)` uniformly for every `4<=k<=N`, while additive `Omega_k(N^(k-1))` constants still depend on `k`. |
+| GEN-006 | P2 | CLOSED—OBSTRUCTED | Could the paper determine the exact positive square maximizer for all `k`? | Complete enumeration through `k=12` and exact optimization farther show nontrivial changes; the explicit family gives scale and dominance but not a universal optimizer. Claiming one would be unsupported and disproportionate. |
+| GEN-007 | P2 | CLOSED—OBSTRUCTED | Could the `k=o(N^(1/4))` relative threshold be sharpened within the current composition estimates? | Exponential remainders depend on `k^2/sqrt(A)`; without new cancellation their vanishing exactly requires `k=o(A^(1/4))=o(N^(1/4))`. The paper states no optimality claim. |
 | LIT-001 | P1 | CLOSED—CORRECTED | Early drafts underattributed BLL’s full rectangular core. | Manuscript now attributes every complete rectangle to BLL and identifies only the balanced completion and analysis as new. |
 | LIT-002 | P1 | CLOSED—CORRECTED | “Every-order explicitness” ignored Cooper’s 2005 Sós permutations. | Added primary citation and `O_k(N^(k-1) log N)` benchmark; novelty is log-free control and stronger exact/structural results. |
 | LIT-003 | P1 | CLOSED—BOUNDED | Exact, aspect, extremizer, perturbation, and growing-length claims required refreshed priority searches. | Terminology-diverse primary-source/later-citer searches found no closer public result. Claims remain dated and corpus-bounded in `literature.md`. |
@@ -81,11 +82,11 @@ Reported flaws were repaired before integration: malformed ellipsis at `m=2`, un
 
 No known P0 or P1 issue remains within local authority. Every known potentially material scientific direction—leading constants, aspect dependence, growing length, structural perturbations, converses/tightness, and priority—was integrated or terminally obstructed with evidence. The remaining gates are external author decisions listed in EDIT-002.
 
-Authoritative twin reproductions at `/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v16-{1,2}` are byte-identical:
+Authoritative twin reproductions at `/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v17-{1,2}` are byte-identical:
 
-- `manifest.json`: `b3f427b63797fdf2f85a541e514c16dad54b6698dc38ebe847e26e3667de6d55`
+- `manifest.json`: `b9358191cab2a419f93d3f499e8a51d3bf5a56786ba13cc566d727993b60c011`
 - `results.json`: `1bf84ae9a9c12a783dc94a9eeeff2afe0bbb851179e58bfaba580e70a2902896`
-- `manuscript.pdf`: `c448af6999166764b5e1c3a3368ba9342f49108cb70eb8a9e84ecee640307195`
-- `manuscript.txt`: `cfc90d3ce0b1de6494caaf55ba87747060482a75f38c5cba8767e96cce62426a`
+- `manuscript.pdf`: `f183ec5e73ebe0bc7681e0c17379eb8951a9d4a4307959fac4b1bd1afc1bdccb`
+- `manuscript.txt`: `871aeeab54e7762af2d5de1e248cc9a7698f02809a240e4761708a61dcaa7b40`
 
-Both runs passed 26 tests, schema-4 exact audit, frozen-predecessor comparison, LaTeX/reference/text/font checks, and source-snapshot integrity. The 20-page US Letter PDF was visually inspected, including title, main theorem, square-extrema, fixed-offset, conclusion, and bibliography pages.
+Both runs passed 26 tests, schema-4 exact audit, frozen-predecessor comparison, LaTeX/reference/text/font checks, and source-snapshot integrity. The 20-page US Letter PDF was visually inspected, including the relative-monotonicity lemma.
