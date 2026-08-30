@@ -50,6 +50,7 @@ This is the sole frontier. A finding is closed only after integration or an evid
 | ART-008 | P2 | CLOSED—DISPROPORTIONATE | Copying every `revision/` file makes unrelated notes part of the reproducibility hash. | This is intentionally fail-closed: the source package is small, and hashing all successor files prevents hidden drift. A whitelist would reduce coverage without a current external packaging contract. |
 | REP-001 | P1 | CLOSED | Prior generated outputs were historical rather than authoritative after edits. | Final twin reproduction is a mandatory close step; only post-integration schema-4 products will be authoritative. |
 | REP-002 | P1 | CLOSED | PDF text, font, warning, visual, and deterministic-product checks could diverge. | Driver checks logs/text/fonts/inputs; final close includes twin byte comparison and visual inspection. |
+| REP-003 | P1 | CLOSED | Recording current reproduction hashes inside `frontier.md` changed a source that the recorded manifest itself hashed, so the record could never describe the exact final source tree. | The frontier now names stable twin output locations but leaves product hashes in their out-of-tree manifests; no successor source is changed after the source-exact twins run. |
 
 ## Review expansion passes
 
@@ -84,11 +85,12 @@ Reported flaws were repaired before integration: malformed ellipsis at `m=2`, un
 
 No known P0 or P1 issue remains within local authority. Every known potentially material scientific direction—leading constants, aspect dependence, growing length, structural perturbations, converses/tightness, and priority—was integrated or terminally obstructed with evidence. The remaining gates are external author decisions listed in EDIT-002.
 
-Authoritative twin reproductions at `/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v18-{1,2}` are byte-identical:
-
-- `manifest.json`: `6b67450734e1e5ec260be831de86635792da422caeb350daaa58a85745b659c2`
-- `results.json`: `1bf84ae9a9c12a783dc94a9eeeff2afe0bbb851179e58bfaba580e70a2902896`
-- `manuscript.pdf`: `1f92eaaca9dd55a33a5ae6e1f28658d504ff8ed08daa770f2b01b95cee28b75c`
-- `manuscript.txt`: `803cba41ed1b16c26bf4294aa78982c7653ed78114e19df66268d423ac905b0f`
-
-Both runs passed 26 unskipped tests, schema-4 exact audit, frozen-predecessor comparison, LaTeX/reference/text/font checks, and source-snapshot integrity. The 20-page US Letter PDF was visually inspected, including the abstract, first-variation citations, conclusion/availability statement, and bibliography.
+Source-exact authoritative twin reproductions are stored at
+`/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v19-{1,2}`.  Their
+out-of-tree `manifest.json` files carry the exact source and product
+SHA-256 inventories; the twins are byte-identical.  Both runs passed 26
+unskipped tests, schema-4 exact audit, frozen-predecessor comparison,
+LaTeX/reference/text/font checks, and source-snapshot integrity.  The
+20-page US Letter PDF was visually inspected.  This stable record omits
+self-referential product hashes so the recorded source remains exactly the
+source exercised by the twins.
