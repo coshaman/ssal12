@@ -49,7 +49,11 @@ from revision.artifact.profiles import (
     tie_colour_count,
     vandermonde_sums,
 )
-from revision.reproduce import validate_audit_contract, validate_latex_recorder_text
+from revision.reproduce import (
+    validate_audit_contract,
+    validate_latex_recorder_text,
+    validate_unit_test_output,
+)
 
 
 class EveryOrderConstructionTests(unittest.TestCase):
@@ -364,11 +368,15 @@ class ExactCoreFormulaTests(unittest.TestCase):
             Fraction(1): Fraction(5, 288),
             Fraction(2): Fraction(13, 576),
         }
+        identity = tuple(range(4))
         for aspect, expected in expected_aspects.items():
             with self.subTest(aspect=aspect):
                 vector = rectangular_normalized_leading_coefficients(4, aspect)
                 self.assertEqual(sum(vector.values(), Fraction(0)), 0)
                 self.assertEqual(max(abs(value) for value in vector.values()), expected)
+        square_aspect = rectangular_normalized_leading_coefficients(4, Fraction(1))
+        self.assertEqual(square_aspect[identity], Fraction(-5, 288))
+        self.assertEqual(square_aspect[(3, 1, 0, 2)], Fraction(1, 72))
         for r, epsilon, expected in (
             (0, 0, Fraction(5, 288)),
             (0, 1, Fraction(1, 48)),
@@ -381,6 +389,9 @@ class ExactCoreFormulaTests(unittest.TestCase):
                     max(abs(value) for value in vector.values()) / 8,
                     expected,
                 )
+        zero_offset = fixed_offset_leading_coefficients(4, 0, 0)
+        self.assertEqual(zero_offset[identity], Fraction(-5, 36))
+        self.assertEqual(zero_offset[(3, 1, 0, 2)], Fraction(1, 9))
 
     def test_composition_envelopes_and_critical_kernel(self):
         for rows, columns, k in ((2, 3, 2), (3, 4, 3), (4, 5, 4)):
@@ -420,11 +431,15 @@ class ExactCoreFormulaTests(unittest.TestCase):
         self.assertLessEqual(observed, corrected_bound)
         left = critical_kernel(4, 5, 2, (5, 1))
         right = critical_kernel(4, 5, 2, (5, 5))
-        self.assertTrue(any(value for value in left.values()))
+        self.assertEqual(left[(0, 1)], Fraction(-32))
+        self.assertEqual(left[(1, 0)], Fraction(32))
         self.assertEqual(
             {pattern: left[pattern] + right[pattern] for pattern in left},
             {pattern: Fraction(0) for pattern in left},
         )
+        interior = critical_kernel(3, 3, 2, (2, 2))
+        self.assertEqual(interior[(0, 1)], Fraction(0))
+        self.assertEqual(interior[(1, 0)], Fraction(0))
 
     def test_exact_discrepancy_includes_omitted_zero_bins(self):
         patterns = all_patterns(3)
@@ -649,6 +664,14 @@ class AuditContractTests(unittest.TestCase):
             validate_latex_recorder_text(
                 f"PWD {snapshot}\nINPUT ../outside.tex\n", snapshot, output
             )
+
+        validate_unit_test_output("test_one ... ok\n\nRan 26 tests in 0.001s\n\nOK\n")
+        with self.assertRaises(RuntimeError):
+            validate_unit_test_output(
+                "test_one ... skipped\n\nRan 26 tests in 0.000s\n\nOK (skipped=26)\n"
+            )
+        with self.assertRaises(RuntimeError):
+            validate_unit_test_output("test_one ... ok\n\nRan 26 tests in 0.001s\n\nFAILED\n")
 
 
 class IndependentProfileTests(unittest.TestCase):

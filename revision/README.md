@@ -37,7 +37,7 @@ The driver refuses a nonempty or in-repository output path. It:
 2. checks the frozen predecessor against commit `9e2527b1336b34498854e2ad5d70fe8e8624de0c`;
 3. rejects symbolic-link sources, snapshots all `revision/` sources read-only, and checks live/snapshot/driver hashes;
 4. builds subprocess environments from an explicit allowlist, isolates Git, TeX, and XDG user surfaces, and records resolved tool paths and binary hashes;
-5. runs exactly **26** unit tests;
+5. runs exactly **26** unskipped unit tests and rejects skipped, expected-failure, or unexpected-success reports;
 6. emits and independently validates schema-4 raw profile, leading-vector, aspect, fixed-offset, kernel, and envelope evidence against literal fixtures and canonical hashes of every full semantic field;
 7. builds the paper with `latexmk -norc`, rejects warnings and box defects, resolves both absolute and relative `.fls` inputs against approved roots, extracts text, checks PDF metadata/fonts, and rechecks all sources and frozen paths.
 

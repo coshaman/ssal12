@@ -30,10 +30,12 @@ This is the sole frontier. A finding is closed only after integration or an evid
 | LIT-002 | P1 | CLOSED—CORRECTED | “Every-order explicitness” ignored Cooper’s 2005 Sós permutations. | Added primary citation and `O_k(N^(k-1) log N)` benchmark; novelty is log-free control and stronger exact/structural results. |
 | LIT-003 | P1 | CLOSED—BOUNDED | Exact, aspect, extremizer, perturbation, and growing-length claims required refreshed priority searches. | Terminology-diverse primary-source/later-citer searches found no closer public result. Claims remain dated and corpus-bounded in `literature.md`. |
 | LIT-004 | P2 | CLOSED—INTEGRATED | Related work omitted 2024–2025 forcing/feasible-region developments. | Added Crudele–Dukes–Noel and Garbe–Král’–Malekshahian–Penaguiao, with qualitative/quantitative boundary. |
+| LIT-005 | P1 | CLOSED—INTEGRATED | Closest first-variation/composition predecessors (Kurečka 2022; Král’–Lee–Noel 2024) were missing. | Cited both as permuton-level infinitesimal tools; novelty remains the finite two-sided additions/holes kernel with controlled remainder. |
 | EXP-001 | P1 | CLOSED | Standardization and profile notation were not self-contained. | Introduction now defines standardization, induced pattern, profile, and interval discrepancy. |
 | EXP-002 | P1 | CLOSED | Mixed defect-two weight table was too abrupt. | Added representative compatible/incompatible tie explanations; independent reviewer confirmed all five types. |
 | EXP-003 | P1 | CLOSED | Abstract/roadmap understated the stronger results and had stale constants. | Rewritten around cubic bounds, relative regime, aspect optimization, perturbation iff criterion, and fixed-offset formula. |
-| EXP-004 | P2 | CLOSED—INTEGRATED | Conclusion and availability statement were weak. | Added synthesis/open problems and ancillary-code/data statement. |
+| EXP-004 | P2 | CLOSED—INTEGRATED | Conclusion and availability statement were weak or overstated a standalone ancillary package. | Availability now records repository-root invocation and that a standalone `revision/` copy is not a complete reproduction contract. |
+| EXP-006 | P1 | CLOSED | Fixed-offset proof divided by `r` even at `r=0`; abstract left core area `A` undefined; `k=2,3` positivity wording contradicted the displayed negative local minima. | Separated the `r=0` case, defined `A` as core area, and stated `Lambda_k>0`. |
 | EXP-005 | P2 | CLOSED—DISPROPORTIONATE | Reviewer suggested adding a construction figure. | The exact key orders and explicit formulas are compact and unambiguous; a figure would add TeX complexity/pages without resolving a proof gap. Kept prose self-contained. |
 | EDIT-001 | P1 | CLOSED | Handling-editor review found the paper scientifically narrow for Combinatorica. | Integrated four material expansions rather than cosmetic padding: cubic transfer, aspect optimization/extrema, factorial relative balance, and two-sided perturbation transfer. Scientific depth is no longer the dominant submission weakness. |
 | EDIT-002 | P1 | EXTERNAL | Author identity/order/affiliation, declarations, funding, conflicts, contribution/AI disclosure, venue approval, and submission authority are absent. | Explicit external author-controlled gates; placeholders retained rather than invented. |
@@ -41,7 +43,7 @@ This is the sole frontier. A finding is closed only after integration or an evid
 | ART-001 | P0 | CLOSED | Direct profile audit could omit zero-count patterns. | Full domain equality and exact `k!` bins enforced. |
 | ART-002 | P1 | CLOSED | Schema-3 validator could accept correct mass/range under relabelled pattern keys; sparse literal fixtures still permitted coordinated nonidentity relabelling. | Schema 4 reconstructs every profile from semantic labels, compares it with direct enumeration, and the release driver pins canonical hashes of every full profile and complete semantic vector. |
 | ART-003 | P1 | CLOSED | Exact formula evidence lacked raw leading vectors. | Schema 4 emits and revalidates square, aspect, fixed-offset, kernel, and envelope vectors; independent literal fixtures pin representatives from every family. |
-| ART-004 | P1 | CLOSED | Release contract depended on a mutable test count and stale synthetic fixture. | Exactly 26 tests enforced; audit-contract test uses the live valid payload and mutates it. |
+| ART-004 | P1 | CLOSED | Release contract depended on a mutable test count, accepted skipped tests, and used a stale synthetic fixture. | Exactly 26 unskipped tests enforced; skipped, expected-failure, and unexpected-success reports are rejected. |
 | ART-005 | P1 | CLOSED | PATH and user Git/TeX/XDG/Perl configuration could influence reproduction. | Subprocesses receive an explicit allowlist environment, fixed PATH, isolated HOME/TEXMF/XDG roots, and recorded tool paths/hashes; malicious `PERL5OPT`, `PYTHONPATH`, and `TEXINPUTS` smoke probes are inert. |
 | ART-006 | P1 | CLOSED | Startup source-load TOCTOU, symbolic-link sources, and writable snapshot risk. | Byte-copy re-execution, rejection of both a symlink `revision/` root and interior links, live/driver/snapshot hash equality, read-only snapshot, and post-run hash/permission checks remain enforced. |
 | ART-007 | P1 | CLOSED | The LaTeX recorder check ignored relative `INPUT` paths. | The parser now requires the recorded working directory, resolves absolute and relative inputs, and restricts both to snapshot/output/system TeX roots; a relative escape regression is included. |
@@ -82,11 +84,11 @@ Reported flaws were repaired before integration: malformed ellipsis at `m=2`, un
 
 No known P0 or P1 issue remains within local authority. Every known potentially material scientific direction—leading constants, aspect dependence, growing length, structural perturbations, converses/tightness, and priority—was integrated or terminally obstructed with evidence. The remaining gates are external author decisions listed in EDIT-002.
 
-Authoritative twin reproductions at `/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v17-{1,2}` are byte-identical:
+Authoritative twin reproductions at `/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v18-{1,2}` are byte-identical:
 
-- `manifest.json`: `b9358191cab2a419f93d3f499e8a51d3bf5a56786ba13cc566d727993b60c011`
+- `manifest.json`: `6b67450734e1e5ec260be831de86635792da422caeb350daaa58a85745b659c2`
 - `results.json`: `1bf84ae9a9c12a783dc94a9eeeff2afe0bbb851179e58bfaba580e70a2902896`
-- `manuscript.pdf`: `f183ec5e73ebe0bc7681e0c17379eb8951a9d4a4307959fac4b1bd1afc1bdccb`
-- `manuscript.txt`: `871aeeab54e7762af2d5de1e248cc9a7698f02809a240e4761708a61dcaa7b40`
+- `manuscript.pdf`: `1f92eaaca9dd55a33a5ae6e1f28658d504ff8ed08daa770f2b01b95cee28b75c`
+- `manuscript.txt`: `803cba41ed1b16c26bf4294aa78982c7653ed78114e19df66268d423ac905b0f`
 
-Both runs passed 26 tests, schema-4 exact audit, frozen-predecessor comparison, LaTeX/reference/text/font checks, and source-snapshot integrity. The 20-page US Letter PDF was visually inspected, including the relative-monotonicity lemma.
+Both runs passed 26 unskipped tests, schema-4 exact audit, frozen-predecessor comparison, LaTeX/reference/text/font checks, and source-snapshot integrity. The 20-page US Letter PDF was visually inspected, including the abstract, first-variation citations, conclusion/availability statement, and bibliography.

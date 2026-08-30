@@ -13,7 +13,7 @@ The paper now has a coherent specialist contribution rather than a single narrow
 - proves absolute and relative growing-pattern regimes;
 - gives exact rectangular profiles and a full aspect-dependent leading vector;
 - optimizes the `k=4` complete-rectangle aspect and corrects the printed square coefficient;
-- identifies square extremizers and all nonnegative fixed-offset limits;
+- identifies the unique negative square extremizer and all nonnegative fixed-offset limits;
 - proves a reusable necessary-and-sufficient critical perturbation criterion for additions and holes.
 
 This combination of exact enumeration, extremal asymptotics, explicit construction, and structural transfer is plausibly within Combinatorica’s scope. It remains a venue recommendation, not an acceptance prediction.
@@ -67,7 +67,7 @@ These cannot be completed autonomously and must remain explicit:
 - artifact license, archive authority, and immutable URL/DOI;
 - submission/publication authority.
 
-No invented attestations or placeholder licenses should be added. The source’s ancillary-code statement is factual and does not assert a public archive that does not yet exist.
+No invented attestations or placeholder licenses should be added. The source’s availability statement records that the finite-check package and isolated driver are supplied with the manuscript source, but that the driver is invoked from the repository root and a standalone `revision/` copy is not a complete reproduction contract.
 
 ## Decision
 

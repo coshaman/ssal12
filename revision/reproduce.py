@@ -419,6 +419,25 @@ def validate_audit_contract(result: dict) -> None:
         )
 
 
+def validate_unit_test_output(stdout: str) -> None:
+    ran = re.search(r"^Ran (\d+) tests? in ", stdout, flags=re.M)
+    if ran is None or int(ran.group(1)) != EXPECTED_UNIT_TESTS:
+        observed = ran.group(1) if ran else "missing"
+        raise RuntimeError(
+            f"unit-test count mismatch: expected {EXPECTED_UNIT_TESTS}, observed {observed}"
+        )
+    if re.search(r"\bskipped\s*=", stdout, flags=re.I):
+        raise RuntimeError("unit tests were skipped")
+    if re.search(r"expected failures|unexpected successes", stdout, flags=re.I):
+        raise RuntimeError(
+            "unit tests reported expected failures or unexpected successes"
+        )
+    if re.search(r"^FAILED\b", stdout, flags=re.M):
+        raise RuntimeError("unit tests failed")
+    if not re.search(r"^OK\s*$", stdout, flags=re.M):
+        raise RuntimeError("unit tests did not report a clean OK")
+
+
 def check_pdf_text(text_path: Path) -> None:
     text = text_path.read_text(encoding="utf-8")
     required = (
@@ -707,12 +726,7 @@ def main() -> None:
         cwd=snapshot_root,
         env=env,
     )
-    test_count_match = re.search(r"Ran (\d+) tests?", tests.stdout)
-    if test_count_match is None or int(test_count_match.group(1)) != EXPECTED_UNIT_TESTS:
-        observed = test_count_match.group(1) if test_count_match else "missing"
-        raise RuntimeError(
-            f"unit-test count mismatch: expected {EXPECTED_UNIT_TESTS}, observed {observed}"
-        )
+    validate_unit_test_output(tests.stdout)
     (output / "tests.txt").write_text(tests.stdout, encoding="utf-8")
 
     audit = run(

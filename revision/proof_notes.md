@@ -126,7 +126,7 @@ The schema-4 artifact has 26 tests and five independent evidence routes:
 4. the composition/colour-word formula, independent of point-subset enumeration;
 5. local/aspect/fixed-offset vectors, perturbation kernels, and composition envelopes.
 
-The validator reconstructs every raw profile semantically from its pattern labels, not merely its mass/range. Independent literal release fixtures and canonical hashes pin every recorded profile and the complete square/aspect/fixed-offset/kernel/envelope vectors, so coordinated relabelling or sign mutation cannot survive a self-consistent serializer change. It rejects false predicates, missing or relabelled bins, inconsistent discrepancy, mutated semantic vectors, malformed structures, and inflated check ranges. The test contract is exactly 26.
+The validator reconstructs every raw profile semantically from its pattern labels, not merely its mass/range. Independent literal release fixtures and canonical hashes pin every recorded profile and the complete square/aspect/fixed-offset/kernel/envelope vectors, so coordinated relabelling or sign mutation cannot survive a self-consistent serializer change. Selected labelled coefficients are also pinned independently of the serialized vectors: square-aspect identity `-5/288` and `4213` `1/72`, zero-offset identity `-5/36` and `4213` `1/9`, and the `k=2` exterior kernel values `±32`. It rejects false predicates, missing or relabelled bins, inconsistent discrepancy, mutated semantic vectors, malformed structures, and inflated check ranges. The test contract is exactly 26 unskipped tests.
 
 Additional disposable independent evidence includes:
 
@@ -143,7 +143,7 @@ The authoritative command is:
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B revision/reproduce.py --output-dir /absolute/empty/directory
 ```
 
-The driver uses a byte-copy bootstrap, rejects symbolic-link sources, creates a read-only full-source snapshot, runs the schema-4 audit under an explicit subprocess-environment allowlist, records resolved tool paths and binary hashes, resolves both absolute and relative `.fls` inputs against the recorded TeX working directory, sets deterministic build variables, checks PDF text/metadata/fonts, detects source drift, and compares frozen paths against `9e2527b1336b34498854e2ad5d70fe8e8624de0c`.
+The driver uses a byte-copy bootstrap, rejects symbolic-link sources, creates a read-only full-source snapshot, runs the schema-4 audit under an explicit subprocess-environment allowlist, records resolved tool paths and binary hashes, resolves both absolute and relative `.fls` inputs against the recorded TeX working directory, sets deterministic build variables, checks PDF text/metadata/fonts, detects source drift, compares frozen paths against `9e2527b1336b34498854e2ad5d70fe8e8624de0c`, and rejects skipped or expected-failure unit-test reports.
 
 ## 10. Claim boundaries
 

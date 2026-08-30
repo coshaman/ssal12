@@ -59,9 +59,9 @@ rather than the previously printed $2m^6/9$.  A local all-$k$ formula
 also identifies the unique negative square extremizer and the parameter
 dependence of the leading constant.  Finally, for fixed $k$ and bounded
 core aspect, a two-sided transfer theorem gives a necessary-and-sufficient
-first-order criterion for $O(\sqrt A)$ additions and holes, while an exact
-formula for every fixed nonnegative offset $N=2m^2+c$ exposes arithmetic
-boundary oscillation.
+first-order criterion for additions and holes of total size $O(\sqrt A)$
+around a core of area $A$, while an exact leading formula for every fixed
+nonnegative offset $N=2m^2+c$ exposes arithmetic boundary oscillation.
 \end{abstract}
 
 \noindent\textbf{Keywords.} permutation patterns; quasirandom permutations;
@@ -137,14 +137,18 @@ random permutation.
 The $4$-profile estimate and the qualitative permutation-limit theory
 \cite{KralPikhurko,CrudeleDukesNoel,GarbeKralMalekshahianPenaguiao}
 already imply all-fixed-$k$ quasirandomness of this square family, namely
-profile error $o(N^k)$.  Recent forcing results reduce the number of
-pattern densities needed to determine the uniform permuton, but do not
-supply additive $N^{k-1}$ rates for explicit finite permutations.  We prove that rate
+profile error $o(N^k)$.  First-variation and composition formulas for
+step permutons appear in Kure\v{c}ka \cite{Kurecka} and in
+Kr\'al'--Lee--Noel \cite{KralLeeNoel}; those tools analyse infinitesimal
+perturbations of the uniform permuton, not finite two-sided additions and
+holes of a signed rectangle.  Recent forcing results likewise reduce the
+number of pattern densities needed to determine the uniform permuton, but
+do not supply additive $N^{k-1}$ rates for explicit finite permutations.  We prove that rate
 directly, make its dependence on $k$ explicit, and derive an exact
 bivariate profile formula for every complete rectangle.  Its defect-two
 specialization gives a local formula for every square leading
-coefficient and its extremizers, while the rectangular leading vector
-reveals an aspect-ratio phase transition.  For fixed $k$ and bounded core
+coefficient and identifies the unique negative square extremizer, while
+the rectangular leading vector reveals an aspect-ratio phase transition.  For fixed $k$ and bounded core
 aspect, a critical perturbation theorem then treats additions and holes
 and identifies the exact first-order criterion at the $O(\sqrt A)$ scale.
 The every-order ledger removes the
@@ -232,9 +236,9 @@ every even order; one northeast point supplies adjacent odd orders.
 Every complete rectangular core is Beniamini--Lavee--Linial's two-sided
 Erd\H{o}s--Szekeres construction.  Our contribution is the balanced
 completion and its quantitative analysis: exact rectangular and
-fixed-aspect profiles, square extremizers, jitter and perturbation
-transfer principles, factorial-preserving growing-length bounds, and
-nonnegative fixed-offset limits.
+fixed-aspect profiles, unique negative square extremizer, jitter and
+perturbation transfer principles, factorial-preserving growing-length
+bounds, and nonnegative fixed-offset limits.
 
 \section{The every-order construction}
 
@@ -863,8 +867,8 @@ distinct values of $h_{4,\tau}$ are
   2/\theta+3-\theta.
  \end{gathered}
 \]
-Pairwise comparison leaves the last, first, and penultimate relevant
-values on the three intervals above.
+Taking absolute values, the maxima on the three intervals are attained
+respectively by the last, first, and penultimate displayed expressions.
 
 \Needspace{18\baselineskip}
 For $k=4$, evaluating the finite colour counts gives six polynomial
@@ -907,8 +911,8 @@ order is $2m^2$, and both discrepancies use the centred
 $\ell_\infty$ statistic of \cite[Notation~5.1]{BLL}.  Under exactly this
 normalization, the evaluation is $5/36$, rather than the coefficient
 $2/9$ printed in \cite[Theorem~8]{BLL}.
-The local formula is positive for $k=2,3$ by direct inspection; for every
-$k\geq4$, positivity of $\Lambda_k$ also follows from the
+The displayed values show $\Lambda_k>0$ for $k=2,3$ by direct inspection;
+for every $k\geq4$, positivity of $\Lambda_k$ also follows from the
 Beniamini--Lavee--Linial lower bound, since otherwise
 \eqref{eq:leading-delta} would be $o(m^{2k-2})$.
 
@@ -1334,7 +1338,7 @@ Set $U_{k,0,t}=0$.  For every $r\geq0$, define
  \left(U_{k,r,t}-\frac r{k!}\right),\\
  P_{k,t}&=\frac{2^{k-1}}{k!(k-1)!}
  \left(k{\bf1}_{t=k}-1\right).
-\end{align*}  Then, for every fixed $k$ and every
+\end{align*}  Then, for every fixed $k\geq2$ and every
 $\tau\in\Ssym_k$,
 \begin{equation}\label{eq:fixed-offset-profile}
  \#_\tau(\Pi_{N_m})-\frac1{k!}\binom{N_m}{k}
@@ -1359,8 +1363,10 @@ converge.
 \end{proposition}
 
 \begin{proof}
-For $m>r$, the even base has square core $[m]^2$ and partial-row columns
-$y_j=\lceil jm/r\rceil$, $1\leq j\leq r$.  The core contributes
+For $m>r$, the even base has square core $[m]^2$.
+When $r\geq1$, its partial-row columns are
+$y_j=\lceil jm/r\rceil$, $1\leq j\leq r$; when $r=0$, there is no
+partial row.  The core contributes
 $\lambda_{k,\tau}m^{2k-2}+O_k(m^{2k-3})$.  In a collision-free subset
 with exactly one boundary cell, the special point is last in $X$-order
 and has $Y$-rank $t=\tau(k)$.  Lemma~\ref{lem:boundary-profile} and
@@ -1384,28 +1390,32 @@ $N_m^{k-1}\sim2^{k-1}m^{2k-2}$ gives the limit.  Substitution of the
 The construction simultaneously gives the optimal exponent for every
 fixed $k\geq4$, absolute balance through $k=o(N^{1/3})$, and relative
 balance through $k=o(N^{1/4})$.  Exact rectangular profiles reveal shape optimization
-and square extremizers, while the perturbation kernel separates
-first-order balance from higher-order boundary geometry.  The sharp
+and the unique negative square extremizer, while the perturbation kernel
+separates first-order balance from higher-order boundary geometry.  The sharp
 leading constant for the extremal minimum $\delta_k(N)$ remains open, as
 does the largest growing length for which an explicit every-order family
 can have uniformly vanishing relative profile error.
 
 The proof is combinatorial and does not rely on computation.  The
-ancillary standard-library Python package independently implements the
+accompanying standard-library Python package independently implements the
 total orders and full profiles, a scaled-geometric oracle, the exact
 rectangular formula, local leading vectors, perturbation kernels, and the
 finite composition envelopes.  It compares independent formulations on
 square and nonsquare rectangles, checks the exact $k=4$ discrepancy and
-fixed-aspect values, exercises fixed-offset boundaries and holes, and
-validates prefix balance, Vandermonde identities, collision layers,
-padding, and zero-count patterns.  A one-command clean reproduction
-driver records the exact audit and builds this manuscript.  None of
-these checks is used in the proof.
+fixed-aspect values, exercises fixed-offset boundaries and first-order
+kernels, and validates prefix balance, Vandermonde identities, collision
+layers, padding, and zero-count patterns.  A one-command clean
+reproduction driver, run from the repository root, records the exact
+audit and builds this manuscript.  None of these checks is used in the
+proof.
 
 \paragraph{Code and data availability.}
-All code needed for the finite checks and clean reproduction is supplied
-with the manuscript as ancillary source.  No external research data sets
-were generated or analyzed.
+The finite-check package and isolated reproduction driver are supplied
+with the manuscript source.  The driver is invoked from the repository
+root and compares frozen predecessor paths against a recorded baseline
+commit; a standalone copy of the successor directory is not a complete
+reproduction contract.  No external research data sets were generated or
+analyzed.
 
 \newpage
 \begin{thebibliography}{99}
@@ -1447,11 +1457,22 @@ F.~Garbe, D.~Kr\'al', A.~Malekshahian, and R.~Penaguiao,
 \newblock \emph{Math. Proc. Cambridge Philos. Soc.} 178 (2025), 1--14,
 \newblock \texttt{doi:10.1017/S0305004124000380}.
 
+\bibitem{KralLeeNoel}
+D.~Kr\'al', J.~Lee, and J.~A. Noel,
+\newblock Forcing quasirandomness with 4-point permutations,
+\newblock arXiv:2407.06869v1 [math.CO], 2024.
+
 \bibitem{KralPikhurko}
 D.~Kr\'al' and O.~Pikhurko,
 \newblock Quasirandom permutations are characterized by 4-point densities,
 \newblock \emph{Geom. Funct. Anal.} 23 (2013), 570--579,
 \newblock \texttt{doi:10.1007/s00039-013-0216-9}.
+
+\bibitem{Kurecka}
+M.~Kure\v{c}ka,
+\newblock Lower bound on the size of a quasirandom forcing set of permutations,
+\newblock \emph{Combin. Probab. Comput.} 31 (2022), 304--319,
+\newblock \texttt{doi:10.1017/S0963548321000298}.
 
 \end{thebibliography}
 

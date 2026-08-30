@@ -44,6 +44,16 @@ arXiv `0801.4181v1` (2008). It studies exact and asymptotic profile symmetry. It
 
 It implies qualitative all-fixed-pattern quasirandomness from 4-point convergence, but no additive `N^(k-1)` rate for this finite family.
 
+### Kurečka, *Lower bound on the size of a quasirandom forcing set of permutations*
+
+*Combin. Probab. Comput.* 31 (2022), 304–319, DOI `10.1017/S0963548321000298`.
+
+Equation (2) gives an explicit composition formula for pattern densities in step permutons, and Lemma 5 plus the later gradient polynomials analyse infinitesimal perturbations of the uniform permuton. This is the closest first-variation predecessor; it does not give a finite two-sided additions/holes kernel with an `O(A^(k-1))` remainder.
+
+### Král’–Lee–Noel, *Forcing quasirandomness with 4-point permutations*
+
+arXiv `2407.06869v1` (2024). It develops infinitesimal elementary perturbations and perturbation gradients for 4-point forcing. Again qualitative and permuton-level, not a finite signed-cell transfer theorem.
+
 ### Crudele–Dukes–Noel, *Six permutation patterns force quasirandomness*
 
 *Discrete Analysis* (2024), Paper 8, DOI `10.19086/da.122973`.
@@ -74,7 +84,7 @@ No public source located in this bounded corpus states any of the following for 
 1. the exact all-pattern bivariate composition/colour-word profile formula;
 2. the full fixed-aspect leading vector or the golden-ratio `k=4` aspect optimum;
 3. the `5/36` correction under BLL’s normalization;
-4. the all-`k` square-extremizer theorem and parameter asymptotics;
+4. the unique-negative square-extremizer theorem and parameter asymptotics;
 5. a log-free every-order `O_k(N^(k-1))` theorem for one `k`-independent explicit family;
 6. the relative `k=o(N^(1/4))` regime with error `O(k^4/N)`;
 7. the two-sided necessary-and-sufficient critical perturbation criterion for additions and holes;
