@@ -4,11 +4,11 @@ Refreshed: 2026-08-30 KST from official publisher pages. The science, not a dead
 
 ## Recommendation
 
-**Strongest credible target: Combinatorica, as a focused article, if the sharpened exact-profile theorem and coefficient correction survive independent validation.**
+**Strongest credible target: Combinatorica, as a focused article.**
 
 Fit, not prestige, drives this recommendation. The paper closes an exponent question explicitly posed in a 2025 Combinatorica article and analyzes that article’s own two-sided Erdos--Szekeres construction. The result is a compact structural theorem in extremal/permutation combinatorics, not an algorithms or systems contribution. Combinatorica’s current instructions explicitly welcome short notes and demand motivation, background, exact references, and non-specialist clarity. That is precisely the package this successor must become.
 
-This remains a venue recommendation, not an acceptance prediction, but scientific narrowness is no longer the dominant weakness. Beyond closing the stated exponent problem at every order, the successor now gives an exact bivariate binomial-basis formula for every complete rectangular core, a local general-`k` formula for the square leading vector, a correction of the printed `k=4` coefficient, explicit growing-`k` relative balance, and three distinct arithmetic subsequential limits for the every-order family's normalized `4`-discrepancy. Cooper's logarithmic-loss benchmark and Král'--Pikhurko's qualitative implication remain clearly delimited. If the correction and exact/local formulas survive adversarial review, the result is a direct substantive continuation of a Combinatorica paper rather than merely a one-logarithm refinement.
+This remains a venue recommendation, not an acceptance prediction, but scientific narrowness is no longer the dominant weakness. Beyond closing the stated exponent problem at every order, the successor now gives an exact bivariate binomial-basis formula for every complete rectangular core, a local general-`k` formula for the square leading vector, a correction of the printed `k=4` coefficient, a reusable balanced-boundary stability theorem for arbitrary exterior rows, explicit growing-`k` relative balance, and three distinct arithmetic subsequential limits for the every-order family's normalized `4`-discrepancy. Cooper's explicit every-order logarithmic-loss benchmark and Král'--Pikhurko's qualitative implication remain clearly delimited. Independent symbolic and exhaustive finite reviews have now validated the exact/local formulas and the stability theorem. The result is a direct substantive continuation of a Combinatorica paper rather than merely a one-logarithm refinement.
 
 ## Official Combinatorica requirements
 
@@ -49,7 +49,7 @@ STOC/FOCS/SODA/ICALP are not selected merely for prestige. The stabilized contri
 
 The official Combinatorica volume 46 issue 1 page was inspected. A representative 2026 article, Luka Milicevic’s “Good Bounds for Sets Lacking Skew Corners” (published 7 January 2026), presents an explicit prior open problem, sharply positions simultaneous independent work, states a headline theorem early, and gives a proof overview tied to established methods. Its depth is not a minimum-length rule, but it calibrates the expected narrative: exact problem lineage, a precise theorem, transparent novelty boundaries, and enough intuition for readers outside the immediate niche.
 
-The present paper can meet that bar because it states the exact composition formula, the local defect-two leading vector, the corrected coefficient and arithmetic boundary oscillation, explains the same-axis cancellation and prefix-balanced boundary, distinguishes all claims from Beniamini--Lavee--Linial, Cooper, and Král'--Pikhurko, and gives obligation-level proofs backed by independent exact formulations rather than relying on interpolation or examples.
+The present paper can meet that bar because it states the exact composition formula, the local defect-two leading vector, the balanced-boundary stability theorem, the corrected coefficient and arithmetic boundary oscillation, explains the same-axis cancellation and prefix-balanced boundary, distinguishes all claims from Beniamini--Lavee--Linial, Cooper, and Král'--Pikhurko, and gives obligation-level proofs backed by independent exact formulations rather than relying on interpolation or examples.
 
 ## Submission-readiness gates
 
@@ -57,6 +57,7 @@ The present paper can meet that bar because it states the exact composition form
 
 - The exact rectangular-profile bijection, local defect-two formula, all six `k=4` profile values, correction from `2/9` to `5/36`, and three boundary subsequential limits must survive independent hand derivation, direct enumeration on square and nonsquare cores, and source-normalization checks.
 - The same-axis cancellation and every-order boundary proof must survive independent finite checks and a second derivation.
+- The balanced-boundary theorem must distinguish its fixed-`k` Bell-number estimate from the sharper growing-`k` ledger, use a disjoint class assignment, and pass exact multirow/repeated-column checks.
 - The pair-equality witness count, exact `C_rho(k)` ledger, factorial denominators, and odd padding term must justify the global `2*3^(k-1)k^4/k!` coefficient, the refined `4e^2k^4/k!` coefficient, and both normalized growing-`k` conclusions without silently reverting to fixed `k`.
 - The predecessor audit aggregation bug must not propagate; the successor verifier must sum all defect layers and include zero-count patterns using exact arithmetic.
 - Construction attribution and the dated novelty boundary must be corrected.

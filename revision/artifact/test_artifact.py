@@ -154,6 +154,132 @@ class ExactCoreFormulaTests(unittest.TestCase):
                 self.assertEqual(formula, direct)
                 self.assertEqual(sum(formula.values()), comb(len(points), k))
 
+    def test_balanced_boundary_stability_on_multirow_exact_cases(self):
+        bell = (1, 1, 2, 5, 15, 52)
+
+        def point_data(cells):
+            points = tuple(
+                (x, y, colour)
+                for x, y in sorted(cells)
+                for colour in (-1, 1)
+            )
+            x_order = tuple(
+                sorted(points, key=lambda point: (point[0], -point[2] * point[1], point[2]))
+            )
+            y_order = sorted(
+                points, key=lambda point: (point[1], point[2] * point[0], point[2])
+            )
+            return x_order, {point: rank for rank, point in enumerate(y_order)}
+
+        def profile(cells, k, clean_boundary=None):
+            x_order, y_ranks = point_data(cells)
+            counts = Counter({pattern: 0 for pattern in all_patterns(k)})
+            for chosen in combinations(x_order, k):
+                if clean_boundary is not None:
+                    boundary_count = sum(
+                        (point[0], point[1]) in clean_boundary for point in chosen
+                    )
+                    if (
+                        boundary_count != 1
+                        or len({point[0] for point in chosen}) != k
+                        or len({point[1] for point in chosen}) != k
+                    ):
+                        continue
+                counts[standardise(tuple(y_ranks[point] for point in chosen))] += 1
+            return counts
+
+        cases = (
+            (1, 2, {(2, 1)}, 2),
+            (1, 3, {(2, 1), (3, 3)}, 3),
+            (2, 2, {(3, 1), (4, 1)}, 2),
+            (2, 2, {(3, 1), (4, 1)}, 3),
+            (2, 2, {(3, 1), (4, 2)}, 4),
+            (2, 3, {(3, 1), (4, 3)}, 5),
+            (3, 2, {(4, 1), (5, 2), (6, 2)}, 4),
+        )
+        for rows, columns, boundary, k in cases:
+            with self.subTest(rows=rows, columns=columns, boundary=boundary, k=k):
+                core = {
+                    (x, y)
+                    for x in range(1, rows + 1)
+                    for y in range(1, columns + 1)
+                }
+                cells = core | boundary
+                order = 2 * len(cells)
+                weights = Counter(y for _, y in boundary)
+                rank_sums = tuple(
+                    sum(
+                        weights[y]
+                        * comb(y - 1, t - 1)
+                        * comb(columns - y, k - t)
+                        for y in range(1, columns + 1)
+                    )
+                    for t in range(1, k + 1)
+                )
+                average = Fraction(sum(rank_sums), k)
+                delta_rank = max(abs(Fraction(value) - average) for value in rank_sums)
+                formula = Counter(
+                    {
+                        pattern: 2**k * comb(rows, k - 1) * rank_sums[pattern[-1]]
+                        for pattern in all_patterns(k)
+                    }
+                )
+                self.assertEqual(profile(cells, k, boundary), formula)
+
+                prefix_discrepancy = max(
+                    abs(
+                        Fraction(sum(weights[y] for y in range(1, z + 1)))
+                        - Fraction(len(boundary) * z, columns)
+                    )
+                    for z in range(columns + 1)
+                )
+                self.assertLessEqual(
+                    delta_rank,
+                    2 * prefix_discrepancy * comb(columns - 1, k - 1),
+                )
+
+                core_points, _ = point_data(core)
+
+                def collision_count(size, minimum_defect):
+                    return sum(
+                        2 * size
+                        - len({point[0] for point in chosen})
+                        - len({point[1] for point in chosen})
+                        >= minimum_defect
+                        for chosen in combinations(core_points, size)
+                    )
+
+                t_core = collision_count(k, 2)
+                t_boundary = collision_count(k - 1, 1)
+                maximum = max(rows, columns)
+                minimum = min(rows, columns)
+                for size, defect, actual in (
+                    (k, 2, t_core),
+                    (k - 1, 1, t_boundary),
+                ):
+                    bell_bound = Fraction(
+                        2**size
+                        * bell[size] ** 2
+                        * maximum**size
+                        * minimum ** (size - defect),
+                        factorial(size),
+                    )
+                    self.assertLessEqual(actual, bell_bound)
+
+                full = profile(cells, k)
+                discrepancy = exact_discrepancy(full, order, k)
+                master_bound = (
+                    2**k * comb(rows, k - 1) * delta_rank
+                    + t_core
+                    + 2 * len(boundary) * t_boundary
+                    + comb(2 * len(boundary), 2) * comb(order - 2, k - 2)
+                    + 4
+                    * rows
+                    * len(boundary)
+                    * comb(2 * rows * columns - 1, k - 2)
+                )
+                self.assertLessEqual(discrepancy, master_bound)
+
     def test_binomial_basis_formula_matches_direct_profiles(self):
         for side, k in (
             (2, 2),

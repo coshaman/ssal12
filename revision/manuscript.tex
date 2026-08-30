@@ -48,6 +48,9 @@ in particular
 \]
 which differs from the previously printed coefficient $2/9$.  A local
 defect-two formula yields the leading constant for every fixed $k$.
+A balanced-boundary stability theorem preserves the fixed-$k$ exponent
+for bounded-aspect cores with $O(\sqrt A)$ exterior cells in arbitrary
+rows whenever their aggregate column prefix discrepancy is bounded.
 A prefix-balanced partial row and northeast padding extend the
 order; the normalized $4$-discrepancy has three distinct subsequential
 limits, exposing genuine arithmetic boundary oscillation.
@@ -80,11 +83,16 @@ Proposition~4.4]{Cooper}.  For fixed $\sigma\in\Ssym_2$, his
 self-products $\sigma^{(r)}\in\Ssym_{2^r}$ have
 $D(\sigma^{(r)})=O(r)=O(\log N)$ \cite[Corollary~5.5]{Cooper}, while
 every permutation has $D(\pi)=\Omega(\log N)$
-\cite[Corollary~5.7]{Cooper}.  Thus this generic transfer supplies the
-upper bound $O_k(N^{k-1}\log N)$ on those orders, not the log-free
-target.  Beniamini, Lavee, and Linial subsequently characterized exact
-balance, proved nonexistence for $k\geq4$, and obtained the sharp general
-obstruction there
+\cite[Corollary~5.7]{Cooper}.  Cooper later gave explicit S\'os
+permutations at every order; when the defining irrational has
+continued-fraction partial quotients bounded in average, they satisfy
+$D=O(\log N)$ \cite[Definition~3.22 and
+Theorem~3.24]{CooperArithmetic}.  Hence the generic transfer already
+gives an explicit every-order $O_k(N^{k-1}\log N)$ benchmark.  Our gain
+is not every-order explicitness alone, but removal of that logarithm from
+the complete fixed-$k$ profile.  Beniamini, Lavee, and Linial
+subsequently characterized exact balance, proved nonexistence for
+$k\geq4$, and obtained the sharp general obstruction there
 \cite{BLL}.
 
 For every fixed $k\geq4$, Beniamini--Lavee--Linial proved
@@ -112,7 +120,9 @@ They do not give a finite $O_k(N^{k-1})$ rate.  We prove that rate
 directly, make its dependence on $k$ explicit, and derive an exact
 bivariate profile formula for every complete rectangle.  Its defect-two
 specialization gives a local formula for every square leading
-coefficient.  Thus the result removes the logarithmic loss in Cooper's
+coefficient.  A balanced-boundary stability theorem then preserves the
+fixed-$k$ exponent for arbitrary sparse exterior rows under aggregate
+column balance.  Thus the result removes the logarithmic loss in Cooper's
 generic benchmark, extends the construction to every order, yields a
 nontrivial growing-$k$ regime, and identifies arithmetic boundary
 oscillation rather than leaving the every-order leading behavior open.
@@ -155,22 +165,24 @@ minimum, whereas \eqref{eq:growing-k-absolute}--\eqref{eq:growing-k}
 are uniform growing-pattern upper statements for this one family; the
 imported lower bound is not uniform in $k$.
 
-The proof separates two mechanisms.  First, in a complete rectangle,
+The proof separates three mechanisms.  First, in a complete rectangle,
 opposite perturbations exactly cancel all disjoint pair collisions on
 one coordinate, including every configuration with at most one
-collision.  This requires no asymptotic calculation.  Second, an
-arbitrary order is obtained from a complete
-near-square rectangle by adding one partial row.  The columns in that
-row form a set whose discrepancy in every prefix is less than one.  A
-discrete summation-by-parts argument then controls the only class of
-subsets that is too numerous to discard directly.
+collision.  This requires no asymptotic calculation.  Second, weighted
+summation by parts shows that any $O(\sqrt A)$ collection of exterior
+cells in arbitrary rows preserves the fixed-$k$ exponent when its
+aggregate column prefix discrepancy is bounded.  Third, arbitrary order
+is obtained by one mechanical partial row, whose prefix discrepancy is
+less than one; a sharper class ledger preserves factorial dependence on
+$k$ and gives the simultaneous theorem.
 
 Every complete rectangular core is Beniamini--Lavee--Linial's
 two-sided Erd\H{o}s--Szekeres construction.  The new construction
 component is the prefix-balanced partial row.  The new analysis consists
 of the all-$k$ collision decomposition, the exact bivariate profile and
-local defect-two formula, explicit $k$-dependence, and the every-order
-boundary argument including its arithmetic oscillation.
+local defect-two formula, balanced-boundary stability, explicit
+$k$-dependence, and the every-order boundary argument including its
+arithmetic oscillation.
 
 \section{The every-order construction}
 
@@ -267,25 +279,30 @@ out-of-range binomial coefficient is zero and put
 This counts the $(k-1)$-subsets of $[b]\setminus\{y\}$ in which $y$ has
 rank $t$ after it is inserted.
 
-\begin{lemma}[rank balance]\label{lem:rank-balance}
+For nonnegative integer column weights $w=(w_1,\ldots,w_b)$, put
+\[
+ s=\sum_{y=1}^b w_y,
+ \qquad
+ D(w)=\max_{0\leq z\leq b}
+ \left|\sum_{y\leq z}w_y-\frac{sz}{b}\right|.
+\]
+
+\begin{lemma}[weighted rank balance]\label{lem:weighted-rank}
 Put $v_t=1$ for $t\in\{1,k\}$ and $v_t=2$ otherwise.  Then
-\begin{equation}\label{eq:rank-balance}
- \left|\sum_{y\in R} f_t(y)-\frac rb\binom bk\right|
- \leq v_t\binom{b-1}{k-1}.
+\begin{equation}\label{eq:weighted-rank}
+ \left|\sum_{y=1}^b w_y f_t(y)-\frac sb\binom bk\right|
+ \leq v_tD(w)\binom{b-1}{k-1}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Vandermonde's identity gives
-\[
- \sum_{y=1}^b f_t(y)=\binom bk,
-\]
-independently of $t$.  Let $D_z=\sum_{y=1}^z d_y$.  By
-Lemma~\ref{lem:prefix}, $|D_z|<1$ for $z<b$ and $D_b=0$.
-Discrete summation by parts therefore yields
+$\sum_{y=1}^b f_t(y)=\binom bk$, independently of $t$.
+Let $d_y=w_y-s/b$ and $P_z=\sum_{y=1}^z d_y$.  Thus $P_b=0$ and
+$|P_z|\leq D(w)$.  Discrete summation by parts yields
 \[
  \left|\sum_{y=1}^b d_y f_t(y)\right|
- \leq \sum_{y=1}^{b-1}|f_t(y+1)-f_t(y)|.
+ \leq D(w)\sum_{y=1}^{b-1}|f_t(y+1)-f_t(y)|.
 \]
 Pascal's identity gives the exact difference
 \begin{align*}
@@ -295,8 +312,20 @@ Pascal's identity gives the exact difference
 \end{align*}
 Summing the two nonnegative terms separately and applying Vandermonde's
 identity gives one copy of $\binom{b-1}{k-1}$ when $t\geq2$ and one
-when $t\leq k-1$.  Expanding $d_y$ proves
-\eqref{eq:rank-balance}.
+when $t\leq k-1$.  This proves \eqref{eq:weighted-rank}.
+\end{proof}
+
+\begin{lemma}[rank balance]\label{lem:rank-balance}
+For the mechanical row $R$,
+\begin{equation}\label{eq:rank-balance}
+ \left|\sum_{y\in R} f_t(y)-\frac rb\binom bk\right|
+ \leq v_t\binom{b-1}{k-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:weighted-rank} to $w_y={\bf1}_{\{y\in R\}}$.
+Lemma~\ref{lem:prefix} gives $D(w)<1$.
 \end{proof}
 
 \section{Exact cancellation in the core}
@@ -620,6 +649,85 @@ $k\geq4$, positivity of $\Lambda_k$ also follows from the
 Beniamini--Lavee--Linial lower bound, since otherwise
 \eqref{eq:leading-delta} would be $o(m^{2k-2})$.
 
+\section{Balanced-boundary stability}
+
+The special one-row completion is an instance of a more robust fixed-$k$
+phenomenon.  Let $C=[a]\times[b]$, put $A=ab$, and let
+$H\subset\{a+1,a+2,\ldots\}\times[b]$ be any finite set of exterior
+cells.  Write $s=|H|$, $F=C\cup H$, $N=2(A+s)$, and let $\Pi(F)$ be the
+signed permutation of $F$ formed using \eqref{eq:keys}.  Its aggregate
+column multiplicities are $w_y=|\{x:(x,y)\in H\}|$.  Put
+\[
+ S_t(w)=\sum_{y=1}^b w_yf_t(y),\qquad
+ \Delta_k(w)=\max_t\left|S_t(w)-\frac1k\sum_{u=1}^kS_u(w)\right|.
+\]
+For $j,d\geq1$, let $T_{j,\geq d}(a,b)$ be the number of $j$-subsets of
+the signed core whose collision defect is at least $d$, and set
+$\rho=\max\{a/b,b/a\}$.  Write ${\rm B}_j$ for the $j$th Bell number.
+
+\begin{theorem}[balanced-boundary stability]\label{thm:boundary-stability}
+For every $2\leq k\leq N$,
+\begin{align}
+ \delta_{\Pi(F),k}\leq{}&
+ 2^k\binom a{k-1}\Delta_k(w)
+ +T_{k,\geq2}(a,b)+2sT_{k-1,\geq1}(a,b)\notag\\
+ &+\binom{2s}{2}\binom{N-2}{k-2}
+ +4as\binom{2A-1}{k-2}.\label{eq:stability-finite}
+\end{align}
+Moreover,
+\begin{equation}\label{eq:stability-aux}
+ \Delta_k(w)\leq2D(w)\binom{b-1}{k-1},\qquad
+ T_{j,\geq d}(a,b)\leq
+ \frac{2^j{\rm B}_j^2}{j!}\rho^{d/2}A^{j-d/2}.
+\end{equation}
+Consequently, for fixed $k$, bounded $\rho$, $s=O(\sqrt A)$, and
+$D(w)=O(1)$ imply $\delta_{\Pi(F),k}=O_k(N^{k-1})$, independently of the
+number and individual shapes of the exterior rows.
+\end{theorem}
+
+\begin{proof}
+For the second bound in \eqref{eq:stability-aux}, order the selected core
+points.  If their equality partitions have $p$ blocks on the $x$-axis
+and $q$ on the $y$-axis, there are at most
+$2^jS(j,p)S(j,q)(a)_p(b)_q$ labelled choices.  Defect at least $d$ means
+$p+q\leq2j-d$.  Division by $j!$, summation over the partitions, and
+$a^pb^q\leq\rho^{d/2}A^{j-d/2}$ give the claim.  For the last inequality,
+write $u=j-p$, $v=j-q$; if $b\geq a$, the ratio of its left side to its
+right side is
+$A^{-(u+v-d)/2}\rho^{(u-v-d)/2}$, at most
+$(\rho/A)^{(u+v-d)/2}\leq1$, and the other case is symmetric.
+
+Partition the $k$-subsets by assigning overlap classes in the following
+order.  Core subsets of defect at most one are uniform by
+Lemma~\ref{lem:core-uniform}; the remaining core subsets have mass at
+most $T_{k,\geq2}$.  Subsets with at least two boundary points have mass
+at most $\binom{2s}{2}\binom{N-2}{k-2}$.  Among subsets with exactly one
+boundary point, first assign those whose $k-1$ core points have positive
+defect; their mass is at most $2sT_{k-1,\geq1}$.  Of the remainder, those
+whose boundary point shares its ordinate with a core point have mass at
+most $4as\binom{2A-1}{k-2}$.
+
+The remaining class is collision-free.  Its boundary point is last in
+$X$-order.  Hence a pattern $\tau$ occurs exactly
+\[
+ 2^k\binom a{k-1}S_{\tau(k)}(w)
+\]
+times.  Each terminal rank occurs in $(k-1)!$ patterns, so this class has
+centered discrepancy $2^k\binom a{k-1}\Delta_k(w)$.  Every other class
+of total mass $M$ has centered discrepancy at most $M$; the triangle
+inequality proves \eqref{eq:stability-finite}.  Finally,
+$k^{-1}\sum_tS_t=(s/b)\binom bk$ by Vandermonde, and
+Lemma~\ref{lem:weighted-rank} gives the first bound in
+\eqref{eq:stability-aux}.  Substitution proves the fixed-$k$ consequence.
+\end{proof}
+
+For the every-order family, $H$ is the mechanical row, so $\rho\leq3$,
+$s=r<\sqrt A$, and Lemma~\ref{lem:prefix} gives $D(w)<1$.  Thus
+Theorem~\ref{thm:boundary-stability} proves the fixed-$k$ exponent for
+every even order without using the row's special identity; padding gives
+the adjacent odd orders.  The sharper ledger below remains necessary for
+the factorial dependence on $k$ and the growing-$k$ theorem.
+
 \section{The boundary decomposition}
 
 We now count subsets that use the partial row.  A subset with at least
@@ -846,11 +954,13 @@ accompanying standard-library Python package separately implements
 the total orders and full profiles, a scaled-geometric oracle, the
 clean-boundary formula \eqref{eq:A-tau}, and the binomial-basis formula
 \eqref{eq:exact-square}.  It compares the latter with direct enumeration
-on square and nonsquare rectangles, checks the exact $k=4$ discrepancy and the leading coefficients for
-$2\leq k\leq6$, and also checks prefix balance, Vandermonde's identity,
-collision layers, odd padding, and zero-count patterns.  A one-command
-clean reproduction script records the complete exact audit.  None of
-these checks is used in the proof.
+on square and nonsquare rectangles, checks the exact $k=4$ discrepancy,
+the leading coefficients for $2\leq k\leq6$, and the balanced-boundary
+clean layer, collision estimates, and finite master bound on multirow and
+repeated-column examples.  It also checks prefix balance, Vandermonde's
+identity, collision layers, odd padding, and zero-count patterns.  A
+one-command clean reproduction script records the complete exact audit.
+None of these checks is used in the proof.
 
 \begin{thebibliography}{9}
 \small
@@ -873,6 +983,12 @@ J.~N. Cooper,
 \newblock Quasirandom permutations,
 \newblock \emph{J. Combin. Theory Ser. A} 106 (2004), 123--143,
 \newblock \texttt{doi:10.1016/j.jcta.2004.01.006}.
+
+\bibitem{CooperArithmetic}
+J.~N. Cooper,
+\newblock Quasirandom arithmetic permutations,
+\newblock \emph{J. Number Theory} 114 (2005), 153--169,
+\newblock \texttt{doi:10.1016/j.jnt.2005.05.003}.
 
 \bibitem{KralPikhurko}
 D.~Kr\'al' and O.~Pikhurko,

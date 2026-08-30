@@ -21,7 +21,7 @@ from math import comb, factorial, isqrt
 from pathlib import Path
 
 SOURCE_DATE_EPOCH = "1788071164"  # frozen predecessor commit time
-EXPECTED_UNIT_TESTS = 23
+EXPECTED_UNIT_TESTS = 24
 BOOTSTRAP_FLAG = "SSAL12_REPRO_BOOTSTRAPPED"
 BOOTSTRAP_REPO = "SSAL12_REPRO_REPO"
 BASELINE_HEAD = "9e2527b1336b34498854e2ad5d70fe8e8624de0c"
@@ -320,6 +320,7 @@ def check_pdf_text(text_path: Path) -> None:
         "Near-Balanced Permutations: Exact Leading Profiles and",
         "The every-order construction",
         "Exact rectangular profiles and square leading terms",
+        "Balanced-boundary stability",
         "The boundary decomposition",
         "arithmetic boundary oscillation",
         "Finite verification",
