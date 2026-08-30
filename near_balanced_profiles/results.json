@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "N": 18,
+      "bad_subsets": 3060,
+      "bound_holds": true,
+      "defect0_min_max": [],
+      "defect0_patterns": 0,
+      "defect1_min_max": [],
+      "defect1_patterns": 0,
+      "k": 4,
+      "m": 3,
+      "pattern_count": 24,
+      "total_discrepancy": 70.5
+    },
+    {
+      "N": 18,
+      "bad_subsets": 8568,
+      "bound_holds": true,
+      "defect0_min_max": [],
+      "defect0_patterns": 0,
+      "defect1_min_max": [],
+      "defect1_patterns": 0,
+      "k": 5,
+      "m": 3,
+      "pattern_count": 120,
+      "total_discrepancy": 128.6
+    },
+    {
+      "N": 18,
+      "bad_subsets": 18564,
+      "bound_holds": true,
+      "defect0_min_max": [],
+      "defect0_patterns": 0,
+      "defect1_min_max": [],
+      "defect1_patterns": 0,
+      "k": 6,
+      "m": 3,
+      "pattern_count": 720,
+      "total_discrepancy": 138.21666666666667
+    },
+    {
+      "N": 32,
+      "bad_subsets": 30968,
+      "bound_holds": true,
+      "defect0_min_max": [
+        16,
+        16
+      ],
+      "defect0_patterns": 24,
+      "defect1_min_max": [
+        192,
+        192
+      ],
+      "defect1_patterns": 24,
+      "k": 4,
+      "m": 4,
+      "pattern_count": 24,
+      "total_discrepancy": 666.3333333333333
+    },
+    {
+      "N": 32,
+      "bad_subsets": 201376,
+      "bound_holds": true,
+      "defect0_min_max": [],
+      "defect0_patterns": 0,
+      "defect1_min_max": [],
+      "defect1_patterns": 0,
+      "k": 5,
+      "m": 4,
+      "pattern_count": 120,
+      "total_discrepancy": 1433.8666666666666
+    },
+    {
+      "N": 50,
+      "bad_subsets": 163100,
+      "bound_holds": true,
+      "defect0_min_max": [
+        400,
+        400
+      ],
+      "defect0_patterns": 24,
+      "defect1_min_max": [
+        2400,
+        2400
+      ],
+      "defect1_patterns": 24,
+      "k": 4,
+      "m": 5,
+      "pattern_count": 24,
+      "total_discrepancy": 4695.833333333334
+    },
+    {
+      "N": 50,
+      "bad_subsets": 2038120,
+      "bound_holds": true,
+      "defect0_min_max": [
+        32,
+        32
+      ],
+      "defect0_patterns": 120,
+      "defect1_min_max": [
+        640,
+        640
+      ],
+      "defect1_patterns": 120,
+      "k": 5,
+      "m": 5,
+      "pattern_count": 120,
+      "total_discrepancy": 8303.666666666668
+    }
+  ],
+  "mutations": {
+    "one_sided_epsilon": {
+      "nonempty": true,
+      "uniform": false
+    },
+    "remove_one_colour": {
+      "nonempty": true,
+      "uniform": false
+    },
+    "wrong_x_tie_sign": {
+      "nonempty": true,
+      "uniform": false
+    },
+    "wrong_y_tie": {
+      "nonempty": true,
+      "uniform": false
+    }
+  },
+  "structural": {
+    "geometric_margin_positive": true,
+    "geometric_points_distinct": true,
+    "x_order_matches_geometry": true,
+    "x_order_total": true,
+    "x_ranks_unique": true,
+    "y_order_matches_geometry": true,
+    "y_order_total": true
+  }
+}

@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Ssym}{\mathfrak S}
+\newcommand{\Q}{Q_m}
+\title{Near-Balanced Permutation Profiles in Every Fixed Dimension}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Beniamini, Lavee and Linial proved that for every fixed $k\ge4$ the
+$k$-profile of an $N$-element permutation differs from the uniform profile
+by $\Omega_k(N^{k-1})$, and showed optimality for $k=4$, leaving larger
+$k$ open.  We prove optimality for every fixed $k$.  A single universal
+family, the two-sided Erd\H{o}s--Szekeres permutations on $N=2m^2$ points,
+has discrepancy $\Theta_k(N^{k-1})$ for every fixed $k\ge4$.  The proof uses
+a collision-defect decomposition: subsets with zero or one coordinate
+collision are exactly equidistributed among all patterns, while only
+subsets with at least two collisions remain.  Thus opposite infinitesimal
+rotations cancel every first-order collision.
+\end{abstract}
+
+\section{Introduction}
+For $\pi\in\Ssym_N$ and $\tau\in\Ssym_k$, let $\#_\tau(\pi)$ denote the
+number of $k$-subsets inducing $\tau$, and put
+\[
+ \delta_{\pi,k}=\max_{\tau\in\Ssym_k}
+ \left|\#_\tau(\pi)-\binom Nk/k!\right|.
+\]
+Beniamini--Lavee--Linial proved that $\delta_{\pi,k}=\Omega_k(N^{k-1})$
+for every fixed $k\ge4$ and every $\pi$, and left tightness for $k>4$
+open.  We settle that question along an infinite family of sizes.
+
+\begin{theorem}
+For every fixed $k\ge2$ there is a constant $C_k$ such that the
+permutation defined below on $N=2m^2$ points satisfies
+\[
+ \delta_{\Pi_m,k}\le C_kN^{k-1}.
+\]
+Consequently, for every fixed $k\ge4$,
+$\delta_{\Pi_m,k}=\Theta_k(N^{k-1})$ along $N=2m^2$.  The same family
+works simultaneously for all fixed $k$.
+\end{theorem}
+
+\section{The signed-grid construction}
+Let $Q_m=[m]\times[m]\times\{+1,-1\}$.  Write $p=(x,y,c)$ and define
+\[
+p<_X p'\iff x<x'\text{ or }(x=x'\text{ and }-cy<-c'y'),
+\]
+\[
+p<_Y p'\iff y<y'\text{ or }(y=y'\text{ and }cx<c'x').
+\]
+Listing $Q_m$ in $<_X$ order and recording ranks in $<_Y$ order defines
+$\Pi_m$.  Both keys are injective on tied coordinates, so these are total
+orders.
+
+This is the geometric two-sided Erd\H{o}s--Szekeres construction.  Rotate
+the copy of $(x,y)$ with colour $c$ through angle $c\varepsilon$ about the
+origin.  Its coordinates are
+\[
+(x\cos\varepsilon-cy\sin\varepsilon,\quad
+y\cos\varepsilon+cx\sin\varepsilon).
+\]
+For $\cos\varepsilon-2m\sin\varepsilon>0$, distinct original x- and
+y-coordinates retain their order, while ties are resolved by precisely the
+two displayed rules.  Hence the order definition is independent of any
+informal perturbation convention.
+
+\section{Collision defect}
+For a $k$-subset $S\subset Q_m$, let $r_x(S)$ and $r_y(S)$ be the numbers
+of distinct x- and y-coordinates and set
+\[
+d(S)=(k-r_x(S))+(k-r_y(S)).
+\]
+Call the layers $d=0$, $d=1$, and $d\ge2$ good-zero, good-one, and bad.
+
+\begin{lemma}
+Each of the good-zero and good-one layers is pattern-uniform.
+\end{lemma}
+\begin{proof}
+For $d=0$, fix $k$ distinct x-values and $k$ distinct y-values.  The
+underlying point set is a bijection between these two sets, hence there are
+$k!$ choices, each with $2^k$ colourings.  Since there are no coordinate
+ties, each choice contributes to exactly one pattern, and all patterns
+receive the same number of contributions.
+
+For $d=1$ with one repeated x-value, all y-values are distinct.  The two
+points at the repeated x are adjacent in X-order.  If their y-values are
+$y_a<y_b$, the four colour pairs $(++),(+-),(-+),(--)$, compared using
+$-cy$, give two orders in each direction.  The other $k-2$ colours are
+free, so each of the two resolutions occurs $2^{k-1}$ times.  After the
+underlying assignments are quotiented by exchanging the two repeated-x
+slots, the $k!/2$ assignments pair the patterns by the adjacent
+transposition at those slots.  Thus every pattern receives the same count.
+
+The case of one repeated y-value is identical, using the key $cx$.  The
+two resolutions now exchange adjacent values rather than adjacent
+positions, and the $k!/2$ assignments again partition the patterns into
+equal pairs.  This proves the lemma.
+\end{proof}
+
+\begin{proposition}
+If $R_k(m)$ is the number of bad $k$-subsets, then
+\[
+ R_k(m)\le {2^k B_k^2\over k!}m^{2k-2},
+\]
+where $B_k$ is the $k$th Bell number.
+\end{proposition}
+\begin{proof}
+Order a selected $k$-tuple and let $P_x,P_y$ be its equality partitions.
+Then $d=2k-|P_x|-|P_y|$.  For $d\ge2$, the total number of blocks is at
+most $2k-2$.  There are at most $B_k^2$ partition pairs, at most
+$m^{|P_x|+|P_y|}$ coordinate assignments for each pair, and $2^k$
+colour assignments.  Divide the resulting ordered-tuple bound by $k!$.
+\end{proof}
+
+\section{The discrepancy bound}
+Let $G$ be the number of subsets with $d\le1$ and let $R=R_k(m)$.  By the
+lemma, every pattern receives $G/k!$ good occurrences.  If $b_\tau$ is the
+number of bad occurrences of $\tau$, then
+\[
+\#_\tau(\Pi_m)=G/k!+b_\tau,\qquad
+\binom{2m^2}{k}/k!=G/k!+R/k!.
+\]
+Therefore $|\#_\tau(\Pi_m)-\binom{2m^2}{k}/k!|\le R$, uniformly in
+$\tau$.  The proposition and $N=2m^2$ give the upper bound in the theorem.
+For $k\ge4$, the lower bound of Beniamini--Lavee--Linial applies to
+$\Pi_m$, proving the final assertion.
+
+\section{Concluding remarks}
+The result is exponent-tight along the infinite family $N=2m^2$; it does
+not assert the same bound for every integer $N$.  The mechanism is
+first-order collision cancellation: all configurations with at most one
+coordinate collision disappear from the discrepancy, leaving only the
+second-order collision population.
+
+\begin{thebibliography}{9}
+\bibitem{BLL} G. Beniamini, N. Lavee, and N. Linial,
+How Balanced Can Permutations Be?, Combinatorica 45 (2025), Article 9.
+\end{thebibliography}
+\end{document}
