@@ -6,6 +6,7 @@ import argparse
 import json
 import platform
 from fractions import Fraction
+from itertools import permutations
 from math import comb, factorial
 from pathlib import Path
 
@@ -71,6 +72,14 @@ def _fraction(value: Fraction) -> str:
     return f"{value.numerator}/{value.denominator}"
 
 
+def _pattern_key(pattern) -> str:
+    return ",".join(str(value + 1) for value in pattern)
+
+
+def _expected_profile_keys(k: int) -> set[str]:
+    return {_pattern_key(pattern) for pattern in permutations(range(k))}
+
+
 def _range(profile):
     values = list(profile.values())
     return [min(values), max(values)] if values else []
@@ -104,6 +113,9 @@ def audit_case(order: int, k: int) -> dict:
         "expected_per_pattern": _fraction(expected),
         "discrepancy": _fraction(exact_discrepancy(profile, order, k)),
         "profile_min_max": _range(profile),
+        "profile_counts": {
+            _pattern_key(pattern): profile[pattern] for pattern in patterns
+        },
         "profile_domain_exact": set(profile) == pattern_domain,
     }
     if order % 2 == 0:
@@ -316,6 +328,19 @@ def validate_result(result: dict) -> None:
             expected = Fraction(comb(order, k), factorial(k))
             if case.get("expected_per_pattern") != _fraction(expected):
                 case_failures.append(f"expected count at {(order, k)}")
+            profile_counts = case.get("profile_counts")
+            profile_counts_valid = (
+                isinstance(profile_counts, dict)
+                and set(profile_counts) == _expected_profile_keys(k)
+                and all(type(value) is int and value >= 0 for value in profile_counts.values())
+            )
+            if not profile_counts_valid:
+                case_failures.append(f"profile counts at {(order, k)}")
+                profile_values = []
+            else:
+                profile_values = list(profile_counts.values())
+                if sum(profile_values) != comb(order, k):
+                    case_failures.append(f"profile count mass at {(order, k)}")
             try:
                 discrepancy = Fraction(case["discrepancy"])
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
@@ -323,6 +348,12 @@ def validate_result(result: dict) -> None:
             else:
                 if discrepancy < 0:
                     case_failures.append(f"negative discrepancy at {(order, k)}")
+                if profile_values:
+                    recomputed_discrepancy = max(
+                        abs(Fraction(value) - expected) for value in profile_values
+                    )
+                    if discrepancy != recomputed_discrepancy:
+                        case_failures.append(f"profile discrepancy at {(order, k)}")
             profile_range = case.get("profile_min_max")
             if not (
                 isinstance(profile_range, list)
@@ -331,6 +362,8 @@ def validate_result(result: dict) -> None:
                 and 0 <= profile_range[0] <= profile_range[1] <= comb(order, k)
             ):
                 case_failures.append(f"profile range at {(order, k)}")
+            elif profile_values and profile_range != [min(profile_values), max(profile_values)]:
+                case_failures.append(f"profile range witness at {(order, k)}")
             if case.get("profile_domain_exact") is not True:
                 case_failures.append(f"profile domain at {(order, k)}")
             if order % 2 == 0:

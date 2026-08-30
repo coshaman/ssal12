@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 from fractions import Fraction
+from itertools import permutations
 from math import comb, factorial, isqrt
 from pathlib import Path
 
@@ -106,6 +107,13 @@ def expected_core_good(order: int, k: int) -> int:
     return defect_zero + (2 ** (k - 1)) * (repeated_x + repeated_y)
 
 
+def expected_profile_keys(k: int) -> set[str]:
+    return {
+        ",".join(str(value + 1) for value in pattern)
+        for pattern in permutations(range(k))
+    }
+
+
 def validate_audit_contract(result: dict) -> None:
     if not isinstance(result, dict):
         raise RuntimeError("exact audit result is not an object")
@@ -183,6 +191,19 @@ def validate_audit_contract(result: dict) -> None:
             expected_text = f"{expected.numerator}/{expected.denominator}"
             if case.get("expected_per_pattern") != expected_text:
                 case_failures.append(f"expected count at {(order, k)}")
+            profile_counts = case.get("profile_counts")
+            profile_counts_valid = (
+                isinstance(profile_counts, dict)
+                and set(profile_counts) == expected_profile_keys(k)
+                and all(type(value) is int and value >= 0 for value in profile_counts.values())
+            )
+            if not profile_counts_valid:
+                case_failures.append(f"profile counts at {(order, k)}")
+                profile_values = []
+            else:
+                profile_values = list(profile_counts.values())
+                if sum(profile_values) != comb(order, k):
+                    case_failures.append(f"profile count mass at {(order, k)}")
             try:
                 discrepancy = Fraction(case["discrepancy"])
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
@@ -190,6 +211,12 @@ def validate_audit_contract(result: dict) -> None:
             else:
                 if discrepancy < 0:
                     case_failures.append(f"negative discrepancy at {(order, k)}")
+                if profile_values:
+                    recomputed_discrepancy = max(
+                        abs(Fraction(value) - expected) for value in profile_values
+                    )
+                    if discrepancy != recomputed_discrepancy:
+                        case_failures.append(f"profile discrepancy at {(order, k)}")
             profile_range = case.get("profile_min_max")
             if not (
                 isinstance(profile_range, list)
@@ -198,6 +225,8 @@ def validate_audit_contract(result: dict) -> None:
                 and 0 <= profile_range[0] <= profile_range[1] <= comb(order, k)
             ):
                 case_failures.append(f"profile range at {(order, k)}")
+            elif profile_values and profile_range != [min(profile_values), max(profile_values)]:
+                case_failures.append(f"profile range witness at {(order, k)}")
             if case.get("profile_domain_exact") is not True:
                 case_failures.append(f"profile domain at {(order, k)}")
             if order % 2 == 0:

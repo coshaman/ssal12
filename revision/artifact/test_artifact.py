@@ -291,14 +291,28 @@ class AuditContractTests(unittest.TestCase):
             order, k = case["order"], case["k"]
             subsets = comb(order, k)
             expected = Fraction(subsets, factorial(k))
+            quotient, remainder = divmod(subsets, factorial(k))
+            profile_counts = {
+                ",".join(str(value + 1) for value in pattern): (
+                    quotient + (index < remainder)
+                )
+                for index, pattern in enumerate(all_patterns(k))
+            }
+            profile_values = list(profile_counts.values())
+            discrepancy = max(
+                abs(Fraction(value) - expected) for value in profile_values
+            )
             case.update(
                 {
                     "patterns": factorial(k),
                     "expected_per_pattern": (
                         f"{expected.numerator}/{expected.denominator}"
                     ),
-                    "discrepancy": "0/1",
-                    "profile_min_max": [0, subsets],
+                    "discrepancy": (
+                        f"{discrepancy.numerator}/{discrepancy.denominator}"
+                    ),
+                    "profile_min_max": [min(profile_values), max(profile_values)],
+                    "profile_counts": profile_counts,
                 }
             )
             if order % 2 == 0:
@@ -416,6 +430,17 @@ class AuditContractTests(unittest.TestCase):
         wrong_range = copy.deepcopy(result)
         wrong_range["cases"][0]["profile_min_max"] = [10, -1]
         impossible_payloads.append(wrong_range)
+        wrong_discrepancy = copy.deepcopy(result)
+        wrong_discrepancy["cases"][0]["discrepancy"] = "0/1"
+        impossible_payloads.append(wrong_discrepancy)
+        mutated_profile = copy.deepcopy(result)
+        profile_keys = list(mutated_profile["cases"][0]["profile_counts"])
+        mutated_profile["cases"][0]["profile_counts"][profile_keys[0]] += 1
+        mutated_profile["cases"][0]["profile_counts"][profile_keys[1]] -= 1
+        impossible_payloads.append(mutated_profile)
+        missing_profile_bin = copy.deepcopy(result)
+        missing_profile_bin["cases"][0]["profile_counts"].pop(profile_keys[0])
+        impossible_payloads.append(missing_profile_bin)
         inflated_check = copy.deepcopy(result)
         inflated_check["construction_orders_checked"] = [1, 8000]
         impossible_payloads.append(inflated_check)
