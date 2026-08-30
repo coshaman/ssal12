@@ -4,11 +4,11 @@ Status date: 2026-08-30 KST. This owner concerns the writable successor `revisio
 
 ## Contribution type and current bottleneck
 
-The contribution is a pure extremal-combinatorics theorem with an explicit permutation construction. It closes Beniamini--Lavee--Linial's fixed-`k>4` exponent question at every order: exact same-axis collision cancellation gives the log-free `O_k(N^(k-1))` rate on their square family, and a prefix-balanced partial row plus one-point odd extension supplies all remaining orders. The late significance review identified, and the successor now records, two important non-contributions: Cooper's interval-discrepancy transfer and fixed-base self-products already supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`, and Král'--Pikhurko already imply qualitative all-fixed-`k` quasirandomness of the BLL square family. No unresolved mathematical or package bottleneck remains after the post-correction revalidation; only the author-controlled submission gates in `venue.md` remain.
+The contribution is a pure extremal-combinatorics theorem with an explicit permutation construction. It closes Beniamini--Lavee--Linial's fixed-`k>4` exponent question at every order: exact same-axis collision cancellation gives the log-free `O_k(N^(k-1))` rate on their complete rectangular cores, and a prefix-balanced partial row plus one-point odd extension supplies all remaining orders. BLL already own the full two-sided rectangular family; the partial row is the new construction component. Cooper's interval-discrepancy transfer and fixed-base self-products already supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`, and Král'--Pikhurko already imply qualitative all-fixed-`k` quasirandomness of the BLL square sequence. No unresolved mathematical or package bottleneck remains after the post-correction revalidation; only the author-controlled submission gates in `venue.md` remain.
 
 ## Exact definitions and conventions
 
-- For even `N=2E`, set `a=floor(sqrt(E))`, `b=floor(E/a)`, `r=E-ab`, and `R={ceil(jb/r):1<=j<=r}` when `r>0` (empty when `r=0`). The cell set is `F_E=([a]x[b]) union ({a+1}xR)`.
+- For even `N=2E`, set `a=floor(sqrt(E))`, `b=floor(E/a)`, `r=E-ab`, and `R={ceil(jb/r):1<=j<=r}` when `r>0` (empty when `r=0`). Since `r<a<=b`, the ceiling values are strictly increasing, so `|R|=r`. The cell set is `F_E=([a]x[b]) union ({a+1}xR)`.
 - Put two coloured points `(x,y,c)`, `c in {+1,-1}`, over every cell. The `X`- and `Y`-order keys are `(x,-cy,c)` and `(y,cx,c)`. The final `c` is redundant on distinct points but makes injectivity immediate.
 - `Pi_{2E}` is obtained by listing the `2E` points in `X`-order and recording their `Y`-ranks. For odd `N>1`, append a rightmost-and-highest point to `Pi_{N-1}`; `Pi_1` is unique.
 - The complete rectangle `[a]x[b]` is the core. For a core `k`-subset `S`, `r_x(S),r_y(S)` count distinct original coordinates and `d(S)=2k-r_x(S)-r_y(S)`.
@@ -18,9 +18,9 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 ### C-ORD: exact total orders and geometric realization
 
-**Claim.** The two keys are injective on `F_E x {+1,-1}`. With `M=max(a+1,b)`, every `epsilon>0` satisfying `tan(epsilon)<1/(2M)` makes rotation of colour `c` through `c epsilon` induce exactly these orders.
+**Claim.** The two keys are injective on `F_E x {+1,-1}`. With `M=max(a+1,b)`, every `0<epsilon<arctan(1/(2M))` makes rotation of colour `c` through `c epsilon` induce exactly these orders.
 
-**Dependencies.** Elementary comparison of points with unequal original coordinates and direct tie evaluation. No external theorem.
+**Dependencies.** Elementary comparison of points with unequal original coordinates and direct tie evaluation. The principal-interval bound is essential: the weaker periodic condition `epsilon>0` and `tan(epsilon)<1/(2M)` admits `epsilon=pi`, which collapses the two copies already at `N=2`. No external theorem.
 
 **Obligations.** Check both signs, same-cell opposite colours, strictness of the margin, unequal-coordinate preservation on both axes, and tie resolution. The manuscript gives the symbolic comparison; the scaled-geometric oracle implements independent integer perturbation coordinates.
 
@@ -52,7 +52,7 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 **Claim.** The mechanical set `R` has prefix counts `|R intersect [z]|=floor(rz/b)`. For each rank polynomial `f_t(y)=C(y-1,t-1)C(b-y,k-t)`, summation by parts and Pascal's identity give `sum_{y in R}f_t(y)=(r/b)C(b,k)+O_k(b^(k-1))`, uniformly in `t`.
 
-**Dependencies.** Exact prefix formula, zero total prefix error, discrete Abel summation, Pascal's identity, and Vandermonde's identity.
+**Dependencies.** The inequality `r<a<=b` first makes `j -> ceil(jb/r)` injective. The exact prefix formula, zero total prefix error, discrete Abel summation, Pascal's identity, and Vandermonde's identity then give the estimate.
 
 **Obligations.** Isolate all classes with two partial points or any coordinate collision at total size `O_k(E^(k-1))`; derive the clean one-partial-point formula rather than infer it from finite data. Manuscript Sections 3 and 5 satisfy these obligations.
 
@@ -78,7 +78,7 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 **Dependencies.** Current primary-source/citation-chain audit in `literature.md`; never an absolute novelty claim.
 
-**Known overlap.** BLL Definition 5.6 defines the square construction and Theorem 8 computes its `k=4` profile. Král'--Pikhurko's 4-point characterization already turns that estimate into qualitative all-fixed-`k` quasirandomness. Cooper's interval-discrepancy transfer and fixed-base self-products supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`; they do not establish an exact logarithmic-loss profile order. The new content is therefore the log-free finite rate from collision cancellation and the every-order balanced boundary, not the grid, qualitative universality, or the existence of a prior near-optimal quantitative family.
+**Known overlap.** BLL Definition 5.6 defines the full rectangular two-sided construction `ES^pm(n,m)`, and Theorem 8 computes the square specialization's `k=4` profile. Král'--Pikhurko's 4-point characterization already turns that square estimate into qualitative all-fixed-`k` quasirandomness. Cooper's interval-discrepancy transfer and fixed-base self-products supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`; they do not establish an exact logarithmic-loss profile order. The new content is therefore the log-free finite rate from collision cancellation and the every-order balanced boundary, not any complete rectangular core, qualitative universality, or the existence of a prior near-optimal quantitative family.
 
 ## Current limitations and inherited-risk dispositions
 
@@ -114,7 +114,7 @@ For an even order `N=2E`, let
 - `R={ceil(jb/r): 1<=j<=r}` if `r>0`, and `R=empty` if `r=0`;
 - `F=([a] x [b]) union ({a+1} x R)`.
 
-Thus `|F|=E`, `0<=r<a`, and `a<=b<=a+2`. Put two coloured copies over every cell of `F` and order them by the same exact keys as the square construction:
+Since `r<a<=b`, one has `b/r>1` when `r>0`; therefore the ceiling values are strictly increasing and `|R|=r`. Thus `|F|=E`, `0<=r<a`, and `a<=b<=a+2`. Put two coloured copies over every cell of `F` and order them by the same exact keys as the BLL rectangular core:
 
 `(x,y,c) <_X (x',y',c')` by `(x,-cy,c)`, and
 `(x,y,c) <_Y (x',y',c')` by `(y,cx,c)`.

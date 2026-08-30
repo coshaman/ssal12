@@ -83,8 +83,9 @@ For every fixed $k\geq4$, Beniamini--Lavee--Linial proved
 \]
 They also introduced the two-sided Erd\H{o}s--Szekeres permutation,
 formed from oppositely rotated copies of an $m\times m$ grid, and
-computed that its $4$-profile has discrepancy $\Theta(m^6)$ at order
-$2m^2$ \cite[Definition~5.6 and Theorem~8]{BLL}.  Their Section~7 asks
+used polynomial interpolation to compute its $4$-profile discrepancy
+$2m^6/9+O(m^5)$ at order $2m^2$
+\cite[Definition~5.6 and Theorem~8]{BLL}.  Their Section~7 asks
 whether the lower bound remains tight for $k>4$, or whether the true
 order increases to the $N^{k-1/2}$ scale typical of a random
 permutation.
@@ -127,14 +128,15 @@ row form a set whose discrepancy in every prefix is less than one.  A
 discrete summation-by-parts argument then controls the only class of
 subsets that is too numerous to discard directly.
 
-The construction is Beniamini--Lavee--Linial's construction when the
-core is square and the partial row is empty.  The new ingredients are
-the all-$k$ collision decomposition and the balanced-boundary argument;
-we do not claim the underlying two-sided grid as new.
+Every complete rectangular core is Beniamini--Lavee--Linial's
+two-sided Erd\H{o}s--Szekeres construction.  The new construction
+component is the prefix-balanced partial row; the new analysis is the
+all-$k$ collision decomposition together with the boundary argument.
 
 \section{The every-order construction}
 
-We first treat even order.  Write $N=2E$ and set
+Write $[s]=\{1,\ldots,s\}$ and compare tuple-valued keys
+lexicographically.  For even order, write $N=2E$ and set
 \[
  a=\lfloor\sqrt E\rfloor,
  \qquad b=\left\lfloor\frac Ea\right\rfloor,
@@ -151,7 +153,8 @@ If $r>0$, define
    =\left\{\left\lceil\frac{jb}{r}\right\rceil:1\leq j\leq r\right\}
    \subseteq[b];
 \]
-put $R=\varnothing$ when $r=0$.  Our cell set is
+When $r>0$, \eqref{eq:shape} gives $b/r>1$, so the $r$ ceiling values
+are distinct and $|R|=r$.  Put $R=\varnothing$ when $r=0$.  Our cell set is
 \[
  F_E=([a]\times[b])\,\cup\,(\{a+1\}\times R),
 \]
@@ -173,7 +176,7 @@ $K_Y$-order defines $\Pi_{2E}\in\Ssym_{2E}$.
 The final coordinate in each key is redundant for distinct points in
 our set, but makes injectivity immediate.  These orders also have an
 exact geometric realization.  Put $M=\max\{a+1,b\}$ and choose
-$\varepsilon>0$ with $\tan\varepsilon<1/(2M)$.  Rotate the copy of
+$0<\varepsilon<\arctan(1/(2M))$.  Rotate the copy of
 colour $c$ through angle $c\varepsilon$; its coordinates become
 \[
  (x\cos\varepsilon-cy\sin\varepsilon,\quad
@@ -185,9 +188,9 @@ most $2b\sin\varepsilon$; hence unequal $x$-coordinates keep their
 order.  The analogous bound $2(a+1)\sin\varepsilon$ handles unequal
 $y$-coordinates.  Original ties are resolved by $-cy$ and $cx$.
 Therefore the rotated coordinate orders are precisely
-\eqref{eq:keys}.  When $r=0$ and $a=b$, this is the sufficiently
-small-angle two-sided Erd\H{o}s--Szekeres order type of
-Beniamini--Lavee--Linial \cite{BLL}.
+\eqref{eq:keys}.  On the complete core this is Beniamini--Lavee--Linial's
+sufficiently-small-angle order type $\mathrm{ES}^{\pm}(a,b)$; if $r=0$,
+it is the whole construction \cite[Definition~5.6]{BLL}.
 
 For odd $N>1$, obtain $\Pi_N$ from $\Pi_{N-1}$ by appending a point that
 is both rightmost and highest.  Let $\Pi_1$ be the unique permutation of
@@ -270,11 +273,12 @@ the numbers of distinct $x$- and $y$-coordinates, and define its
 \begin{lemma}[same-axis pair-collision cancellation]
 \label{lem:core-uniform}
 For every fixed $x$-coordinate multiset and fixed set of distinct
-$y$-coordinates, the corresponding coloured subsets are pattern-uniform
-if every $x$-multiplicity is at most two.  Symmetrically, the same holds
+$y$-coordinates, every pattern occurs equally often among the
+corresponding coloured subsets if every $x$-multiplicity is at most two.
+Symmetrically, the same holds
 for a fixed set of distinct $x$-coordinates and a fixed $y$-coordinate
 multiset whose multiplicities are at most two.  In particular, the
-layers $d=0$ and $d=1$ are separately pattern-uniform.
+layers $d=0$ and $d=1$ separately have equal counts for all patterns.
 \end{lemma}
 
 \begin{proof}
@@ -440,20 +444,18 @@ exactly uniform collision strata, remains open.
 
 \section{Finite verification}
 
-The proof is combinatorial and does not rely on computation.  A
-supplementary standard-library Python artifact provides three finite
-checks: an exact total-order construction and full-profile enumerator;
-an import-independent scaled-geometric construction oracle; and the
-closed formula \eqref{eq:A-tau} for the clean boundary class.  It also
-checks the prefix formula in Lemma~\ref{lem:prefix}, Vandermonde's
-identity, separate defect-zero and defect-one layers, same-axis pair
-layers, odd padding, zero-count patterns, and the square
-$N=50,k=5$ counts.  Its README gives a one-command clean reproduction
-path.  None of these finite checks is used in the proof.
+The proof is combinatorial and does not rely on computation.  An
+accompanying standard-library Python package independently implements
+the total orders and full profiles, a scaled-geometric oracle, and the
+clean-boundary formula \eqref{eq:A-tau}.  It also checks prefix balance,
+Vandermonde's identity, collision layers, odd padding, zero-count
+patterns, and the square $N=50,k=5$ counts, and supplies a one-command
+clean reproduction script.  None of these checks is used in the proof.
 
 \begin{thebibliography}{9}
 \small
 \raggedright
+\setlength{\itemsep}{0pt}
 
 \bibitem{BLL}
 G.~Beniamini, N.~Lavee, and N.~Linial,
