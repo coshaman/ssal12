@@ -4,7 +4,7 @@ Status date: 2026-08-30 KST. This owner concerns the writable successor `revisio
 
 ## Contribution type and current bottleneck
 
-The contribution is a pure extremal-combinatorics theorem with an explicit permutation construction. It closes Beniamini--Lavee--Linial's fixed-`k>4` exponent question at every order: exact same-axis collision cancellation gives the log-free `O_k(N^(k-1))` rate on their complete rectangular cores, and a prefix-balanced partial row plus one-point odd extension supplies all remaining orders. BLL already own the full two-sided rectangular family; the partial row is the new construction component. Cooper's interval-discrepancy transfer and fixed-base self-products already supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`, and Král'--Pikhurko already imply qualitative all-fixed-`k` quasirandomness of the BLL square sequence. No unresolved mathematical or package bottleneck remains after the post-correction revalidation; only the author-controlled submission gates in `venue.md` remain.
+The contribution is a pure extremal-combinatorics theorem with an explicit permutation construction. It closes Beniamini--Lavee--Linial's fixed-`k>4` exponent question at every order, but no longer stops at that exponent: the proof tracks a simultaneous `2*3^(k-1)k^4/k!` coefficient, improves it to `4e^2k^4/k!` when `N>=2k^2+1`, gives relative balance whenever `k!k^4=o(N)`, and derives an exact composition/colour-word formula for every profile entry of every complete rectangle. The square specialization determines the leading coefficient for every fixed `k` and corrects BLL's printed `k=4` coefficient from `2/9` to `5/36`. BLL already own the full two-sided rectangular family; the partial row is the new construction component. Cooper's interval-discrepancy transfer and Král'--Pikhurko's qualitative implication remain the nearest quantitative and qualitative benchmarks. The main current risk is independent verification of the sharpened exact formula and correction, not theorem breadth.
 
 ## Exact definitions and conventions
 
@@ -12,7 +12,7 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 - Put two coloured points `(x,y,c)`, `c in {+1,-1}`, over every cell. The `X`- and `Y`-order keys are `(x,-cy,c)` and `(y,cx,c)`. The final `c` is redundant on distinct points but makes injectivity immediate.
 - `Pi_{2E}` is obtained by listing the `2E` points in `X`-order and recording their `Y`-ranks. For odd `N>1`, append a rightmost-and-highest point to `Pi_{N-1}`; `Pi_1` is unique.
 - The complete rectangle `[a]x[b]` is the core. For a core `k`-subset `S`, `r_x(S),r_y(S)` count distinct original coordinates and `d(S)=2k-r_x(S)-r_y(S)`.
-- For `2<=k<=N`, `#_tau(Pi_N)` ranges over all `tau in S_k`; discrepancy is the `l_infinity` distance from `binom(N,k)/k!`. Every asymptotic assertion fixes `k` first.
+- For `2<=k<=N`, `#_tau(Pi_N)` ranges over all `tau in S_k`; discrepancy is the `l_infinity` distance from `binom(N,k)/k!`. The extremal `Theta_k` and square leading-coefficient assertions fix `k`, while the explicit family bound is simultaneous and yields a separate growing-`k` corollary.
 
 ## Claim-dependency map
 
@@ -42,15 +42,16 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 ### C-BAD: second-order population bound
 
-**Claim.** On the near-square `a x b` core, the number of subsets with `d>=2` is `O_k(b^(2k-2))=O_k(E^(k-1))`.
+**Claim.** On the near-square `a x b` core, the number of subsets with `d>=2` is at most
+`(2^k/k!) C(k(k-1),2) b^(2k-2)`.
 
-**Dependencies.** For an ordered selection, equality partitions `P_x,P_y` have block counts summing to at most `2k-2`. There are at most `B_k^2` partition pairs, at most `a^s b^t` coordinate assignments, and `2^k` colour assignments. The relation `a<=b<=a+2` converts this to the stated order.
+**Dependencies.** There are `k(k-1)` elementary pair-equality events over the two axes. Defect at least two forces at least two distinct events; any two impose two independent coordinate equalities. Union bound over event pairs, choose colors, then divide exactly by the `k!` injective labelings of every genuine subset.
 
-**Obligations.** Counting non-distinct ordered tuples is harmless because only an upper bound is needed; passing to subsets only decreases it. This avoids relying on an unjustified exact division.
+**Obligations.** Counting non-distinct labelled tuples is harmless because only an upper bound is needed. The division by `k!` is justified only after restricting the target to genuine distinct subsets, each of which has exactly `k!` labelings.
 
 ### C-BOUNDARY: balanced partial row
 
-**Claim.** The mechanical set `R` has prefix counts `|R intersect [z]|=floor(rz/b)`. For each rank polynomial `f_t(y)=C(y-1,t-1)C(b-y,k-t)`, summation by parts and Pascal's identity give `sum_{y in R}f_t(y)=(r/b)C(b,k)+O_k(b^(k-1))`, uniformly in `t`.
+**Claim.** The mechanical set `R` has prefix counts `|R intersect [z]|=floor(rz/b)`. For each rank polynomial `f_t(y)=C(y-1,t-1)C(b-y,k-t)`, summation by parts, Pascal, and Vandermonde give error at most `v_t C(b-1,k-1)`, where `v_t=1` at the two endpoint ranks and `v_t=2` otherwise.
 
 **Dependencies.** The inequality `r<a<=b` first makes `j -> ceil(jb/r)` injective. The exact prefix formula, zero total prefix error, discrete Abel summation, Pascal's identity, and Vandermonde's identity then give the estimate.
 
@@ -58,11 +59,22 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 ### C-UPPER: all-pattern upper bound
 
-**Claim.** For every fixed `k>=2`, one explicit family independent of `k` satisfies `delta_{Pi_N,k}<=C_k N^(k-1)` for every `N>=k`.
+**Claim.** For all `2<=k<=N`, one explicit family independent of `k` satisfies
+`delta_{Pi_N,k} <= 2*3^(k-1) k^4 N^(k-1)/k!`. If `N>=2k^2+1`, the coefficient improves to `4e^2 k^4/k!`. Hence absolute profile-density error is at most `6e^2 k^4/N`, while relative error is at most `6e^2 k^4 k!/N`.
 
-**Dependencies.** C-D0, C-D1X/Y, C-BAD, and C-BOUNDARY for even orders. Appending one northeast point changes each count and the uniform target by `O_k(N^(k-1))`; this is applied only when the base order has at least `k` points. The exceptional odd boundary `N=k` is absorbed into `C_k`.
+**Dependencies.** C-D0, C-D1X/Y, C-BAD, and C-BOUNDARY for even orders. Put `rho=b^2/E`, so `rho<=3` globally and `rho<=1+2/k` once `E>=k^2`. The proof-owned coefficient `C_rho(k)` tracks clean boundary, core defect, one-partial collision, two-partial/shared-y, and odd padding terms separately. One-point padding costs exactly at most `(1-1/k!)C(M,k-1)`.
 
-**Obligations.** Use exact arithmetic in validation. Clarify simultaneous-family language: one sequence `(Pi_N)_N` works for every fixed `k`, but constants depend on `k` and no growing-`k` assertion is made.
+**Obligations.** Preserve the factorial denominators instead of discarding them; handle odd `N=k` directly rather than by padding. For normalized bounds use `C(N,k)>=(3/4)N^k/k!` when `N>=2k^2+1`. Distinguish absolute density balance (`k=o(N^(1/4))`) from relative balance (`k!k^4=o(N)`, in particular `k<=(1-epsilon)log N/log log N`).
+
+### C-EXACT: exact rectangular profile and square leading coefficients
+
+**Claim.** For compositions `alpha,beta` of `k`, let `w_tau(alpha,beta)` count colour words whose same-coordinate tie keys realize `tau`. Then
+`#_tau(ES^pm(a,b))=sum w_tau(alpha,beta) C(a,len(alpha)) C(b,len(beta))` exactly. In the square specialization, centering removes every coefficient from defect zero and one; defect two gives an explicit `lambda_(k,tau)` and
+`delta=Lambda_k m^(2k-2)+O_k(m^(2k-3))`.
+
+**Evidence.** A structurally separate implementation enumerates compositions and admissible colour words, not point subsets. It agrees pattern-by-pattern with direct profiles on square cases through `k=5` and on five nonsquare rectangles through `k=5`; its total mass is `C(2ab,k)`. On squares it gives `Lambda_2=1/2`, `Lambda_3=4/9`, `Lambda_4=5/36`, `Lambda_5=1/40`, `Lambda_6=43/16200`.
+
+**Obligations.** The admissibility inequalities must encode both final tie orders and exclude repeated coloured points. The bivariate formula must choose `len(alpha)` x-values from `a` and `len(beta)` y-values from `b`. The square leading-term deduction must explicitly use exact defect-zero/one uniformity, not merely degree counting. For `k=4`, all 24 patterns fall into the six centred polynomial values printed in the manuscript; the resulting exact discrepancy is independently checked for `2<=m<=10`.
 
 ### C-THETA: exponent-tightness for fixed k>=4
 
@@ -74,18 +86,18 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 ### C-PRIORITY: bounded novelty statement
 
-**Claim candidate.** Against the dated searched corpus, no earlier source located proves the log-free `O_k(N^(k-1))` bound for every fixed pattern size on the BLL two-sided family, or extends such a bound to every order.
+**Claim candidate.** Against the dated terminology-diverse searched corpus, no earlier source located proves the log-free all-`k` rate on the BLL two-sided family, the exact composition/colour-word profile formula and general leading coefficient, the explicit growing-`k` regime, or the every-order extension.
 
 **Dependencies.** Current primary-source/citation-chain audit in `literature.md`; never an absolute novelty claim.
 
-**Known overlap.** BLL Definition 5.6 defines the full rectangular two-sided construction `ES^pm(n,m)`, and Theorem 8 computes the square specialization's `k=4` profile. Král'--Pikhurko's 4-point characterization already turns that square estimate into qualitative all-fixed-`k` quasirandomness. Cooper's interval-discrepancy transfer and fixed-base self-products supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`; they do not establish an exact logarithmic-loss profile order. The new content is therefore the log-free finite rate from collision cancellation and the every-order balanced boundary, not any complete rectangular core, qualitative universality, or the existence of a prior near-optimal quantitative family.
+**Known overlap.** BLL Definition 5.6 defines the full rectangular two-sided construction `ES^pm(n,m)` and Theorem 8 uses interpolation for the square `k=4` profile, but its printed `2/9` leading discrepancy coefficient is inconsistent with the exact profile: the corrected value is `5/36`. Král'--Pikhurko's 4-point characterization already turns asymptotic square balance into qualitative all-fixed-`k` quasirandomness. Cooper's interval-discrepancy transfer and fixed-base self-products supply the profile upper bound `O_k(N^(k-1) log N)` on orders `N=2^r`; they do not establish exact logarithmic-loss profile order. The new content is the exact profile/leading-term theorem, explicit growing-`k` control, log-free finite rate, and every-order balanced boundary, not any complete rectangular core or qualitative universality.
 
 ## Current limitations and inherited-risk dispositions
 
-1. `k` is fixed. No bound useful for growing `k=k(N)` is established; partition, colour, and summation constants grow rapidly.
-2. The proof targets the optimal exponent, not a sharp leading constant or finite-`N` optimizer.
-3. Mixed and triple defect-two layers are nonuniform; only the structurally uniform same-axis pair layers were integrated.
-4. The dated public search cannot establish absolute priority or cover unpublished/unindexed work.
+1. The explicit coefficient yields relative balance up to the factorial threshold `k!k^4=o(N)` and absolute density balance whenever `k=o(N^(1/4))`; no claim is made that either threshold is sharp.
+2. The exact formula determines the square construction's leading constant, not the sharp leading constant for the extremal minimum `delta_k(N)` or a finite-`N` optimizer.
+3. The every-order family provably has no universal normalized leading coefficient: three `k=4` subsequences have distinct limits. A full classification of all residue-dependent coefficients remains open.
+4. The dated terminology-diverse public search cannot establish absolute priority or cover unpublished/unindexed work. The stronger claims increase, rather than eliminate, the need for expert priority scrutiny.
 5. The artifact is finite diagnostic evidence, not proof of universal quantifiers; its exhaustive routes are intentionally limited to small fixed `k`.
 6. The frozen predecessor audit overwrites rather than sums layer counters. The successor uses exact `Counter` aggregation, all-pattern domains, independent formulas, and mutation-sensitive release checks; the predecessor remains unchanged as provenance.
 7. Author identities/order, affiliations, funding/conflicts, disclosure decisions, artifact licensing, and external submission authority remain author-controlled gates.
@@ -98,7 +110,7 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 ## Validation design
 
-The successor validation uses three genuinely different finite formulations: (1) direct subset enumeration from exact combinatorial total orders with `Fraction` discrepancy and an exact all-`k!` pattern-domain contract; (2) an import-independent scaled-geometric oracle that reconstructs the same permutations from integer perturbation coordinates and derives the partial row from prefix-count jumps; (3) a closed-form clean-boundary and complete-core oracle derived from the rank and collision formulas, together with exact prefix, Vandermonde, class-partition, same-axis pair-layer, core-mass, and odd-padding checks. The release driver runs these from an isolated read-only source snapshot and rejects start/end source or frozen-predecessor drift. Mutation tests are diagnostic only. Universal truth remains proof-owned.
+The successor validation uses four genuinely different finite formulations: (1) direct subset enumeration from exact combinatorial total orders with `Fraction` discrepancy and an exact all-`k!` pattern-domain contract; (2) an import-independent scaled-geometric oracle; (3) the closed-form clean-boundary oracle; and (4) the composition/colour-word rectangular formula, which never enumerates point subsets. A standalone C++ coordinate/subset enumerator independently matched 97 rectangular cases (`1<=a,b<=5`, all admissible `k<=5`, plus `k=N` degeneracies) over 4,667,323 subsets. Exact prefix, Vandermonde, class-partition, same-axis pair-layer, rectangular-profile mass/domain, leading-vector, boundary-oscillation, and simultaneous-bound checks all use exact arithmetic. The schema-3 validators reject impossible counts/ranges/shapes, negative errors, false predicates, missing/duplicated cases, missing leading or boundary entries, and malformed roots; a sparse-profile test requires `exact_discrepancy` to include omitted zero bins. Authoritative reproduction re-executes a byte-identical read-only driver copy, requires it to match live and snapshotted source, enforces exactly 22 tests, sanitizes inherited Python/TeX state, postchecks source bytes and snapshot permissions, rebuilds with `latexmk -norc`, and rechecks frozen predecessor paths. Universal truth remains proof-owned.
 
 A full proof-assistant formalization is not proportionate here. The trust-critical argument couples asymptotic equality-partition counts, discrete summation by parts, and a five-class decomposition; encoding the surrounding finite-asymptotic library would cost more than this short paper's proof and would still require a theorem-alignment audit. The scaled-geometric oracle, direct-profile enumerator, and separately implemented binomial oracle attack the construction, full finite counts, and highest-risk identity through distinct routes. Reconsider Lean/Isabelle only if a reusable asymptotic permutation-profile library appears or a reviewer identifies a proof obligation that these routes do not isolate.
 
@@ -143,9 +155,9 @@ Pascal's identity yields
  = C(y-1,t-2)C(b-y-1,k-t)
  - C(y-1,t-1)C(b-y-1,k-t-1)`,
 
-so each difference is `O_k(b^{k-2})` and the total variation is `O_k(b^{k-1})`. Vandermonde's identity gives `sum_y f_t(y)=C(b,k)`, independently of `t`. Consequently
+and Vandermonde bounds the sum of the two nonnegative terms by `2 C(b-1,k-1)`. Also `sum_y f_t(y)=C(b,k)`, independently of `t`. Consequently
 
-`sum_{y in R} f_t(y) = (r/b) C(b,k) + O_k(b^{k-1})`,
+`|sum_{y in R} f_t(y) - (r/b) C(b,k)| <= 2 C(b-1,k-1)`,
 
 uniformly in `t`.
 
@@ -154,35 +166,33 @@ uniformly in `t`.
 Call the complete rectangle `[a] x [b]` the core and the `r` cells in the last row partial cells.
 
 1. **Core, defect at most one.** The square proof uses only completeness, not equality of side lengths. Therefore all core `k`-subsets with coordinate defect zero or one are exactly pattern-uniform.
-2. **Core, defect at least two.** Equality partitions with `s+t<=2k-2` give `O_k(b^{2k-2})=O_k(E^{k-1})` subsets because `a` and `b` differ by at most two.
-3. **At least two partial-row points.** There are at most `C(2r,2) C(2E,k-2)=O_k(E^{k-1})` such subsets.
-4. **Exactly one partial-row point, but some coordinate collision.** Core `(k-1)`-subsets having any repeated coordinate number `O_k(E^{k-3/2})`; multiplication by `2r=O(sqrt(E))` gives `O_k(E^{k-1})`. A core point sharing the special point's y-coordinate contributes at most `2r(2a)C(2ab,k-2)=O_k(E^{k-1})`. There is no shared x-coordinate because the partial row is new.
+2. **Core, defect at least two.** Equality partitions give at most `2^k B_k^2 (3E)^(k-1)` subsets.
+3. **At least two partial-row points.** There are at most `2^(k-1)E^(k-1)` such subsets.
+4. **Exactly one partial-row point, but some coordinate collision.** Repeated core coordinates contribute at most `2^(k-1)k^2E^(k-1)`, and sharing the special point's y-coordinate contributes at most `2^kE^(k-1)`.
 5. **Exactly one partial-row point and no coordinate collision.** The special row is last in X-order. If a pattern `tau` has `tau(k)=t`, then its count in this class is
 
    `A_tau = 2^k C(a,k-1) sum_{y in R} f_t(y)`.
 
-   For fixed selected x-values, selected y-values, and `tau(k)=t`, the remaining entries of `tau` specify a unique bijection from core x-values to the non-special y-values; all `2^k` colourings induce the same pattern because there are no ties. The balanced partial-row lemma therefore implies that every `A_tau` differs from the average of this class by
-
-   `O_k(a^{k-1}b^{k-1})=O_k(E^{k-1})`.
+   For fixed selected x-values, selected y-values, and `tau(k)=t`, the remaining entries of `tau` specify a unique bijection from core x-values to the non-special y-values; all `2^k` colourings induce the same pattern because there are no ties. Since the rank errors sum to zero over `t`, every `A_tau` differs from the class average by at most `2^(k+1)C(a,k-1)C(b-1,k-1) <= 2^(k+1)E^(k-1)`.
 
 Let `U` be class 1, `A` class 5, and `B` the union of classes 2--4. For each pattern `tau`,
 
 `#_tau(Pi_N)-C(N,k)/k!
  = (A_tau-A/k!) + (B_tau-B/k!)`,
 
-because `U_tau=U/k!`. The first term is `O_k(E^{k-1})`, and the second has absolute value at most `B=O_k(E^{k-1})`. Thus
+because `U_tau=U/k!`. The first term has the preceding explicit bound, and the second has absolute value at most `B`. Using `B_k<=k^k` gives
 
-`delta_{Pi_N,k}=O_k(N^{k-1})`
+`delta_{Pi_N,k}<=(16 k^2)^k E^(k-1)`
 
-for every fixed `k` and every sufficiently large even `N`; finitely many smaller `N` are absorbed into the constant.
+for every even order and every `2<=k<=N`.
 
 ### Odd orders
 
-Appending one rightmost-and-highest point changes any one `k`-pattern count by at most `C(N-1,k-1)`, since only subsets containing the new point are new, provided `k<=N-1`. The uniform target changes by `C(N-1,k-1)/k!`. Therefore an `O_k(N^{k-1})` bound for `N-1` implies the same bound for odd `N>=k+1`; the sole remaining admissible odd boundary `N=k` (when `k` is odd) is absorbed into the finite adjustment of `C_k` rather than invoking an undefined `(N-1)`-point `k`-profile.
+Appending one rightmost-and-highest point changes the centered count by at most `(1-1/k!)C(N-1,k-1)`. The sole odd boundary `N=k` has discrepancy exactly `1-1/k!`. Both are absorbed by the padding term in `C_rho(k)` without a finite-case asymptotic convention.
 
 ### Consequence and exact quantifiers
 
-For each fixed `k>=2`, there is a constant `C_k` such that the explicit construction above gives a permutation of **every** order `N>=k` with discrepancy at most `C_k N^{k-1}`. Combined with Beniamini--Lavee--Linial Theorem 7, for each fixed `k>=4` the minimum possible discrepancy is `Theta_k(N^{k-1})` as `N` tends to infinity, with no subsequence restriction.
+For every `2<=k<=N`, the construction gives discrepancy at most `2*3^(k-1)k^4 N^(k-1)/k!`; when `N>=2k^2+1`, the coefficient improves to `4e^2k^4/k!`. The latter yields absolute density error at most `6e^2k^4/N` and relative error at most `6e^2k^4k!/N`. Combined with Beniamini--Lavee--Linial Theorem 7, the fixed-`k` extremal minimum is `Theta_k(N^(k-1))` for every `k>=4`.
 
 This theorem materially strengthens the predecessor. It was integrated after the balanced-row formula, exception counts, odd-order boundary, geometric realization, and broad direct finite profiles passed local and specialist checks; the surviving proof-review findings were closed by explicit quantifier and angle bounds.
 
@@ -201,4 +211,39 @@ This bounded sweep is not a proof of the universal theorem. Its role is adversar
 
 The defect-zero/one lemma extends exactly. Fix an x-coordinate multiset with `q` repeated pairs and no multiplicity above two, and fix `k` distinct y-coordinates. For any target pattern, the x-blocks determine a unique uncoloured coordinate assignment. Every repeated pair has exactly two of its four colourings giving the required local order, independently of the other pairs, and all singleton colours are free. Thus every pattern has exactly `2^q 2^(k-2q)=2^(k-q)` colourings. The y-axis statement is symmetric.
 
-An equality-partition probe at `(m,k)=(4,4),(5,4),(5,5)` found these same-axis pair types uniform and many triple/mixed types nonuniform. At `(m,k)=(4,4)`, only one defect-at-least-two type was uniform (two x-pairs with all y distinct; mass 576), while 98 realized types were nonuniform (mass 30,392). At `(5,5)`, three same-axis pair types were uniform (mass 28,800) while 713 realized types were nonuniform (mass 2,009,320). The strengthening is structurally clean but does not lower the `Theta(E^(k-1))` remainder exponent, because nonuniform triple and mixed defect-two types remain. It is integrated as Lemma 4.1; exact-constant work is therefore safely nonblocking.
+An equality-partition probe at `(m,k)=(4,4),(5,4),(5,5)` found these same-axis pair types uniform and many triple/mixed types nonuniform. At `(m,k)=(4,4)`, only one defect-at-least-two type was uniform (two x-pairs with all y distinct; mass 576), while 98 realized types were nonuniform (mass 30,392). At `(5,5)`, three same-axis pair types were uniform (mass 28,800) while 713 realized types were nonuniform (mass 2,009,320). The strengthening is structurally clean but does not lower the `Theta(E^(k-1))` remainder exponent. The exact rectangular-profile formula below now classifies these nonuniform strata collectively rather than discarding them.
+
+## Milestone strengthening: exact rectangular profile and growing pattern size (2026-08-30)
+
+For every rectangular core, each selected set has unique consecutive equality-block compositions `alpha,beta` in final X- and Y-order. Once their distinct coordinate values are chosen, the two tie-key orders depend only on a colour word. Requiring strict increase of the induced X-keys within each `alpha` block and Y-keys within each `beta` block defines `w_tau(alpha,beta)`. This gives the exact bivariate binomial-basis identity
+
+`#_tau(ES^pm(a,b)) = sum_(alpha,beta) w_tau(alpha,beta) C(a,len(alpha)) C(b,len(beta))`.
+
+The proof is a bijection, not interpolation. After centering, all coefficients from defect zero and one vanish by exact pattern uniformity. Terms of total defect two supply the coefficient of `m^(2k-2)`; higher defect has degree at most `2k-3`. Thus the formula gives a finite exact leading coefficient for every fixed `k`.
+
+The defect-two layer itself has a local closed form. With `T_x` the number of length-three position windows whose middle value is not a peak, `T_y=T_x(tau^(-1))`, and local incidence signs `H_i,V_i` as defined in the manuscript,
+
+`g_k(tau)=T_x+T_y+(11-4k)/3-(k/(k-1)) sum_i H_i V_i`,
+
+`lambda_(k,tau)=2^(k-2) g_k(tau)/(k!(k-2)!)`.
+
+This follows from a complete five-type classification: one triple or two pairs on either axis, or one pair on each axis. It reduces evaluation of the square discrepancy constant from a composition/colour-word sum to `O(k k!)`. The release artifact requires the local vector to agree exactly with the independent composition vector for every pattern through `k=6`; an additional disposable `k=7` cross-check covered all `5040` patterns, returned `Lambda_7=1/4050`, and agreed exactly (composition `191.199s`, local `0.038s`).
+
+At `k=4`, the 24 centred profile polynomials take six values with multiplicities `1,3,9,3,6,2`. Their maximum absolute value gives
+
+`delta = m^2(m^2-1)(16m^2-3)/144` for `m=2,3`, and
+`delta = 5m^2(m^2-1)(4m^2-9)/144` for `m>=4`.
+
+Hence the leading coefficient is `5/36`, not the `2/9` printed in BLL Theorem 8. This correction was found by the composition formula, then reproduced by direct subset profiles from the exact keys and by a floating-point small-angle geometric construction. The release artifact hard-codes neither the profile counts nor the proof: it computes admissible colour words, checks full domains and masses, and compares with direct enumeration.
+
+Tracking pair-equality witnesses and preserving all factorial denominators yields the global and refined coefficients above. Relative balance holds throughout `k!k^4=o(N)`, including `k<=(1-epsilon)log N/log log N`; absolute profile-density balance holds already for `k=o(N^(1/4))`. The threshold is not claimed sharp.
+
+The every-order leading constant does not exist for this family. Appending `q=O(1)` northeast points adds the leading centred vector
+
+`q 2^(k-1)(k 1_{tau(k)=k}-1)/(k!(k-1)!)`.
+
+For `k=4`, maximizing the combined vectors gives, respectively,
+
+`delta(Pi_N,4)/N^3 -> 5/288, 1/48, 1/24`
+
+along `N=2m^2, 2m^2+1, 2m^2+2`. At the last order the two partial-row points fail to be northeast only relative to `O(m)` tied top-row points, an `O(m^5)` lower-order class. Thus arithmetic boundary oscillation is proved, not merely listed as an unresolved caveat.

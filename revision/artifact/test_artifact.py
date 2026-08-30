@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import unittest
 from collections import Counter
 from fractions import Fraction
@@ -25,7 +26,15 @@ from revision.artifact.profiles import (
     clean_partial_formula,
     direct_profile,
     exact_discrepancy,
+    explicit_bound_coefficient,
+    global_bound_coefficient,
     merge_profiles,
+    northeast_appended_leading_coefficients,
+    rectangular_profile_formula,
+    square_leading_coefficients,
+    square_leading_discrepancy,
+    square_local_leading_coefficients,
+    square_profile_formula,
     standardise,
     vandermonde_sums,
 )
@@ -85,10 +94,169 @@ class EveryOrderConstructionTests(unittest.TestCase):
                     )
 
 
+class ExactCoreFormulaTests(unittest.TestCase):
+    def test_rectangular_formula_matches_independent_direct_profiles(self):
+        for rows, columns, k in (
+            (1, 3, 2),
+            (1, 3, 3),
+            (1, 4, 4),
+            (2, 1, 3),
+            (2, 3, 2),
+            (2, 3, 3),
+            (2, 4, 4),
+            (3, 4, 5),
+            (3, 5, 4),
+        ):
+            with self.subTest(rows=rows, columns=columns, k=k):
+                points = tuple(
+                    (x, y, colour)
+                    for x in range(1, rows + 1)
+                    for y in range(1, columns + 1)
+                    for colour in (-1, 1)
+                )
+                x_order = sorted(
+                    points,
+                    key=lambda point: (
+                        point[0],
+                        -point[2] * point[1],
+                        point[2],
+                    ),
+                )
+                y_order = sorted(
+                    points,
+                    key=lambda point: (
+                        point[1],
+                        point[2] * point[0],
+                        point[2],
+                    ),
+                )
+                y_ranks = {point: rank for rank, point in enumerate(y_order)}
+                direct = Counter(
+                    {pattern: 0 for pattern in all_patterns(k)}
+                )
+                for chosen in combinations(x_order, k):
+                    pattern = standardise(
+                        tuple(y_ranks[point] for point in chosen)
+                    )
+                    direct[pattern] += 1
+                formula = rectangular_profile_formula(rows, columns, k)
+                self.assertEqual(formula, direct)
+                self.assertEqual(sum(formula.values()), comb(len(points), k))
+
+    def test_binomial_basis_formula_matches_direct_profiles(self):
+        for side, k in (
+            (2, 2),
+            (3, 3),
+            (4, 4),
+            (5, 4),
+            (3, 5),
+            (4, 5),
+            (5, 5),
+        ):
+            with self.subTest(side=side, k=k):
+                formula = square_profile_formula(side, k)
+                direct = direct_profile(2 * side * side, k)
+                self.assertEqual(formula, direct)
+                self.assertEqual(sum(formula.values()), comb(2 * side * side, k))
+
+    def test_leading_coefficients_are_centred_and_have_exact_small_k_values(self):
+        expected = {
+            2: Fraction(1, 2),
+            3: Fraction(4, 9),
+            4: Fraction(5, 36),
+            5: Fraction(1, 40),
+            6: Fraction(43, 16200),
+        }
+        for k, coefficient in expected.items():
+            with self.subTest(k=k):
+                leading = square_leading_coefficients(k)
+                self.assertEqual(set(leading), set(all_patterns(k)))
+                self.assertEqual(sum(leading.values(), Fraction(0)), 0)
+                self.assertEqual(square_leading_discrepancy(k), coefficient)
+
+    def test_local_defect_two_formula_and_boundary_oscillation(self):
+        for k in range(2, 7):
+            with self.subTest(k=k):
+                self.assertEqual(
+                    square_local_leading_coefficients(k),
+                    square_leading_coefficients(k),
+                )
+        expected = {
+            0: Fraction(5, 36),
+            1: Fraction(1, 6),
+            2: Fraction(1, 3),
+        }
+        for appended_points, coefficient in expected.items():
+            with self.subTest(appended_points=appended_points):
+                leading = northeast_appended_leading_coefficients(
+                    4, appended_points
+                )
+                self.assertEqual(max(abs(value) for value in leading.values()), coefficient)
+                self.assertEqual(sum(leading.values(), Fraction(0)), 0)
+
+    def test_explicit_simultaneous_bound_coefficients(self):
+        for k in range(2, 101):
+            with self.subTest(k=k):
+                global_exact = explicit_bound_coefficient(k, Fraction(3))
+                refined_exact = explicit_bound_coefficient(
+                    k, Fraction(k + 2, k)
+                )
+                self.assertLessEqual(global_exact, global_bound_coefficient(k))
+                # This stronger rational check implies the manuscript's
+                # 4*e^2 bound because e^2 > 2.
+                self.assertLessEqual(
+                    refined_exact,
+                    Fraction(8 * k**4, factorial(k)),
+                )
+        with self.assertRaises(ValueError):
+            explicit_bound_coefficient(2, Fraction(0))
+
+    def test_exact_discrepancy_includes_omitted_zero_bins(self):
+        patterns = all_patterns(3)
+        sparse = Counter({pattern: 4 for pattern in patterns[:-1]})
+        self.assertNotIn(patterns[-1], sparse)
+        self.assertEqual(exact_discrepancy(sparse, 6, 3), Fraction(10, 3))
+
+    def test_square_four_profile_has_the_correct_exact_discrepancy(self):
+        identity = tuple(range(4))
+        for side in range(2, 11):
+            with self.subTest(side=side):
+                profile = square_profile_formula(side, 4)
+                order = 2 * side * side
+                identity_deviation = abs(
+                    Fraction(profile[identity]) - Fraction(comb(order, 4), factorial(4))
+                )
+                expected_identity = Fraction(
+                    5 * side**2 * (side**2 - 1) * (4 * side**2 - 9), 144
+                )
+                self.assertEqual(identity_deviation, expected_identity)
+                target = Fraction(comb(order, 4), factorial(4))
+                scale = Fraction(144, side**2 * (side**2 - 1))
+                observed_classes = Counter(
+                    (Fraction(value) - target) * scale
+                    for value in profile.values()
+                )
+                expected_classes = Counter()
+                for value, multiplicity in (
+                    (-5 * (4 * side**2 - 9), 1),
+                    (-(12 * side**2 - 13), 3),
+                    (4 * side**2 - 3, 9),
+                    (-(4 * side**2 - 5), 3),
+                    (-11, 6),
+                    (16 * side**2 - 3, 2),
+                ):
+                    expected_classes[value] += multiplicity
+                self.assertEqual(observed_classes, expected_classes)
+                if side >= 4:
+                    self.assertEqual(
+                        exact_discrepancy(profile, order, 4), expected_identity
+                    )
+
+
 class AuditContractTests(unittest.TestCase):
     def test_false_scientific_predicate_and_missing_case_are_release_blocking(self):
         result: dict = {name: True for name in REQUIRED_PREDICATES}
-        result["schema"] = 1
+        result["schema"] = 3
         result["cases"] = [
             {
                 "order": order,
@@ -119,6 +287,67 @@ class AuditContractTests(unittest.TestCase):
                 (45, 5),
             )
         ]
+        for case in result["cases"]:
+            order, k = case["order"], case["k"]
+            subsets = comb(order, k)
+            expected = Fraction(subsets, factorial(k))
+            case.update(
+                {
+                    "patterns": factorial(k),
+                    "expected_per_pattern": (
+                        f"{expected.numerator}/{expected.denominator}"
+                    ),
+                    "discrepancy": "0/1",
+                    "profile_min_max": [0, subsets],
+                }
+            )
+            if order % 2 == 0:
+                shape = even_shape(order)
+                core_expected = expected_core_good_per_pattern(order, k)
+                core_mass = factorial(k) * core_expected
+                case.update(
+                    {
+                        "shape": {
+                            **shape.__dict__,
+                            "partial_columns": list(shape.partial_columns),
+                        },
+                        "class_sizes": {
+                            "core_good": core_mass,
+                            "core_bad": subsets - core_mass,
+                            "partial_at_least_two": 0,
+                            "partial_one_collision": 0,
+                            "partial_one_clean": 0,
+                        },
+                        "core_good_expected_per_pattern": core_expected,
+                        "core_good_min_max": [core_expected, core_expected],
+                    }
+                )
+        result["square_formula_cases"] = [
+            {
+                "side": side,
+                "order": 2 * side * side,
+                "k": k,
+                "formula_equals_direct": True,
+                "formula_domain_exact": True,
+                "formula_mass": comb(2 * side * side, k),
+                "expected_mass": comb(2 * side * side, k),
+            }
+            for side, k in ((2, 2), (3, 3), (4, 4), (4, 5))
+        ]
+        result["square_leading_discrepancy"] = {
+            "2": "1/2",
+            "3": "4/9",
+            "4": "5/36",
+            "5": "1/40",
+            "6": "43/16200",
+        }
+        result["square_four_boundary_leading"] = {
+            "0": "5/36",
+            "1": "1/6",
+            "2": "1/3",
+        }
+        result["construction_orders_checked"] = [1, 80]
+        result["geometric_oracle_orders_checked"] = [1, 100]
         validate_result(result)
         validate_audit_contract(result)
 
@@ -140,6 +369,73 @@ class AuditContractTests(unittest.TestCase):
             validate_result(erased_core)
         with self.assertRaises(RuntimeError):
             validate_audit_contract(erased_core)
+
+        broken_square = {
+            **result,
+            "square_formula_cases": [
+                dict(case) for case in result["square_formula_cases"]
+            ],
+        }
+        broken_square["square_formula_cases"][0]["formula_domain_exact"] = False
+        with self.assertRaises(RuntimeError):
+            validate_result(broken_square)
+        with self.assertRaises(RuntimeError):
+            validate_audit_contract(broken_square)
+
+        missing_leading = dict(result)
+        missing_leading["square_leading_discrepancy"] = {
+            key: value
+            for key, value in result["square_leading_discrepancy"].items()
+            if key != "6"
+        }
+        with self.assertRaises(RuntimeError):
+            validate_result(missing_leading)
+        with self.assertRaises(RuntimeError):
+            validate_audit_contract(missing_leading)
+
+        wrong_boundary = dict(result)
+        wrong_boundary["square_four_boundary_leading"] = {
+            **result["square_four_boundary_leading"],
+            "2": "1/4",
+        }
+        with self.assertRaises(RuntimeError):
+            validate_result(wrong_boundary)
+        with self.assertRaises(RuntimeError):
+            validate_audit_contract(wrong_boundary)
+
+        impossible_payloads = []
+        impossible_patterns = copy.deepcopy(result)
+        impossible_patterns["cases"][0]["patterns"] = 0
+        impossible_payloads.append(impossible_patterns)
+        negative_prefix = copy.deepcopy(result)
+        negative_prefix["cases"][0]["balanced_prefix_max_abs_error"] = "-999/1"
+        impossible_payloads.append(negative_prefix)
+        negative_class = copy.deepcopy(result)
+        negative_class["cases"][0]["class_sizes"]["core_bad"] = -1
+        impossible_payloads.append(negative_class)
+        wrong_range = copy.deepcopy(result)
+        wrong_range["cases"][0]["profile_min_max"] = [10, -1]
+        impossible_payloads.append(wrong_range)
+        inflated_check = copy.deepcopy(result)
+        inflated_check["construction_orders_checked"] = [1, 8000]
+        impossible_payloads.append(inflated_check)
+        for payload in impossible_payloads:
+            with self.assertRaises(RuntimeError):
+                validate_result(payload)
+            with self.assertRaises(RuntimeError):
+                validate_audit_contract(payload)
+
+        float_identifier = copy.deepcopy(result)
+        float_identifier["cases"][0]["order"] = 8.0
+        for malformed in (
+            None,
+            {**result, "cases": [None]},
+            float_identifier,
+        ):
+            with self.assertRaises(RuntimeError):
+                validate_result(malformed)  # type: ignore[arg-type]
+            with self.assertRaises(RuntimeError):
+                validate_audit_contract(malformed)  # type: ignore[arg-type]
 
 
 class IndependentProfileTests(unittest.TestCase):

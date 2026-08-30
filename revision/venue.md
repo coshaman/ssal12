@@ -4,11 +4,11 @@ Refreshed: 2026-08-30 KST from official publisher pages. The science, not a dead
 
 ## Recommendation
 
-**Strongest credible target: Combinatorica, as a short note, if the central proof and independent validation survive.**
+**Strongest credible target: Combinatorica, as a focused article, if the sharpened exact-profile theorem and coefficient correction survive independent validation.**
 
 Fit, not prestige, drives this recommendation. The paper closes an exponent question explicitly posed in a 2025 Combinatorica article and analyzes that article’s own two-sided Erdos--Szekeres construction. The result is a compact structural theorem in extremal/permutation combinatorics, not an algorithms or systems contribution. Combinatorica’s current instructions explicitly welcome short notes and demand motivation, background, exact references, and non-specialist clarity. That is precisely the package this successor must become.
 
-This is a credible stretch target, not an acceptance prediction. The frozen predecessor was too thin: it under-attributed the construction, had only one reference, gave no proof roadmap beyond the short argument, and its computational audit has a total-profile aggregation defect. The successor now credits Beniamini--Lavee--Linial for the full rectangular two-sided family, supplies the every-order theorem, full boundary proof, and an independent artifact. Its corrected significance claim is precise rather than maximalist: Cooper's generic transfer and fixed-base products supply an upper bound with a logarithmic loss on geometric orders, Král'--Pikhurko already supply the qualitative implication, and the successor contributes the same-axis cancellation proof yielding the optimal-order finite rate plus the prefix-balanced all-order extension.
+This remains a venue recommendation, not an acceptance prediction, but scientific narrowness is no longer the dominant weakness. Beyond closing the stated exponent problem at every order, the successor now gives an exact bivariate binomial-basis formula for every complete rectangular core, a local general-`k` formula for the square leading vector, a correction of the printed `k=4` coefficient, explicit growing-`k` relative balance, and three distinct arithmetic subsequential limits for the every-order family's normalized `4`-discrepancy. Cooper's logarithmic-loss benchmark and Král'--Pikhurko's qualitative implication remain clearly delimited. If the correction and exact/local formulas survive adversarial review, the result is a direct substantive continuation of a Combinatorica paper rather than merely a one-logarithm refinement.
 
 ## Official Combinatorica requirements
 
@@ -49,14 +49,15 @@ STOC/FOCS/SODA/ICALP are not selected merely for prestige. The stabilized contri
 
 The official Combinatorica volume 46 issue 1 page was inspected. A representative 2026 article, Luka Milicevic’s “Good Bounds for Sets Lacking Skew Corners” (published 7 January 2026), presents an explicit prior open problem, sharply positions simultaneous independent work, states a headline theorem early, and gives a proof overview tied to established methods. Its depth is not a minimum-length rule, but it calibrates the expected narrative: exact problem lineage, a precise theorem, transparent novelty boundaries, and enough intuition for readers outside the immediate niche.
 
-The present paper can meet that bar as a short note because it explains the same-axis pair cancellation and prefix-balanced boundary, distinguishes them from Beniamini--Lavee--Linial’s `k=4` interpolation, Cooper's logarithmic-loss benchmark, and the prior qualitative quasirandomness implication, and gives obligation-level counting rather than relying on computational examples.
+The present paper can meet that bar because it states the exact composition formula, the local defect-two leading vector, the corrected coefficient and arithmetic boundary oscillation, explains the same-axis cancellation and prefix-balanced boundary, distinguishes all claims from Beniamini--Lavee--Linial, Cooper, and Král'--Pikhurko, and gives obligation-level proofs backed by independent exact formulations rather than relying on interpolation or examples.
 
 ## Submission-readiness gates
 
 ### Scientific/package gates owned by this revision
 
+- The exact rectangular-profile bijection, local defect-two formula, all six `k=4` profile values, correction from `2/9` to `5/36`, and three boundary subsequential limits must survive independent hand derivation, direct enumeration on square and nonsquare cores, and source-normalization checks.
 - The same-axis cancellation and every-order boundary proof must survive independent finite checks and a second derivation.
-- The bad-layer count and fixed-`k` asymptotic quantifiers must be explicit.
+- The pair-equality witness count, exact `C_rho(k)` ledger, factorial denominators, and odd padding term must justify the global `2*3^(k-1)k^4/k!` coefficient, the refined `4e^2k^4/k!` coefficient, and both normalized growing-`k` conclusions without silently reverting to fixed `k`.
 - The predecessor audit aggregation bug must not propagate; the successor verifier must sum all defect layers and include zero-count patterns using exact arithmetic.
 - Construction attribution and the dated novelty boundary must be corrected.
 - A clean one-command build/verification path, fresh reproductions, reference closure, text extraction, and visual PDF inspection must pass.
