@@ -48,6 +48,7 @@ This is the sole frontier. A finding is closed only after integration or an evid
 | ART-006 | P1 | CLOSED | Startup source-load TOCTOU, symbolic-link sources, and writable snapshot risk. | Byte-copy re-execution, rejection of both a symlink `revision/` root and interior links, live/driver/snapshot hash equality, read-only snapshot, and post-run hash/permission checks remain enforced. |
 | ART-007 | P1 | CLOSED | The LaTeX recorder check ignored relative `INPUT` paths. | The parser now requires the recorded working directory, resolves absolute and relative inputs, and restricts both to snapshot/output/system TeX roots; a relative escape regression is included. |
 | ART-008 | P2 | CLOSED—DISPROPORTIONATE | Copying every `revision/` file makes unrelated notes part of the reproducibility hash. | This is intentionally fail-closed: the source package is small, and hashing all successor files prevents hidden drift. A whitelist would reduce coverage without a current external packaging contract. |
+| ART-009 | P1 | CLOSED | A historical mutation screen showed that the suite checked the exact simultaneous coefficient only against a potentially mutable upper-envelope helper, so zeroing the exact ledger or doubling the published envelope could survive. | The existing coefficient test now reconstructs `C_rho(k)` independently and pins the published envelopes literally to `16k^3/(3k!)` and `14k^3/(3k!)` for `2<=k<=100`. |
 | REP-001 | P1 | CLOSED | Prior generated outputs were historical rather than authoritative after edits. | Final twin reproduction is a mandatory close step; only post-integration schema-4 products will be authoritative. |
 | REP-002 | P1 | CLOSED | PDF text, font, warning, visual, and deterministic-product checks could diverge. | Driver checks logs/text/fonts/inputs; final close includes twin byte comparison and visual inspection. |
 | REP-003 | P1 | CLOSED | Recording current reproduction hashes inside `frontier.md` changed a source that the recorded manifest itself hashed, so the record could never describe the exact final source tree. | The frontier now names stable twin output locations but leaves product hashes in their out-of-tree manifests; no successor source is changed after the source-exact twins run. |
@@ -86,7 +87,7 @@ Reported flaws were repaired before integration: malformed ellipsis at `m=2`, un
 No known P0 or P1 issue remains within local authority. Every known potentially material scientific direction—leading constants, aspect dependence, growing length, structural perturbations, converses/tightness, and priority—was integrated or terminally obstructed with evidence. The remaining gates are external author decisions listed in EDIT-002.
 
 Source-exact authoritative twin reproductions are stored at
-`/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v19-{1,2}`.  Their
+`/home/jihoon/tmp/tasks/ssal12/reproduction-saturation-v20-{1,2}`.  Their
 out-of-tree `manifest.json` files carry the exact source and product
 SHA-256 inventories; the twins are byte-identical.  Both runs passed 26
 unskipped tests, schema-4 exact audit, frozen-predecessor comparison,

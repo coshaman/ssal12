@@ -38,7 +38,7 @@ The partial row is split into the exact clean layer, one-boundary collision clas
 - global coefficient `<16 k^3/(3k!)`;
 - near-square coefficient `<14 k^3/(3k!)` when `N>=2k^2+1`.
 
-The coarse normalized consequence is absolute density error `<7k^3/N`, hence balance for `k=o(N^(1/3))`.
+The coarse normalized consequence is absolute density error `<7k^3/N`, hence balance for `k=o(N^(1/3))`. The artifact independently reconstructs the exact `C_rho(k)` ledger and pins the two published envelopes literally as `16k^3/(3k!)` and `14k^3/(3k!)` for every `2<=k<=100`, rather than only comparing two mutable helpers.
 
 ## 3. Factorial-preserving ledger
 

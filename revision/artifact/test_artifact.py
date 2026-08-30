@@ -349,9 +349,38 @@ class ExactCoreFormulaTests(unittest.TestCase):
         for k in range(2, 101):
             with self.subTest(k=k):
                 global_exact = explicit_bound_coefficient(k, Fraction(3))
-                refined_exact = explicit_bound_coefficient(
-                    k, Fraction(k + 2, k)
+                refined_aspect = Fraction(k + 2, k)
+                refined_exact = explicit_bound_coefficient(k, refined_aspect)
+                self.assertEqual(
+                    global_bound_coefficient(k),
+                    Fraction(16 * k**3, 3 * factorial(k)),
                 )
+                self.assertEqual(
+                    near_square_bound_coefficient(k),
+                    Fraction(14 * k**3, 3 * factorial(k)),
+                )
+                beta = Fraction(factorial(k) - 1, factorial(k))
+                endpoint_variation = 1 if k == 2 else 2
+                one_collision = (k - 1) * (k - 2)
+                for rho, observed in (
+                    (Fraction(3), global_exact),
+                    (refined_aspect, refined_exact),
+                ):
+                    interaction = (
+                        comb(k, 3) * (rho + 1 / rho)
+                        + comb(k, 2) * (2 * k - 3)
+                    )
+                    expected_exact = (
+                        Fraction(2 * endpoint_variation, factorial(k - 1) ** 2)
+                        + Fraction(2 * interaction, factorial(k))
+                        + beta
+                        * (
+                            Fraction(2 * one_collision, factorial(k - 1))
+                            + Fraction(3, factorial(k - 2))
+                        )
+                        + Fraction(beta, factorial(k - 1))
+                    )
+                    self.assertEqual(observed, expected_exact)
                 self.assertLess(global_exact, global_bound_coefficient(k))
                 self.assertLess(refined_exact, near_square_bound_coefficient(k))
                 self.assertEqual(
