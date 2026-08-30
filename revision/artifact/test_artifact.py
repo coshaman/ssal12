@@ -36,6 +36,7 @@ from revision.artifact.profiles import (
     square_local_leading_coefficients,
     square_profile_formula,
     standardise,
+    tie_colour_count,
     vandermonde_sums,
 )
 from revision.reproduce import validate_audit_contract
@@ -95,6 +96,16 @@ class EveryOrderConstructionTests(unittest.TestCase):
 
 
 class ExactCoreFormulaTests(unittest.TestCase):
+    def test_tie_colour_count_requires_positive_compositions(self):
+        self.assertEqual(tie_colour_count((0, 1), (2,), (1, 1)), 2)
+        for invalid in ((0, 2), (3, -1), (True, 1), (1.0, 1), (1,)):
+            with self.subTest(axis="x", invalid=invalid):
+                with self.assertRaises(ValueError):
+                    tie_colour_count((0, 1), invalid, (2,))
+            with self.subTest(axis="y", invalid=invalid):
+                with self.assertRaises(ValueError):
+                    tie_colour_count((0, 1), (2,), invalid)
+
     def test_rectangular_formula_matches_independent_direct_profiles(self):
         for rows, columns, k in (
             (1, 3, 2),

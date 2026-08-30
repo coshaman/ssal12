@@ -133,7 +133,6 @@ def _strictly_increasing(values: Sequence[tuple[int, int]]) -> bool:
     return all(left < right for left, right in zip(values, values[1:]))
 
 
-@lru_cache(maxsize=None)
 def tie_colour_count(
     pattern: Pattern,
     x_multiplicities: tuple[int, ...],
@@ -151,9 +150,27 @@ def tie_colour_count(
     k = len(pattern)
     if sorted(pattern) != list(range(k)):
         raise ValueError("pattern must be a permutation of range(k)")
+    if (
+        not x_multiplicities
+        or not y_multiplicities
+        or any(type(part) is not int or part <= 0 for part in x_multiplicities)
+        or any(type(part) is not int or part <= 0 for part in y_multiplicities)
+    ):
+        raise ValueError("multiplicities must be nonempty positive integer compositions")
     if sum(x_multiplicities) != k or sum(y_multiplicities) != k:
         raise ValueError("multiplicities must both sum to the pattern size")
+    return _tie_colour_count_cached(pattern, x_multiplicities, y_multiplicities)
 
+
+@lru_cache(maxsize=None)
+def _tie_colour_count_cached(
+    pattern: Pattern,
+    x_multiplicities: tuple[int, ...],
+    y_multiplicities: tuple[int, ...],
+) -> int:
+    """Validated tie-colour count implementation with memoization."""
+
+    k = len(pattern)
     x_block = _block_indices(x_multiplicities)
     y_rank_block = _block_indices(y_multiplicities)
     y_block = tuple(y_rank_block[pattern[index]] for index in range(k))
