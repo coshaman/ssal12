@@ -300,46 +300,128 @@ def square_leading_discrepancy(k: int) -> Fraction:
     return max(abs(value) for value in square_leading_coefficients(k).values())
 
 
+def _local_statistics(pattern: Pattern) -> tuple[int, int, int, int, int]:
+    """Return ``(T_x,T_y,X,Y,S)`` for the local defect-two formula."""
+
+    k = len(pattern)
+    inverse = [0] * k
+    for index, value in enumerate(pattern):
+        inverse[value] = index
+
+    def middle_not_peak_count(values: Sequence[int]) -> int:
+        return sum(
+            values[index + 1]
+            != max(values[index], values[index + 1], values[index + 2])
+            for index in range(k - 2)
+        )
+
+    horizontal: list[int] = []
+    vertical: list[int] = []
+    for index, value in enumerate(pattern):
+        horizontal.append(
+            int(index < k - 1 and pattern[index + 1] < value)
+            - int(index > 0 and pattern[index - 1] < value)
+        )
+        vertical.append(
+            int(value < k - 1 and inverse[value + 1] < index)
+            - int(value > 0 and inverse[value - 1] < index)
+        )
+    interaction = sum(
+        x_value * y_value
+        for x_value, y_value in zip(horizontal, vertical)
+    )
+    peaks_x = sum(
+        pattern[index] > pattern[index - 1]
+        and pattern[index] > pattern[index + 1]
+        for index in range(1, k - 1)
+    )
+    peaks_y = sum(
+        inverse[index] > inverse[index - 1]
+        and inverse[index] > inverse[index + 1]
+        for index in range(1, k - 1)
+    )
+    return (
+        middle_not_peak_count(pattern),
+        middle_not_peak_count(tuple(inverse)),
+        peaks_x,
+        peaks_y,
+        interaction,
+    )
+
+
 def square_local_leading_coefficients(k: int) -> dict[Pattern, Fraction]:
     """Return the square leading vector from the local defect-two formula."""
 
     _validate_profile_args(k, k)
-
-    def middle_not_peak_count(pattern: Pattern) -> int:
-        return sum(
-            pattern[index + 1]
-            != max(pattern[index], pattern[index + 1], pattern[index + 2])
-            for index in range(k - 2)
-        )
-
     result: dict[Pattern, Fraction] = {}
     prefactor = Fraction(2 ** (k - 2), factorial(k) * factorial(k - 2))
     for pattern in all_patterns(k):
-        inverse = [0] * k
-        for index, value in enumerate(pattern):
-            inverse[value] = index
-        horizontal: list[int] = []
-        vertical: list[int] = []
-        for index, value in enumerate(pattern):
-            horizontal.append(
-                int(index < k - 1 and pattern[index + 1] < value)
-                - int(index > 0 and pattern[index - 1] < value)
-            )
-            vertical.append(
-                int(value < k - 1 and inverse[value + 1] < index)
-                - int(value > 0 and inverse[value - 1] < index)
-            )
-        interaction = sum(
-            x_value * y_value
-            for x_value, y_value in zip(horizontal, vertical)
-        )
+        t_x, t_y, _, _, interaction = _local_statistics(pattern)
         g_value = (
-            middle_not_peak_count(pattern)
-            + middle_not_peak_count(tuple(inverse))
+            t_x
+            + t_y
             + Fraction(11 - 4 * k, 3)
             - Fraction(k, k - 1) * interaction
         )
         result[pattern] = prefactor * g_value
+    return result
+
+
+def rectangular_normalized_leading_coefficients(
+    k: int, aspect: Fraction
+) -> dict[Pattern, Fraction]:
+    """Return the fixed-aspect vector normalized by ``(2ab)**(k-1)``."""
+
+    _validate_profile_args(k, k)
+    if not isinstance(aspect, Fraction) or aspect <= 0:
+        raise ValueError("aspect must be a positive Fraction")
+    mean_t = Fraction(2 * (k - 2), 3)
+    prefactor = Fraction(1, 2 * factorial(k) * factorial(k - 2))
+    result: dict[Pattern, Fraction] = {}
+    for pattern in all_patterns(k):
+        t_x, t_y, _, _, interaction = _local_statistics(pattern)
+        h_value = (
+            Fraction(t_x, 1) / aspect
+            - mean_t / aspect
+            + 1
+            - Fraction(k, k - 1) * interaction
+            + aspect * (Fraction(t_y, 1) - mean_t)
+        )
+        result[pattern] = prefactor * h_value
+    return result
+
+
+def fixed_offset_leading_coefficients(
+    k: int, offset_cells: int, odd_padding: int
+) -> dict[Pattern, Fraction]:
+    """Return coefficients against ``m**(2*k-2)`` at fixed square offset."""
+
+    _validate_profile_args(k, k)
+    if type(offset_cells) is not int or offset_cells < 0:
+        raise ValueError("offset_cells must be a nonnegative integer")
+    if odd_padding not in (0, 1):
+        raise ValueError("odd_padding must be zero or one")
+    core = square_local_leading_coefficients(k)
+    result: dict[Pattern, Fraction] = {}
+    for pattern, coefficient in core.items():
+        terminal_rank = pattern[-1] + 1
+        if offset_cells:
+            rank_mass = sum(
+                Fraction(index, offset_cells) ** (terminal_rank - 1)
+                * (1 - Fraction(index, offset_cells)) ** (k - terminal_rank)
+                / (factorial(terminal_rank - 1) * factorial(k - terminal_rank))
+                for index in range(1, offset_cells + 1)
+            )
+        else:
+            rank_mass = Fraction(0)
+        boundary = Fraction(2**k, factorial(k - 1)) * (
+            rank_mass - Fraction(offset_cells, factorial(k))
+        )
+        padding = Fraction(
+            odd_padding * 2 ** (k - 1),
+            factorial(k) * factorial(k - 1),
+        ) * (k * int(terminal_rank == k) - 1)
+        result[pattern] = coefficient + boundary + padding
     return result
 
 
@@ -366,24 +448,34 @@ def northeast_appended_leading_coefficients(
     }
 
 
-def explicit_bound_coefficient(k: int, rho: Fraction) -> Fraction:
-    """Return the proof-owned simultaneous coefficient ``C_rho(k)``."""
+def interaction_moment_coefficient(k: int, aspect_bound: Fraction) -> Fraction:
+    """Return ``K_{k,rho}`` from the independent-jitter theorem."""
 
     _validate_profile_args(k, k)
-    if rho <= 0:
-        raise ValueError("rho must be positive")
+    if not isinstance(aspect_bound, Fraction) or aspect_bound < 1:
+        raise ValueError("aspect_bound must be a Fraction at least one")
+    return (
+        comb(k, 3) * (aspect_bound + 1 / aspect_bound)
+        + comb(k, 2) * (2 * k - 3)
+    )
+
+
+def explicit_bound_coefficient(k: int, rho: Fraction) -> Fraction:
+    """Return the proof-owned cubic simultaneous coefficient ``C_rho(k)``."""
+
+    _validate_profile_args(k, k)
+    if not isinstance(rho, Fraction) or rho < 1:
+        raise ValueError("rho must be a Fraction at least one")
     k_factorial = factorial(k)
     beta = Fraction(k_factorial - 1, k_factorial)
     endpoint_variation = 1 if k == 2 else 2
-    witnesses = comb(k * (k - 1), 2)
     one_collision = (k - 1) * (k - 2)
     return (
         Fraction(2 * endpoint_variation, factorial(k - 1) ** 2)
+        + Fraction(2 * interaction_moment_coefficient(k, rho), k_factorial)
         + beta
         * (
-            Fraction(2 * witnesses, k_factorial) * rho ** (k - 1)
-            + Fraction(2 * one_collision, factorial(k - 1))
-            * rho ** (k - 2)
+            Fraction(2 * one_collision, factorial(k - 1))
             + Fraction(3, factorial(k - 2))
         )
         + Fraction(beta, factorial(k - 1))
@@ -391,10 +483,92 @@ def explicit_bound_coefficient(k: int, rho: Fraction) -> Fraction:
 
 
 def global_bound_coefficient(k: int) -> Fraction:
-    """Return ``2 * 3**(k-1) * k**4 / k!`` from Theorem 1.1."""
+    """Return ``16*k**3/(3*k!)`` from Theorem 1.1."""
 
     _validate_profile_args(k, k)
-    return Fraction(2 * 3 ** (k - 1) * k**4, factorial(k))
+    return Fraction(16 * k**3, 3 * factorial(k))
+
+
+def near_square_bound_coefficient(k: int) -> Fraction:
+    """Return ``14*k**3/(3*k!)`` from Theorem 1.1."""
+
+    _validate_profile_args(k, k)
+    return Fraction(14 * k**3, 3 * factorial(k))
+
+
+def composition_profile_envelope(rows: int, columns: int, k: int) -> int:
+    """Return ``M_{a,b}(k)``, an exact per-pattern composition envelope."""
+
+    if rows < 1 or columns < 1 or k < 0:
+        raise ValueError("dimensions must be positive and k nonnegative")
+    return 2**k * comb(rows + k - 1, k) * comb(columns + k - 1, k)
+
+
+def defect_profile_envelope(rows: int, columns: int, k: int) -> int:
+    """Return the exact total defect-at-least-two composition envelope."""
+
+    if rows < 1 or columns < 1 or k < 0:
+        raise ValueError("dimensions must be positive and k nonnegative")
+    if k < 2:
+        return 0
+    zero_one = Fraction(2**k, factorial(k) ** 2) * (
+        _falling(rows, k) * _falling(columns, k)
+        + k * (k - 1) * _falling(rows, k - 1) * _falling(columns, k)
+        + k * (k - 1) * _falling(rows, k) * _falling(columns, k - 1)
+    )
+    value = Fraction(composition_profile_envelope(rows, columns, k)) - zero_one
+    if value.denominator != 1:
+        raise AssertionError("defect envelope must be integral")
+    return value.numerator
+
+
+def multi_boundary_envelope(
+    rows: int, columns: int, boundary_cells: int, k: int
+) -> int:
+    """Return the envelope for layers with at least two boundary points."""
+
+    if boundary_cells < 0:
+        raise ValueError("boundary_cells must be nonnegative")
+    if k < 0:
+        raise ValueError("k must be nonnegative")
+    return sum(
+        _comb0(2 * boundary_cells, q)
+        * composition_profile_envelope(rows, columns, k - q)
+        for q in range(2, k + 1)
+    )
+
+
+def critical_kernel(
+    rows: int, columns: int, k: int, cell: tuple[int, int]
+) -> dict[Pattern, Fraction]:
+    """Return the centered first-order kernel for one added or deleted cell."""
+
+    if rows < 1 or columns < 1:
+        raise ValueError("rectangle dimensions must be positive")
+    _validate_profile_args(2 * rows * columns, k)
+    x, y = cell
+    if type(x) is not int or type(y) is not int:
+        raise ValueError("cell coordinates must be integers")
+    left_x = sum(value < x for value in range(1, rows + 1))
+    right_x = sum(value > x for value in range(1, rows + 1))
+    left_y = sum(value < y for value in range(1, columns + 1))
+    right_y = sum(value > y for value in range(1, columns + 1))
+    average = Fraction(
+        _comb0(rows - int(1 <= x <= rows), k - 1)
+        * _comb0(columns - int(1 <= y <= columns), k - 1),
+        k,
+    )
+    result: dict[Pattern, Fraction] = {}
+    for pattern in all_patterns(k):
+        raw = sum(
+            _comb0(left_x, index)
+            * _comb0(right_x, k - index - 1)
+            * _comb0(left_y, pattern[index])
+            * _comb0(right_y, k - pattern[index] - 1)
+            for index in range(k)
+        )
+        result[pattern] = 2**k * (Fraction(raw) - average)
+    return result
 
 
 def balanced_prefix_errors(shape: EvenShape) -> tuple[Fraction, ...]:
@@ -426,6 +600,10 @@ def merge_profiles(profiles: Iterable[Counter[Pattern]]) -> Counter[Pattern]:
     for profile in profiles:
         result.update(profile)
     return result
+
+
+def _falling(n: int, k: int) -> int:
+    return factorial(k) * _comb0(n, k)
 
 
 def _comb0(n: int, k: int) -> int:

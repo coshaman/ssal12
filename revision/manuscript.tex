@@ -1,7 +1,16 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage{cmap}
+\usepackage[english]{babel}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Near-Balanced Permutations: Exact Leading Profiles and Every-Order Bounds},
+ pdfsubject={Explicit permutation pattern discrepancy, exact profiles, and growing pattern length},
+ pdfkeywords={permutation patterns, quasirandom permutations, profile discrepancy, Erdos-Szekeres permutation}
+}
+\ifdefined\pdfcatalog\pdfcatalog{/Lang (en-US)}\fi
 
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
@@ -9,6 +18,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Ssym}{\mathfrak S}
 \newcommand{\cU}{\mathcal U}
 \newcommand{\cA}{\mathcal A}
@@ -22,38 +32,36 @@
 \maketitle
 
 \begin{abstract}
-Let $\delta_k(N)$ be the minimum, over $\pi\in\Ssym_N$, of the largest
-additive deviation of a $k$-profile entry from $\binom Nk/k!$.
-Beniamini, Lavee, and Linial proved the fixed-$k$ lower bound
-$\Omega_k(N^{k-1})$ for $k\geq4$ and asked whether it is tight beyond
-$k=4$.  We answer this for every fixed $k$: one explicit family,
-independent of $k$ and defined at every size, satisfies
+Let $\delta_k(N)$ be the minimum, over permutations of order $N$, of the
+largest additive deviation of a length-$k$ pattern count from
+$\binom Nk/k!$.  Beniamini, Lavee, and Linial proved
+$\delta_k(N)=\Omega_k(N^{k-1})$ for fixed $k\geq4$.  We match this at
+every order with one explicit family, independent of $k$:
 \[
- \delta_{\Pi_N,k}\leq\frac{2\cdot3^{k-1}k^4}{k!}N^{k-1}
- \qquad(2\leq k\leq N).
+ \delta_{\Pi_N,k}<\frac{16k^3}{3k!}N^{k-1}
+ \qquad(2\leq k\leq N),
 \]
-Thus $\delta_k(N)=\Theta_k(N^{k-1})$ for every fixed $k\geq4$.
-When $N\geq2k^2+1$, an alternative coefficient is $4e^2k^4/k!$,
-which is smaller for $k\geq4$;
-relative balance holds whenever $k!k^4=o(N)$, including
-$k\leq(1-\varepsilon)\log N/\log\log N$.
+and improve $16/3$ to $14/3$ when $N\geq2k^2+1$.  Thus
+$\delta_k(N)=\Theta_k(N^{k-1})$ for every fixed $k\geq4$.
+The same family has absolute profile-density balance for
+$k=o(N^{1/3})$ and, by a factorial-preserving composition ledger,
+relative balance for $k=o(N^{1/4})$ with relative error $O(k^4/N)$.
 
-For every complete two-sided rectangle, we further give an exact
-bivariate binomial-basis formula for every profile entry.  Its square
-specialization determines the leading coefficient from finitely many colour words;
-in particular
+For every complete two-sided rectangle we give an exact bivariate
+binomial-basis profile formula and its full fixed-aspect leading vector.
+For $k=4$, the best complete-rectangle aspect is
+$3-\sqrt5$ or its reciprocal, with normalized coefficient
+$(1+\sqrt5)/192$; the square coefficient is $5/288$, corresponding to
 \[
- \delta_{\mathrm{ES}^{\pm}(m,m),4}
- =\frac{5}{36}m^6+O(m^4),
+ \delta_{\mathrm{ES}^{\pm}(m,m),4}=\frac5{36}m^6+O(m^4),
 \]
-which differs from the previously printed coefficient $2/9$.  A local
-defect-two formula yields the leading constant for every fixed $k$.
-A balanced-boundary stability theorem preserves the fixed-$k$ exponent
-for bounded-aspect cores with $O(\sqrt A)$ exterior cells in arbitrary
-rows whenever their aggregate column prefix discrepancy is bounded.
-A prefix-balanced partial row and northeast padding extend the
-order; the normalized $4$-discrepancy has three distinct subsequential
-limits, exposing genuine arithmetic boundary oscillation.
+rather than the previously printed $2m^6/9$.  A local all-$k$ formula
+also identifies the unique negative square extremizer and the parameter
+dependence of the leading constant.  Finally, for fixed $k$ and bounded
+core aspect, a two-sided transfer theorem gives a necessary-and-sufficient
+first-order criterion for $O(\sqrt A)$ additions and holes, while an exact
+formula for every fixed nonnegative offset $N=2m^2+c$ exposes arithmetic
+boundary oscillation.
 \end{abstract}
 
 \noindent\textbf{Keywords.} permutation patterns; quasirandom permutations;
@@ -64,9 +72,16 @@ Primary 05A05; Secondary 05D99.
 
 \section{Introduction}
 
-For $\pi\in\Ssym_N$ and $\tau\in\Ssym_k$, write
-$\#_\tau(\pi)$ for the number of $k$-subsets of positions that induce
-$\tau$.  Define
+For pairwise distinct real numbers $z_1,\ldots,z_k$, let
+$\operatorname{st}(z_1,\ldots,z_k)\in\Ssym_k$ be the unique permutation
+with
+$\operatorname{st}(z)(i)<\operatorname{st}(z)(j)$ exactly when
+$z_i<z_j$.  For $\pi\in\Ssym_N$ and positions
+$i_1<\cdots<i_k$, the induced pattern is
+$\operatorname{st}(\pi(i_1),\ldots,\pi(i_k))$.  Write
+$\#_\tau(\pi)$ for the number of position sets inducing
+$\tau\in\Ssym_k$; the vector $(\#_\tau(\pi))_{\tau\in\Ssym_k}$ is the
+$k$-profile.  Define
 \[
  \delta_{\pi,k}
  =\max_{\tau\in\Ssym_k}
@@ -76,10 +91,16 @@ $\tau$.  Define
 \]
 A permutation is $k$-balanced when this discrepancy is zero.  Exact and
 asymptotic balance were studied by Cooper and Petrarca
-\cite{CooperPetrarca}.  Earlier, Cooper showed that interval discrepancy
-$D(\pi)$ controls every fixed pattern profile with error
-$O_k((D(\pi)+1)N^{k-1})$ \cite[Theorem~4.1 and
-Proposition~4.4]{Cooper}.  For fixed $\sigma\in\Ssym_2$, his
+\cite{CooperPetrarca}.  For intervals $I,J\subset[N]$, put
+\[
+ D(\pi)=\max_{I,J}
+ \left||\pi(I)\cap J|-\frac{|I||J|}{N}\right|.
+\]
+Cooper's transfer theorem bounds every fixed pattern-profile error by
+\[
+ O_k\!\left((D(\pi)+1)N^{k-1}\right)
+\]
+\cite[Theorem~4.1 and Proposition~4.4]{Cooper}.  For fixed $\sigma\in\Ssym_2$, his
 self-products $\sigma^{(r)}\in\Ssym_{2^r}$ have
 $D(\sigma^{(r)})=O(r)=O(\log N)$ \cite[Corollary~5.5]{Cooper}, while
 every permutation has $D(\pi)=\Omega(\log N)$
@@ -106,83 +127,77 @@ and used polynomial interpolation to analyze the square $m\times m$
 specialization's $4$-profile
 \cite[Definition~5.6 and Theorem~8]{BLL}.  Their printed leading
 coefficient for the $\ell_\infty$ discrepancy is $2/9$; the exact
-binomial-basis formula in Theorem~\ref{thm:exact-square} gives $5/36$
+binomial-basis formula in Theorem~\ref{thm:exact-rectangle} gives $5/36$
 and identifies the full $4$-profile, differing from that printed value.
 Their
 Section~7 asks whether the lower bound remains tight for $k>4$, or
 whether the true order increases to the $N^{k-1/2}$ scale typical of a
 random permutation.
 
-The $4$-profile estimate and the characterization of Kr\'al' and
-Pikhurko \cite{KralPikhurko} already imply qualitative all-fixed-$k$
-quasirandomness of this square family, namely profile error $o(N^k)$.
-They do not give a finite $O_k(N^{k-1})$ rate.  We prove that rate
+The $4$-profile estimate and the qualitative permutation-limit theory
+\cite{KralPikhurko,CrudeleDukesNoel,GarbeKralMalekshahianPenaguiao}
+already imply all-fixed-$k$ quasirandomness of this square family, namely
+profile error $o(N^k)$.  Recent forcing results reduce the number of
+pattern densities needed to determine the uniform permuton, but do not
+supply additive $N^{k-1}$ rates for explicit finite permutations.  We prove that rate
 directly, make its dependence on $k$ explicit, and derive an exact
 bivariate profile formula for every complete rectangle.  Its defect-two
 specialization gives a local formula for every square leading
-coefficient.  A balanced-boundary stability theorem then preserves the
-fixed-$k$ exponent for arbitrary sparse exterior rows under aggregate
-column balance.  Thus the result removes the logarithmic loss in Cooper's
-generic benchmark, extends the construction to every order, yields a
-nontrivial growing-$k$ regime, and identifies arithmetic boundary
-oscillation rather than leaving the every-order leading behavior open.
+coefficient and its extremizers, while the rectangular leading vector
+reveals an aspect-ratio phase transition.  For fixed $k$ and bounded core
+aspect, a critical perturbation theorem then treats additions and holes
+and identifies the exact first-order criterion at the $O(\sqrt A)$ scale.
+The every-order ledger removes the
+logarithmic loss in Cooper's benchmark, gives absolute balance through
+$k=o(N^{1/3})$ and relative balance through $k=o(N^{1/4})$, and
+computes all nonnegative fixed-offset leading profiles rather than
+leaving boundary behavior open.
 
+\Needspace{26\baselineskip}
 \begin{theorem}\label{thm:main}
 There is an explicit family $(\Pi_N)_{N\geq1}$, independent of $k$, such
 that, for all $2\leq k\leq N$,
 \[
- \delta_{\Pi_N,k}\leq
- \frac{2\cdot3^{k-1}k^4}{k!}
- N^{k-1}.
+ \delta_{\Pi_N,k}<\frac{16k^3}{3k!}N^{k-1}.
 \]
-If $N\geq2k^2+1$, the alternative bound, sharper for $k\geq4$,
+If $N\geq2k^2+1$, then
 \[
- \delta_{\Pi_N,k}\leq\frac{4e^2k^4}{k!}N^{k-1}
+ \delta_{\Pi_N,k}<\frac{14k^3}{3k!}N^{k-1}.
 \]
-holds.  Consequently, for every fixed $k\geq4$,
+Consequently, for every fixed $k\geq4$,
 \[
  \delta_k(N)=\Theta_k(N^{k-1})
  \qquad\text{as }N\longrightarrow\infty.
 \]
 Moreover, when $N\geq2k^2+1$, uniformly over $\tau\in\Ssym_k$,
-\begin{align}
+\begin{equation}\label{eq:growing-k-absolute}
  \left|\frac{\#_\tau(\Pi_N)}{\binom Nk}-\frac1{k!}\right|
- &\leq\frac{6e^2k^4}{N},\label{eq:growing-k-absolute}\\
- \left|\frac{\#_\tau(\Pi_N)}{\binom Nk/k!}-1\right|
- &\leq\frac{6e^2k^4k!}{N}.\label{eq:growing-k}
-\end{align}
-Thus absolute profile-density balance holds for $k=o(N^{1/4})$, and
-relative profile balance holds whenever $k!k^4=o(N)$; in particular, for
-every fixed $\varepsilon>0$ it holds throughout
-\[
- k\leq(1-\varepsilon)\frac{\log N}{\log\log N}
-\]
-for all sufficiently large $N$.
+ <\frac{7k^3}{N}.
+\end{equation}
+Thus absolute profile-density balance holds whenever $k=o(N^{1/3})$.
+The stronger factorial-preserving estimate in
+Corollary~\ref{cor:relative-growing} gives relative profile balance,
+uniformly over all patterns, whenever $k=o(N^{1/4})$.
 \end{theorem}
 
 The $\Theta_k$ conclusion is a fixed-$k$ statement about the extremal
-minimum, whereas \eqref{eq:growing-k-absolute}--\eqref{eq:growing-k}
-are uniform growing-pattern upper statements for this one family; the
-imported lower bound is not uniform in $k$.
+minimum; the two growing-pattern assertions concern this one family, and
+the imported lower bound is not uniform in $k$.
 
-The proof separates three mechanisms.  First, in a complete rectangle,
-opposite perturbations exactly cancel all disjoint pair collisions on
-one coordinate, including every configuration with at most one
-collision.  This requires no asymptotic calculation.  Second, weighted
-summation by parts shows that any $O(\sqrt A)$ collection of exterior
-cells in arbitrary rows preserves the fixed-$k$ exponent when its
-aggregate column prefix discrepancy is bounded.  Third, arbitrary order
-is obtained by one mechanical partial row, whose prefix discrepancy is
-less than one; a sharper class ledger preserves factorial dependence on
-$k$ and gives the simultaneous theorem.
+The proof separates four mechanisms.  Independent jitter replaces a
+coarse collision union bound and preserves cubic dependence on $k$.
+Exact composition summation retains both factorials when
+$k=o(N^{1/4})$.  A two-sided kernel isolates the necessary and sufficient
+first-order contribution of critical additions and holes.  Finally, a
+mechanical partial row has prefix discrepancy less than one and reaches
+every even order; one northeast point supplies adjacent odd orders.
 
-Every complete rectangular core is Beniamini--Lavee--Linial's
-two-sided Erd\H{o}s--Szekeres construction.  The new construction
-component is the prefix-balanced partial row.  The new analysis consists
-of the all-$k$ collision decomposition, the exact bivariate profile and
-local defect-two formula, balanced-boundary stability, explicit
-$k$-dependence, and the every-order boundary argument including its
-arithmetic oscillation.
+Every complete rectangular core is Beniamini--Lavee--Linial's two-sided
+Erd\H{o}s--Szekeres construction.  Our contribution is the balanced
+completion and its quantitative analysis: exact rectangular and
+fixed-aspect profiles, square extremizers, jitter and perturbation
+transfer principles, factorial-preserving growing-length bounds, and
+nonnegative fixed-offset limits.
 
 \section{The every-order construction}
 
@@ -222,7 +237,9 @@ For $p=(x,y,c)$, order these $2E$ points by the two injective keys
  &K_Y(p)&=(y,cx,c).                         \label{eq:keys}
 \end{align}
 Listing the points in $K_X$-order and recording their ranks in
-$K_Y$-order defines $\Pi_{2E}\in\Ssym_{2E}$.
+$K_Y$-order defines $\Pi_{2E}\in\Ssym_{2E}$.  More generally, for any
+finite cell set $F\subset\mathbb Z^2$, write $\Pi(F)$ for the permutation
+of $F\times\{-1,+1\}$ induced by these same two key orders.
 
 The final coordinate in each key is redundant for distinct points in
 our set, but makes injectivity immediate.  These orders also have an
@@ -286,6 +303,7 @@ For nonnegative integer column weights $w=(w_1,\ldots,w_b)$, put
  D(w)=\max_{0\leq z\leq b}
  \left|\sum_{y\leq z}w_y-\frac{sz}{b}\right|.
 \]
+For $U\subseteq[b]$, abbreviate $D(U)=D((\mathbf1_{y\in U})_{y=1}^b)$.
 
 \begin{lemma}[weighted rank balance]\label{lem:weighted-rank}
 Put $v_t=1$ for $t\in\{1,k\}$ and $v_t=2$ otherwise.  Then
@@ -376,24 +394,69 @@ defect-zero layer, and $q=1$ on either axis gives the two parts of the
 defect-one layer.
 \end{proof}
 
-\begin{lemma}[second-order core bound]\label{lem:core-bad}
-The number of core $k$-subsets with $d(S)\geq2$ is at most
+For a finite cell set $F$, put $E=|F|$.  Write $r_x$ and $c_y$ for its
+row and column degrees, and set
 \[
- \frac{2^k}{k!}\binom{k(k-1)}2 b^{2k-2}.
+ R_3=\sum_xr_x^3,\qquad C_3=\sum_yc_y^3,
+ \qquad M_{11}=\sum_{(x,y)\in F}r_xc_y.
 \]
+For a vector indexed by $\Ssym_k$, let $\|\cdot\|_{\rm cen}$ denote
+maximum distance from its coordinate average.
+
+\Needspace{16\baselineskip}
+\begin{lemma}[independent-jitter transfer]\label{lem:jitter}
+Let $P_F$ be the $k$-profile vector of $\Pi(F)$.  For each ordered
+cell tuple $z\in F^k$, independently refine every equality class of its
+$x$- and $y$-coordinates by a uniform label order, and let
+$q_z(\tau)$ be the probability that the two refined orders induce
+$\tau$.  Define the unnormalized jitter-mass vector by
+\[
+ J_F(\tau)=2^k\sum_{z\in F^k}q_z(\tau).
+\]
+Then
+\[
+ \|k!P_F-J_F\|_{\rm cen}\leq 2^k I_k(F),
+ \tag{4.1}\label{eq:jitter-transfer}
+\]
+where, for $k\geq3$,
+\[
+ I_k(F)=\binom{k}{3}(R_3+C_3)E^{k-3}
+ +k(k-1)(k-2)M_{11}E^{k-3}
+ +\binom{k}{2}E^{k-1}.
+ \tag{4.2}\label{eq:interaction-moment}
+\]
+For $k=2$, the right side of \eqref{eq:jitter-transfer} is interpreted
+with $I_2(F)=E$.
 \end{lemma}
 
 \begin{proof}
-Label the selected points.  There are $k(k-1)$ elementary equality
-events $x_i=x_j$ or $y_i=y_j$.  Defect at least two forces at least
-two distinct events.  Any two impose two independent coordinate
-equalities: two distinct edges on one coordinate form a two-edge forest,
-and events on different coordinates are independent.  For each event
-pair there are at most $b^{2k-2}$ coordinate assignments and $2^k$
-colour assignments.  This may count repeated points, which only enlarges
-the bound.  Every genuine subset has exactly $k!$ injective labelings,
-so division by $k!$ gives the claim.
+Label the tuple positions.  Join two labels when their cells have the
+same $x$-coordinate or the same $y$-coordinate.  If this union graph is
+a matching and no two labels occupy the same cell, the colour average
+resolves every equality edge independently and agrees exactly with the
+jitter experiment.  Hence disagreement can occur only when an axis
+contains three chosen labels, one label is incident to an $x$-edge and
+a $y$-edge with different neighbours, or a label pair occupies the same
+cell.  Choosing the responsible labels and then the cells gives the
+three terms in \eqref{eq:interaction-moment}.  For a bad tuple, both
+conditional pattern-mass vectors have total at most $2^k$; after
+centering their difference still has norm at most $2^k$.  Summing proves
+\eqref{eq:jitter-transfer}.  The same-cell event is the only possibility
+when $k=2$.
 \end{proof}
+
+For the complete $a\times b$ rectangle the independently jittered
+$x$- and $y$-orders are independent uniform orders, so $J_F$ is exactly
+uniform.  With $A=ab$ and $\eta=b/a$, Lemma~\ref{lem:jitter} therefore
+gives
+\begin{equation}
+ \delta_{\Pi([a]\times[b]),k}
+ \leq \frac{2^k}{k!}A^{k-1}K_{k,\eta},
+ \qquad
+ K_{k,\eta}=\binom{k}{3}(\eta+\eta^{-1})
+             +\binom{k}{2}(2k-3).
+ \tag{4.3}\label{eq:jitter-rectangle}
+\end{equation}
 
 \section{Exact rectangular profiles and square leading terms}
 
@@ -428,10 +491,10 @@ For example, if $k=2$, $\alpha=(2)$, $\beta=(1,1)$, and $\tau=12$,
 the $Y$-blocks are singletons and the admissible words are $(+,-)$ and
 $(-,-)$; hence $w_{12}((2),(1,1))=2$.
 
-\begin{theorem}[exact rectangular profile]\label{thm:exact-square}
+\begin{theorem}[exact rectangular profile]\label{thm:exact-rectangle}
 For every $a,b\geq1$, every $2\leq k\leq2ab$, and every
 $\tau\in\Ssym_k$,
-\begin{equation}\label{eq:exact-square}
+\begin{equation}\label{eq:exact-rectangle}
  \#_\tau(\mathrm{ES}^{\pm}(a,b))
  =\sum_{\alpha,\beta\vDash k}
    w_\tau(\alpha,\beta)
@@ -477,7 +540,7 @@ this is exactly the strict $X_i$ condition.  The key $cx$ gives the
 strict $Y_j$ condition symmetrically.  Strictness also excludes selecting
 the same coloured point twice.  Hence admissible colour words are in
 bijection with the selected sets having these data, proving
-\eqref{eq:exact-square}.
+\eqref{eq:exact-rectangle}.
 
 A term indexed by $(\alpha,\beta)$ has degree at most
 $\ell(\alpha)+\ell(\beta)$.  The terms of coordinate defect zero and one
@@ -503,6 +566,7 @@ $p=\tau^{-1}$ and define
 \end{align*}
 Here and below a false subscript condition contributes zero.
 
+\Needspace{14\baselineskip}
 \begin{lemma}[explicit defect two]\label{lem:defect-two}
 Let $D^{(2)}_\tau(a,b)$ count core subsets of coordinate defect exactly
 $2$.  Then
@@ -541,9 +605,11 @@ $T_x$ row, and inversion gives the two $y$-rows.
 It remains to verify the mixed row.  Let $e$ be an adjacent position edge
 and $f$ an adjacent value edge.  If $e$ is incident with position $i$,
 let $h_e(i)$ denote its summand in $H_i$; define $v_f(i)$ analogously
-from $V_i$.  Direct enumeration of the local forced-sign colour
-assignments gives
-the following correction to the baseline normalized weight one:
+from $V_i$.
+\Needspace{16\baselineskip}
+Direct enumeration of the local forced-sign colour
+assignments gives the following correction to the baseline
+normalized weight one:
 \[
 \begin{array}{c|rrr}
  -h_ev_f&v_f=-1&v_f=0&v_f=1\\ \hline
@@ -552,7 +618,11 @@ the following correction to the baseline normalized weight one:
  h_e=1 &1&0&-1
 \end{array}
 \]
-Thus disjoint edges have weight one.  A pair with common endpoints has
+For example, when $h_e=v_f=1$, the two forced equalities require
+incompatible colour resolutions and remove the baseline solution; when
+$h_e=1,v_f=-1$, the resolutions agree and add one.  Reversing either
+local orientation gives the other entries.  Thus disjoint edges have
+weight one.  A pair with common endpoints has
 normalized weight
 \[
  1-\sum_i h_e(i)v_f(i).
@@ -570,7 +640,7 @@ The coordinate choices in the table now prove the lemma.
 \end{proof}
 
 Consequently the finite maximization in
-Theorem~\ref{thm:exact-square} can be evaluated from local statistics:
+Theorem~\ref{thm:exact-rectangle} can be evaluated from local statistics:
 \begin{align}
  g_k(\tau)&=T_x(\tau)+T_y(\tau)+\frac{11-4k}{3}
  -\frac{k}{k-1}\sum_{i=1}^kH_iV_i,\label{eq:g-local}\\
@@ -605,6 +675,161 @@ which proves \eqref{eq:g-local}--\eqref{eq:lambda-local}.  After forming
 $\tau^{-1}$, each $g_k(\tau)$ costs $O(k)$ to evaluate, so
 $\Lambda_k$ is computable in $O(k\,k!)$ time.
 
+It is useful to close one side of this finite optimization.  Let
+$X(\tau)$ be the number of strict interior peaks of $\tau$, put
+$Y(\tau)=X(\tau^{-1})$, $P=X+Y$, and retain
+$S=\sum_iH_iV_i$.
+
+\begin{proposition}[square extrema]\label{prop:square-extrema}
+For every $k\geq2$,
+\[
+ \min_{\tau\in\Ssym_k}g_k(\tau)=-\frac{k+1}{3},
+\]
+uniquely at the identity.  For every $k\geq5$, the positive maximum is
+strictly larger than $(k+1)/3$; hence
+\[
+ \Lambda_k=\frac{2^{k-2}}{k!(k-2)!}\max_\tau g_k(\tau)
+ \qquad(k\geq5).
+\]
+For $k=2$ the two sides tie, while for $k=3,4$ the identity controls
+$\Lambda_k$.  In particular,
+\[
+ \Lambda_k=\Theta\!\left(\frac{2^k k}{k!(k-2)!}\right)
+ \quad\text{as }k\to\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+If $d_i={\bf1}_{\tau(i)>\tau(i+1)}$, with $d_0=1$ and $d_k=0$, then
+$H_i=d_{i-1}+d_i-1$.  The binary word $(d_i)_{i=0}^k$ has $2X+1$
+transitions, so $|\operatorname{supp}H|=k-1-2X$; the inverse gives
+$|\operatorname{supp}V|=k-1-2Y$.  Since
+\[
+ g_k=\frac{2k-1}{3}-P-\frac{k}{k-1}S,
+ \qquad
+ S\leq|\operatorname{supp}H\cap\operatorname{supp}V|
+ \leq k-1-P,
+\]
+we have $g_k+(k+1)/3\geq P/(k-1)$.  Equality forces $P=0$ and
+$S=k-1$.  Then $\tau$ and $\tau^{-1}$ are each decreasing and then
+increasing.  The sole zero of $H$ is at the position of the value $1$,
+whereas the sole zero of $V$ is at position $1$; equality of the supports
+forces these positions to agree, and hence $\tau$ is the identity.
+Direct evaluation of the local formula gives
+\[
+ (\min g_k,\max g_k)=(-1,1),\quad(-4/3,2/3),\quad(-5/3,4/3)
+\]
+for $k=2,3,4$, respectively, proving the finite assertions.
+
+For the positive side, define for $m\geq2$ the permutation $A_m$ by
+concatenating
+\[
+ \begin{gathered}
+ (6m-3-6j)_{j=0}^{m-1};\quad
+ (8+6j)_{j=0}^{m-2},6m-2;\quad
+ (6m-8-6j)_{j=0}^{m-2},2;\\
+ (7+6j)_{j=0}^{m-2},6m-1;\quad
+ (6m-7-6j)_{j=0}^{m-2},1;\quad
+ (6+6j)_{j=0}^{m-2}.
+ \end{gathered}
+\]
+It has size $6m-1$ and direct inspection of the six monotone blocks gives
+$X=2$, $Y=m-1$, $S=-4(m-1)$.  For $q\in\{0,\ldots,5\}$, append the
+increasing terminal block $6m,6m+1,\ldots,6m+q-1$ (empty when $q=0$)
+and call the resulting permutation $A_{m,q}$.  It has size
+$k=6m-1+q$ and only $S$ changes, to $S=-4(m-1)+q$.  Consequently
+\[
+ g_k(A_{m,q})-\frac{k+1}{3}
+ =m-2+\frac q3+\frac{k}{k-1}(4m-4-q)>0;
+\]
+the sole case with negative final parenthesis is $(m,q)=(2,5)$, where
+the difference is $3/5$.  This covers $k\geq11$.  For $5\leq k\leq10$,
+the witnesses
+\[
+\begin{gathered}
+ (2,5,3,1,4),\quad (2,5,6,3,1,4),\\
+ (6,2,5,7,3,1,4),\quad (7,3,2,6,8,4,1,5),\\
+ (3,8,4,2,7,9,5,1,6),\quad (4,9,5,1,3,8,10,6,2,7)
+\end{gathered}
+\]
+have respective values
+$9/4,43/15,14/3,37/7,145/24,61/9$, proving the remaining cases.
+Finally $|g_k(\tau)|=O(k)$ directly from its local formula, while the
+identity supplies the matching linear lower bound.
+\end{proof}
+
+The same local statistics give the full fixed-aspect leading profile.
+Put $\mu_k=2(k-2)/3$, $S(\tau)=\sum_iH_iV_i$, and, for $\theta>0$,
+\[
+ h_{k,\tau}(\theta)
+ =\theta^{-1}(T_x(\tau)-\mu_k)
+  +1-\frac{k}{k-1}S(\tau)
+  +\theta(T_y(\tau)-\mu_k).
+\]
+If $a,b\to\infty$ with $a/b\to\theta$, then
+\begin{align}
+ \#_\tau(\mathrm{ES}^{\pm}(a,b))
+ -\frac1{k!}\binom{2ab}{k}
+ &=\frac{2^{k-2}(ab)^{k-1}}{k!(k-2)!}
+   h_{k,\tau}(a/b)
+   +O_k((a+b)^{2k-3}),\label{eq:rectangular-leading}\\
+ \frac{\delta_{\mathrm{ES}^{\pm}(a,b),k}}{(2ab)^{k-1}}
+ &\longrightarrow
+ \widehat\Lambda_k(\theta)
+ :=\frac1{2k!(k-2)!}\max_\tau|h_{k,\tau}(\theta)|.
+ \label{eq:aspect-leading}
+\end{align}
+Swapping the axes sends $\tau$ to $\tau^{-1}$, so
+$\widehat\Lambda_k(\theta)=\widehat\Lambda_k(1/\theta)$.
+The square formula is the specialization
+$h_{k,\tau}(1)=g_k(\tau)$.
+
+For $k=4$, the 24 values collapse to eight quadratic classes.  Comparing
+them gives, with $\alpha=3-\sqrt5$ and
+$\alpha^{-1}=(3+\sqrt5)/4$,
+\begin{equation}\label{eq:k4-aspect}
+ \widehat\Lambda_4(\theta)=\frac1{288}
+ \begin{cases}
+  2/\theta+3-\theta,&0<\theta\leq\alpha,\\
+  9-2/\theta-2\theta,&\alpha\leq\theta\leq\alpha^{-1},\\
+  -1/\theta+3+2\theta,&\theta\geq\alpha^{-1}.
+ \end{cases}
+\end{equation}
+The strict-interval maximizers are respectively $4213$, $1234$, and
+$3241$.  The outer branches are monotone toward the transition points,
+while the middle branch has equal endpoint minima and a maximum at
+$\theta=1$.
+Hence the best fixed aspect among complete rectangles is
+$\theta\in\{\alpha,\alpha^{-1}\}$ and
+\[
+ \min_{\theta>0}\widehat\Lambda_4(\theta)
+ =\frac{1+\sqrt5}{192}<\frac5{288}
+ =\widehat\Lambda_4(1).
+\]
+Consequently, along $N_m=2m\lfloor\alpha m\rfloor$,
+\[
+ \liminf_{N\to\infty}\frac{\delta_4(N)}{N^3}
+ \leq\frac{1+\sqrt5}{192}.
+\]
+Equation \eqref{eq:k4-aspect} follows directly from
+\eqref{eq:rectangular-leading}: after multiplication by $3$, the eight
+distinct values of $h_{4,\tau}$ are
+\[
+ \begin{gathered}
+  2/\theta-9+2\theta,\quad
+  -(1/\theta+1+\theta),\quad
+  -(1/\theta-3+\theta),\\
+  (1-2\theta)(2/\theta-1),\quad
+  (1-1/\theta)(2\theta+1),\quad
+  -(\theta-1)(1+2/\theta),\\
+  -1/\theta+3+2\theta,\quad
+  2/\theta+3-\theta.
+ \end{gathered}
+\]
+Pairwise comparison leaves the last, first, and penultimate relevant
+values on the three intervals above.
+
+\Needspace{18\baselineskip}
 For $k=4$, evaluating the finite colour counts gives six polynomial
 classes (some coincide at small $m$):
 \[
@@ -641,95 +866,143 @@ uniquely extremal for $m\geq4$.  Consequently,
 \end{equation}
 In particular the leading coefficient is $\Lambda_4=5/36$.
 Here $m$ is the grid side in \cite[Definition~5.6]{BLL}, the permutation
-order is $2m^2$, and both discrepancies are centred at
-$\binom{2m^2}{4}/24$ in the $\ell_\infty$ norm.  This exact evaluation
-corrects the coefficient $2/9$ printed in \cite[Theorem~8]{BLL}.
+order is $2m^2$, and both discrepancies use the centred
+$\ell_\infty$ statistic of \cite[Notation~5.1]{BLL}.  Under exactly this
+normalization, the evaluation is $5/36$, rather than the coefficient
+$2/9$ printed in \cite[Theorem~8]{BLL}.
 The local formula is positive for $k=2,3$ by direct inspection; for every
 $k\geq4$, positivity of $\Lambda_k$ also follows from the
 Beniamini--Lavee--Linial lower bound, since otherwise
 \eqref{eq:leading-delta} would be $o(m^{2k-2})$.
 
-\section{Balanced-boundary stability}
+\section{Critical perturbation transfer}
 
-The special one-row completion is an instance of a more robust fixed-$k$
-phenomenon.  Let $C=[a]\times[b]$, put $A=ab$, and let
-$H\subset\{a+1,a+2,\ldots\}\times[b]$ be any finite set of exterior
-cells.  Write $s=|H|$, $F=C\cup H$, $N=2(A+s)$, and let $\Pi(F)$ be the
-signed permutation of $F$ formed using \eqref{eq:keys}.  Its aggregate
-column multiplicities are $w_y=|\{x:(x,y)\in H\}|$.  Put
+The one-row argument is a specialization of a two-sided first-order
+criterion.  Let $C=[a]\times[b]$, $A=ab$, add a finite cell set
+$H$ disjoint from $C$, and delete $Q\subset C$.  Put
+$F=(C\setminus Q)\cup H$, $h=|H|$, $q=|Q|$, and $s=h+q$.
+For an integer $z$, write
 \[
- S_t(w)=\sum_{y=1}^b w_yf_t(y),\qquad
- \Delta_k(w)=\max_t\left|S_t(w)-\frac1k\sum_{u=1}^kS_u(w)\right|.
+ \ell_n(z)=|\{u\in[n]:u<z\}|,\qquad
+ r_n(z)=|\{u\in[n]:u>z\}|.
 \]
-For $j,d\geq1$, let $T_{j,\geq d}(a,b)$ be the number of $j$-subsets of
-the signed core whose collision defect is at least $d$, and set
-$\rho=\max\{a/b,b/a\}$.  Write ${\rm B}_j$ for the $j$th Bell number.
+For $p=(x,y)$ and $1\leq i,t\leq k$, put
+\begin{align*}
+ g_i^a(x)&=\binom{\ell_a(x)}{i-1}\binom{r_a(x)}{k-i},\\
+ f_t^b(y)&=\binom{\ell_b(y)}{t-1}\binom{r_b(y)}{k-t},\\
+ K_\tau(p)&=\sum_{i=1}^k g_i^a(x)f_{\tau(i)}^b(y),\\
+ \overline K(p)&=\frac1k
+ \binom{a-\mathbf1_{x\in[a]}}{k-1}
+ \binom{b-\mathbf1_{y\in[b]}}{k-1}.
+\end{align*}
+Give additions sign $\varepsilon_p=1$ and holes sign
+$\varepsilon_p=-1$, and define
+\[
+ \mathcal K_k(H,Q)=2^k\max_{\tau\in\Ssym_k}
+ \left|\sum_{p\in H\cup Q}\varepsilon_p
+       (K_\tau(p)-\overline K(p))\right|.
+\]
+Let $T_{j,\geq d}(a,b)$ denote the number of signed-core $j$-subsets
+whose collision defect is at least $d$, and let
+$\rho=\max\{a/b,b/a\}$.
 
-\begin{theorem}[balanced-boundary stability]\label{thm:boundary-stability}
-For every $2\leq k\leq N$,
+\begin{theorem}[critical perturbation transfer]\label{thm:critical-transfer}
+For every $2\leq k\leq2\min\{A,|F|\}$,
 \begin{align}
- \delta_{\Pi(F),k}\leq{}&
- 2^k\binom a{k-1}\Delta_k(w)
- +T_{k,\geq2}(a,b)+2sT_{k-1,\geq1}(a,b)\notag\\
- &+\binom{2s}{2}\binom{N-2}{k-2}
- +4as\binom{2A-1}{k-2}.\label{eq:stability-finite}
+ \left|\delta_{\Pi(F),k}-\mathcal K_k(H,Q)\right|
+ \leq{}&T_{k,\geq2}(a,b)+2s T_{k-1,\geq1}(a,b)\notag\\
+ &\quad+4s(a+b)\binom{2A-1}{k-2}
+ +3\binom{2s}{2}\binom{2(A+h)-2}{k-2}.
+ \label{eq:critical-transfer}
 \end{align}
-Moreover,
-\begin{equation}\label{eq:stability-aux}
- \Delta_k(w)\leq2D(w)\binom{b-1}{k-1},\qquad
- T_{j,\geq d}(a,b)\leq
- \frac{2^j{\rm B}_j^2}{j!}\rho^{d/2}A^{j-d/2}.
-\end{equation}
-Consequently, for fixed $k$, bounded $\rho$, $s=O(\sqrt A)$, and
-$D(w)=O(1)$ imply $\delta_{\Pi(F),k}=O_k(N^{k-1})$, independently of the
-number and individual shapes of the exterior rows.
+Moreover, with ${\rm B}_j$ the $j$th Bell number,
+\[
+ T_{j,\geq d}(a,b)
+ \leq\frac{2^j{\rm B}_j^2}{j!}\rho^{d/2}A^{j-d/2}.
+\]
+Consequently, for fixed $k$, bounded $\rho$, and $s=O(\sqrt A)$,
+\[
+ \delta_{\Pi(F),k}=O_k(N^{k-1})
+ \quad\Longleftrightarrow\quad
+ \mathcal K_k(H,Q)=O_k(A^{k-1}),
+ \qquad N=2|F|.
+\]
 \end{theorem}
 
 \begin{proof}
-For the second bound in \eqref{eq:stability-aux}, order the selected core
-points.  If their equality partitions have $p$ blocks on the $x$-axis
-and $q$ on the $y$-axis, there are at most
-$2^jS(j,p)S(j,q)(a)_p(b)_q$ labelled choices.  Defect at least $d$ means
-$p+q\leq2j-d$.  Division by $j!$, summation over the partitions, and
-$a^pb^q\leq\rho^{d/2}A^{j-d/2}$ give the claim.  For the last inequality,
-write $u=j-p$, $v=j-q$; if $b\geq a$, the ratio of its left side to its
-right side is
-$A^{-(u+v-d)/2}\rho^{(u-v-d)/2}$, at most
-$(\rho/A)^{(u+v-d)/2}\leq1$, and the other case is symmetric.
+For one marked cell $p$, a collision-free subset containing one of its
+signed points and $k-1$ core points has the marked abscissa at rank $i$
+in $g_i^a(x)$ ways and its ordinate at rank $\tau(i)$ in
+$f_{\tau(i)}^b(y)$ ways.  The remaining matching is unique, and all
+$2^k$ colours are free.  Thus its exact profile is $2^kK_\tau(p)$.
+For each $i,t$, exactly $(k-1)!$ patterns satisfy $\tau(i)=t$;
+Vandermonde's identity gives
+$k!^{-1}\sum_\tau K_\tau(p)=\overline K(p)$.
 
-Partition the $k$-subsets by assigning overlap classes in the following
-order.  Core subsets of defect at most one are uniform by
-Lemma~\ref{lem:core-uniform}; the remaining core subsets have mass at
-most $T_{k,\geq2}$.  Subsets with at least two boundary points have mass
-at most $\binom{2s}{2}\binom{N-2}{k-2}$.  Among subsets with exactly one
-boundary point, first assign those whose $k-1$ core points have positive
-defect; their mass is at most $2sT_{k-1,\geq1}$.  Of the remainder, those
-whose boundary point shares its ordinate with a core point have mass at
-most $4as\binom{2A-1}{k-2}$.
-
-The remaining class is collision-free.  Its boundary point is last in
-$X$-order.  Choose the $k-1$ core abscissae and the ordinates counted by
-$f_{\tau(k)}$; the pattern $\tau$ prescribes their unique matching, and
-all $2^k$ colours are free because the selected coordinates are distinct.
-Hence $\tau$ occurs exactly
+Compare $F$ with the complete core, assigning signs to additions and
+holes.  A changed subset with exactly one marked point can fail the clean
+formula only if its $k-1$ core points already have positive defect or a
+core point shares one marked coordinate.  These classes have total mass
+at most
 \[
- 2^k\binom a{k-1}S_{\tau(k)}(w)
+ 2s T_{k-1,\geq1}(a,b)
+ +4s(a+b)\binom{2A-1}{k-2}.
 \]
-times.  Each terminal rank occurs in $(k-1)!$ patterns, so this class has
-centered discrepancy $2^k\binom a{k-1}\Delta_k(w)$.  Every other class
-of total mass $M$ has centered discrepancy at most $M$; the triangle
-inequality proves \eqref{eq:stability-finite}.  Finally,
-$k^{-1}\sum_tS_t=(s/b)\binom bk$ by Vandermonde, and
-Lemma~\ref{lem:weighted-rank} gives the first bound in
-\eqref{eq:stability-aux}.  Substitution proves the fixed-$k$ consequence.
+If a subset contains $j\geq2$ marked signed points, the absolute error
+between its actual coefficient and the sum of its clean incidences is at
+most $1+j\leq3\binom j2$, which gives the last term of
+\eqref{eq:critical-transfer}.  The complete core's defect-zero and
+one layers are uniform, leaving $T_{k,\geq2}$.  Centering each signed
+atomic vector and applying both triangle inequalities proves the
+transfer estimate.
+
+For the collision estimate, choose the equality partitions on the two
+axes.  Write $S(j,p)$ for a Stirling number of the second kind and
+$(a)_p=a(a-1)\cdots(a-p+1)$ for a falling factorial.  If the
+partitions have $p$ and $q$ blocks, there are at most
+$2^jS(j,p)S(j,q)(a)_p(b)_q$ labelled choices.  Defect at least $d$ means
+$p+q\leq2j-d$.  If $b\geq a$ and $u=j-p$, $v=j-q$, then
+\[
+ \frac{a^pb^q}{\rho^{d/2}A^{j-d/2}}
+ =A^{-(u+v-d)/2}\rho^{(u-v-d)/2}
+ \leq(\rho/A)^{(u+v-d)/2}\leq1;
+\]
+the other case is symmetric.  Division by $j!$ and summation over the
+partitions gives the Bell bound.  Under the stated scale every error term
+is $O_k(A^{k-1})$, proving the equivalence.
 \end{proof}
 
-For the every-order family, $H$ is the mechanical row, so $\rho\leq3$,
-$s=r<\sqrt A$, and Lemma~\ref{lem:prefix} gives $D(w)<1$.  Thus
-Theorem~\ref{thm:boundary-stability} proves the fixed-$k$ exponent for
-every even order without using the row's special identity; padding gives
-the adjacent odd orders.  The sharper ledger below remains necessary for
-the factorial dependence on $k$ and the growing-$k$ theorem.
+For the one-sided case $Q=\varnothing$ and
+$H\subset\{x>a\}\times[b]$, only $i=k$ survives.  If
+$w_y=|\{x:(x,y)\in H\}|$ and
+\[
+ S_t(w)=\sum_yw_yf_t(y),\qquad
+ \Delta_k(w)=\max_t\left|S_t(w)-\frac1k\sum_uS_u(w)\right|,
+\]
+then
+\[
+ \mathcal K_k(H,\varnothing)=2^k\binom a{k-1}\Delta_k(w).
+\]
+Thus, at the critical scale, $\Delta_k(w)=O_k(b^{k-1})$ is the exact
+first-order criterion.  Lemma~\ref{lem:weighted-rank} gives the convenient
+sufficient bound
+\[
+ \Delta_k(w)\leq2D(w)\binom{b-1}{k-1}.
+\]
+Bounded prefix discrepancy is not necessary: for $k=2$, endpoint weights
+$w_1=w_b=q$ have $\Delta_2=0$ but
+$D(w)=q(1-2/b)$.  Conversely, a contiguous fraction of one exterior row
+has first-order size $\Theta_k(A^{k-1/2})$, so unbalanced critical
+boundaries genuinely violate the optimal exponent.  The restriction
+$s=O(\sqrt A)$ is the natural uniform scale for the displayed
+first-order remainder; complete added rows show that it is not necessary
+for structured perturbations.
+
+For the every-order family, $H$ is the mechanical row, $s=r<\sqrt A$,
+$\rho\leq3$, and Lemma~\ref{lem:prefix} gives $D(w)<1$.
+Theorem~\ref{thm:critical-transfer} therefore proves the fixed-$k$
+exponent.  The sharper ledger below is needed for simultaneous constants
+and growing pattern length.
 
 \section{The boundary decomposition}
 
@@ -741,13 +1014,13 @@ two partial-row points belongs to a family of size at most
 \end{equation}
 
 Consider a subset with exactly one partial-row point.  For $k\geq3$, a
-labelled $(k-1)$-tuple with a repeated coordinate realizes at least one
-of $(k-1)(k-2)$ elementary equality events.  Dividing by $(k-1)!$ and
-then choosing the partial point gives
+labelled $(k-1)$-tuple with a repeated coordinate realizes one of
+$J_k=(k-1)(k-2)$ elementary equality events.  For a fixed event there
+are at most $bA^{k-2}$ core cell assignments, since $a\leq b$.
+Dividing by $(k-1)!$, choosing colours and one of the $2r$ partial
+points, and using $rb\leq ab=A$, gives
 \[
- (2r)\frac{2^{k-1}(k-1)(k-2)}{(k-1)!}b^{2k-3}
- \leq\frac{2^k(k-1)(k-2)}{(k-1)!}
-       \left(\frac{b^2}{E}\right)^{k-2}E^{k-1}.
+ \frac{2^kJ_k}{(k-1)!}A^{k-1}.
 \]
 This single event count includes repetitions on either axis.  For $k=2$
 the class is empty.
@@ -805,79 +1078,184 @@ bound on $e_t$ by $2^k\binom{a}{k-1}$ proves
 
 Put
 \[
- \beta_k=1-\frac1{k!},\qquad
- W_k=\binom{k(k-1)}2,\qquad J_k=(k-1)(k-2),
+ \beta_k=1-\frac1{k!},\qquad J_k=(k-1)(k-2),
 \]
-and, for $\rho>0$, define
+and, for $\rho\geq1$, define
 \begin{equation}\label{eq:C-rho}
  \begin{aligned}
- C_\rho(k)={}&\frac{2m_k}{((k-1)!)^2}\\
+ C_\rho(k)={}&\frac{2m_k}{((k-1)!)^2}
+ +\frac{2K_{k,\rho}}{k!}\\
  &+\beta_k\left(
-   \frac{2\rho^{k-1}W_k}{k!}
-  +\frac{2\rho^{k-2}J_k}{(k-1)!}
+   \frac{2J_k}{(k-1)!}
   +\frac3{(k-2)!}\right)
-  +\frac{\beta_k}{(k-1)!}.
+  +\frac{\beta_k}{(k-1)!},\\
+ K_{k,\rho}={}&\binom{k}{3}(\rho+\rho^{-1})
+                 +\binom{k}{2}(2k-3).
  \end{aligned}
 \end{equation}
 The last term is reserved for odd padding.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} for even $N$]
-Partition the $k$-subsets into three classes.  Let $\cU$ be the core
-subsets of defect at most one, $\cA$ the clean one-partial-point class
-of Lemma~\ref{lem:boundary-profile}, and $\cB$ all remaining subsets.
-Write $U_\tau,A_\tau,B_\tau$ for the numbers of $\tau$-copies in these
-three classes.  Set $\rho_E=b^2/E$.  Lemma~\ref{lem:core-uniform} gives
-$U_\tau=|\cU|/k!$, while Lemma~\ref{lem:core-bad} and
-\eqref{eq:two-partial}--\eqref{eq:shared-y} give
+The complete core contributes discrepancy at most
+\eqref{eq:jitter-rectangle}.  The clean one-partial-point class
+contributes at most \eqref{eq:boundary-explicit}.  Put every remaining
+partial-row subset into $\cB$.  Equations
+\eqref{eq:two-partial}--\eqref{eq:shared-y} give, with
+$\rho_E=b/a$,
 \[
  |\cB|\leq2^{k-1}\left(
-   \frac{2\rho_E^{k-1}W_k}{k!}
-  +\frac{2\rho_E^{k-2}J_k}{(k-1)!}
+  \frac{2J_k}{(k-1)!}
   +\frac3{(k-2)!}\right)E^{k-1}.
 \]
-Since $0\leq B_\tau\leq|\cB|$,
-$|B_\tau-|\cB|/k!|\leq\beta_k|\cB|$.  Combining this with
-\eqref{eq:boundary-explicit} and $N=2E$ yields
+Since the centered contribution of an arbitrary class of size $L$ is at
+most $\beta_kL$, and $N=2E$, the three contributions give
 \[
  \delta_{\Pi_N,k}
  \leq\left(C_{\rho_E}(k)-\frac{\beta_k}{(k-1)!}\right)N^{k-1}.
 \]
-Now $a\leq b\leq a+2$, so
-$\rho_E\leq b/a\leq3$.  If $E\geq k^2$, then $a\geq k$ and
-$\rho_E\leq1+2/k$, hence $\rho_E^{k-1}<e^2$.
-Using $W_k\leq k^4/2$, $J_k\leq k^2$, and $\beta_k\leq1$,
-normalize the five terms of \eqref{eq:C-rho} by $3^{k-1}k^4/k!$.
-For $\rho=3$ they are bounded, in their displayed order, by
-$1/12,1,1/3,1/4,1/24$; their sum is less than $2$.  For
-$\rho=1+2/k$, normalize instead by $k^4/k!$.  Since
-$\rho^{k-1}<e^2$, the terms are bounded by
-$1/4,e^2,e^2,3/4,1/8$, whose sum is less than $4e^2$.  Hence
+Here $a\leq b\leq a+2$, so $1\leq\rho_E\leq b/a\leq3$.  If
+$E\geq k^2$, then $a\geq k$ and $\rho_E\leq1+2/k$.
+
+For completeness, the advertised constants follow by elementary
+normalization.  Replace $\beta_k$ by $1$, and put
+$\eta=\rho+\rho^{-1}$.  After multiplying \eqref{eq:C-rho} by
+$k!/k^3$, all terms other than the clean term sum to
 \[
- C_3(k)\leq\frac{2\cdot3^{k-1}k^4}{k!},
- \qquad
- C_{1+2/k}(k)\leq\frac{4e^2k^4}{k!}.
+ \frac{\eta(k-1)(k-2)}{3k^2}
+ +\frac{(k-1)(2k-3)}{k^2}
+ +2-\frac3k+\frac2{k^2},
 \]
+while the clean term is at most $2/k^2$.  For $\rho=3$ this is strictly
+less than $16/3$; after omitting the clean term, the gap is
+$2/9+34/(3k)-65/(9k^2)$, which still exceeds $2/k^2$ for $k\geq3$,
+and $k=2$ is direct.  For $\rho=1+2/k$, the gap from $14/3$ before the
+clean term is
+\[
+ \frac{(3k-2)(10k^2+19k+4)}{3k^3(k+2)},
+\]
+which exceeds $2/k^2$ for every $k\geq2$.  Thus
+\[
+ C_3(k)<\frac{16k^3}{3k!},
+ \qquad
+ C_{1+2/k}(k)<\frac{14k^3}{3k!}.
+\]
+\Needspace{2\baselineskip}
 This proves both even-order bounds.
 \end{proof}
+
+The preceding polynomial ledger can retain the two factorials that are
+lost in the coarse simultaneous estimate.  For $j\geq0$, define
+\[
+ \mathcal M_{a,b}(j)=2^j\binom{a+j-1}{j}\binom{b+j-1}{j}.
+\]
+Put $\mathcal D_{a,b}(0)=\mathcal D_{a,b}(1)=0$, and for $j\geq2$ put
+\begin{align*}
+ \mathcal D_{a,b}(j)
+ &=\mathcal M_{a,b}(j)
+  -\frac{2^j}{(j!)^2}
+   \left[(a)_j(b)_j
+   +j(j-1)(a)_{j-1}(b)_j
+   +j(j-1)(a)_j(b)_{j-1}\right],\\
+ \mathcal T_{a,b,s}(j)
+ &=\sum_{q=2}^{j}\binom{2s}{q}\mathcal M_{a,b}(j-q),
+\end{align*}
+where $(a)_j=a(a-1)\cdots(a-j+1)$ and an empty sum is zero.
+The quantity $\mathcal D$ bounds the defect-at-least-two part of every
+core profile entry, while $\mathcal T$ bounds layers containing at least
+two boundary points.
+
+\begin{proposition}[factorial-preserving ledger]\label{prop:factorial-ledger}
+For the even-order construction with core $a\times b$, partial-row size
+$r<b$, and prefix discrepancy $D(R)$,
+\begin{align}
+ \delta_{\Pi_{2E},k}\leq{}&
+ \left(1+\frac rb\right)\mathcal D_{a,b}(k)
+ +\frac rb\mathcal D_{a+1,b}(k)
+ +4D(R)\mathcal M_{a,b}(k-1)\notag\\
+ &+\mathcal T_{a,b,r}(k)
+ +\frac rb\mathcal T_{a,b,b}(k).
+ \tag{7.1}\label{eq:factorial-ledger}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Bounding each exact colour multiplicity by $2^j$ and then summing over
+all compositions gives $\mathcal M_{a,b}(j)$ by Vandermonde's identity.
+Removing the defect-zero and defect-one composition terms gives
+$\mathcal D_{a,b}(j)$.  Compare the actual
+one-boundary layer with the fraction $r/b$ of a complete new row.
+Summation by parts and Lemma~\ref{lem:prefix} bound the centered
+rank-profile difference by $4D(R)\mathcal M_{a,b}(k-1)$.  Interpolating
+between the $a\times b$ and $(a+1)\times b$ complete rectangles gives
+the first two terms.  Subsets with at least two partial-row points give
+$\mathcal T_{a,b,r}$; subtracting the corresponding layers of the
+complete new row gives $(r/b)\mathcal T_{a,b,b}$.  These classes exhaust
+the profile.
+\end{proof}
+
+If $a\asymp b\asymp\sqrt A$, then
+\[
+ \mathcal M_{a,b}(j)
+ \leq\frac{2^jA^j}{(j!)^2}
+ \exp\!\left(\frac{j(j-1)}2\left(\frac1a+\frac1b\right)\right).
+\]
+Writing $z=k(k-1)(1/a+1/b)$ and $y_s=k^2s/A$, the two remaining
+envelopes, relative to $2^kA^k/(k!)^2$, are bounded by
+\[
+ e^z-1-z
+ \quad\hbox{and}\quad
+ e^{z/2}(e^{y_s}-1-y_s),
+\]
+respectively.  Indeed, for the second bound use
+$\binom{2s}{q}\leq(2s)^q/q!$ and
+$k!/(k-q)!\leq k^q$ term by term.  In \eqref{eq:factorial-ledger} take
+$s=r$ and $s=b$.  Since $r=O(\sqrt A)$, $a\asymp b\asymp\sqrt A$, and
+$D(R)<1$, all five normalized terms are $O(k^4/A)$ uniformly when
+$k=o(A^{1/4})$.  Proposition~\ref{prop:factorial-ledger}, followed for
+odd orders by \eqref{eq:padding-sharp}, therefore gives the stronger
+growing regime:
+\begin{corollary}[relative balance at growing length]\label{cor:relative-growing}
+Uniformly along every sequence with $k=o(N^{1/4})$,
+\[
+ \delta_{\Pi_N,k}
+ =O\!\left(\frac{k^4}{(k!)^2}N^{k-1}\right),
+ \qquad
+ \max_{\tau\in\Ssym_k}
+ \left|
+  \frac{\#_\tau(\Pi_N)}{\binom Nk/k!}-1
+ \right|=O\!\left(\frac{k^4}{N}\right)=o(1).
+\]
+\end{corollary}
 
 \section{Odd orders and consequences}
 
 \begin{lemma}[one-point padding]\label{lem:padding}
-Let $2\leq k\leq M$.  Suppose $\pi\in\Ssym_M$ and
+Let $2\leq k\leq M+1$.  Suppose $\pi\in\Ssym_M$ and
 $\pi^+\in\Ssym_{M+1}$ is obtained by appending a
-rightmost-and-highest point.  Then
-\[
+rightmost-and-highest point.  With the convention $\delta_{\pi,M+1}=0$,
+\begin{align}
  \delta_{\pi^+,k}
- \leq \delta_{\pi,k}
-   +\beta_k\binom{M}{k-1}.
-\]
+ &\leq \delta_{\pi,k}
+   +\beta_k\binom{M}{k-1},
+ \tag{8.1}\label{eq:padding-coarse}\\
+ \delta_{\pi^+,k}
+ &\leq \delta_{\pi,k}+\delta_{\pi,k-1}
+   +\frac{k-1}{k!}\binom{M}{k-1}.
+ \tag{8.2}\label{eq:padding-sharp}
+\end{align}
 \end{lemma}
 
 \begin{proof}
-For each pattern, the number $X_\tau$ of new copies lies in
-$[0,\binom{M}{k-1}]$.  Pascal's identity shows that the uniform target
-increases by $\binom{M}{k-1}/k!$.  The greatest possible distance is
-$\beta_k\binom{M}{k-1}$.
+For each pattern, the number $X_\tau$ of new copies is either zero or
+the number of copies of the standardized prefix of $\tau$, according as
+$\tau(k)\neq k$ or $\tau(k)=k$.  Pascal's identity shows that the
+uniform target increases by $\binom{M}{k-1}/k!$.  The range
+$0\leq X_\tau\leq\binom{M}{k-1}$ proves
+\eqref{eq:padding-coarse}.  If $\tau(k)=k$, center $X_\tau$ first at
+$\binom{M}{k-1}/(k-1)!$; the remaining deterministic difference is
+$(k-1)\binom{M}{k-1}/k!$.  If $\tau(k)\neq k$, the difference from the
+new uniform target is only $\binom{M}{k-1}/k!$.  Taking the larger bound
+proves \eqref{eq:padding-sharp}.
 \end{proof}
 
 For odd $N\geq k+1$, Lemma~\ref{lem:padding} transfers the even-order
@@ -899,74 +1277,100 @@ For $N\geq2k^2+1$,
  \geq\frac34\frac{N^k}{k!},
 \]
 because the product is at least $1-k(k-1)/(2N)>3/4$.
-Dividing the refined discrepancy bound proves
-\eqref{eq:growing-k-absolute} and \eqref{eq:growing-k}.  Stirling's
-formula gives the stated logarithmic relative-balance regime.
+Dividing the refined discrepancy bound gives
+\eqref{eq:growing-k-absolute}, since $(14/3)/(3/4)=56/9<7$.
+The relative assertion is the factorial-preserving
+Corollary~\ref{cor:relative-growing}.
 
-\begin{proposition}[arithmetic boundary oscillation]\label{prop:oscillation}
-The normalized discrepancy of the every-order family does not converge.
-For $k=4$,
+\Needspace{32\baselineskip}
+\begin{proposition}[nonnegative fixed-offset limits]\label{prop:oscillation}
+Fix $r\geq0$ and $\varepsilon\in\{0,1\}$, and put
+$N_m=2m^2+2r+\varepsilon$.  For $r\geq1$ and $1\leq t\leq k$, put
+\[
+ U_{k,r,t}=\sum_{j=1}^r
+ \frac{(j/r)^{t-1}(1-j/r)^{k-t}}{(t-1)!(k-t)!}.
+\]
+Set $U_{k,0,t}=0$.  For every $r\geq0$, define
 \begin{align*}
- \lim_{m\to\infty}\frac{\delta_{\Pi_{2m^2},4}}{(2m^2)^3}
- &=\frac5{288},\\
- \lim_{m\to\infty}\frac{\delta_{\Pi_{2m^2+1},4}}{(2m^2+1)^3}
- &=\frac1{48},\\
- \lim_{m\to\infty}\frac{\delta_{\Pi_{2m^2+2},4}}{(2m^2+2)^3}
- &=\frac1{24}.
-\end{align*}
+ B_{k,r,t}&=\frac{2^k}{(k-1)!}
+ \left(U_{k,r,t}-\frac r{k!}\right),\\
+ P_{k,t}&=\frac{2^{k-1}}{k!(k-1)!}
+ \left(k{\bf1}_{t=k}-1\right).
+\end{align*}  Then, for every fixed $k$ and every
+$\tau\in\Ssym_k$,
+\begin{equation}\label{eq:fixed-offset-profile}
+ \#_\tau(\Pi_{N_m})-\frac1{k!}\binom{N_m}{k}
+ =\left(\lambda_{k,\tau}+B_{k,r,\tau(k)}
+       +\varepsilon P_{k,\tau(k)}\right)m^{2k-2}
+  +O_{k,r}(m^{2k-3}).
+\end{equation}
+Consequently,
+\[
+ \lim_{m\to\infty}\frac{\delta_{\Pi_{N_m},k}}{N_m^{k-1}}
+ =2^{1-k}\max_\tau
+ \left|\lambda_{k,\tau}+B_{k,r,\tau(k)}
+       +\varepsilon P_{k,\tau(k)}\right|.
+\]
+In particular, for $k=4$ the choices $(r,\varepsilon)=(0,0),(0,1),(1,0)$
+give respectively
+\[
+ \frac5{288},\qquad \frac1{48},\qquad \frac1{24}.
+\]
+Thus the normalized discrepancy of the every-order family does not
+converge.
 \end{proposition}
 
 \begin{proof}
-Appending $q=O(1)$ northeast points to the square changes the coefficient
-of $m^{2k-2}$ in the centred $\tau$-count by
+For $m>r$, the even base has square core $[m]^2$ and partial-row columns
+$y_j=\lceil jm/r\rceil$, $1\leq j\leq r$.  The core contributes
+$\lambda_{k,\tau}m^{2k-2}+O_k(m^{2k-3})$.  In a collision-free subset
+with exactly one boundary cell, the special point is last in $X$-order
+and has $Y$-rank $t=\tau(k)$.  Lemma~\ref{lem:boundary-profile} and
+$y_j/m\to j/r$ give the coefficient
 \[
- q\frac{2^{k-1}}{k!(k-1)!}
-   \bigl(k{\bf1}_{\tau(k)=k}-1\bigr).
+ \frac{2^k}{(k-1)!}U_{k,r,t}.
 \]
-Indeed, a subset containing exactly one new point contributes only when
-that point is last in both orders; subsets containing two new points are
-lower order.  Combining this vector with \eqref{eq:lambda-local} and
-maximizing over the $24$ four-patterns gives coefficients
-$5/36,1/6,1/3$ relative to $m^6$ for $q=0,1,2$.  The maximizer is
-$1234$ for $q=0$; for each $q\in\{1,2\}$, the maximizers are $2314$
-and $3124$.
-
-The first two subsequences have respectively zero and one northeast
-padding point.  At order $2m^2+2$, the partial row consists of the two
-signed copies of $(m+1,m)$.  The positive copy is northeast of the
-entire core; only the negative copy can reverse order against a top-row
-core point.  Thus a subset whose pattern differs from the ideal $q=2$
-model must contain that negative copy and at least one of the $2m$
-top-row points, giving $O(m^5)$ choices.  Subsets containing both
-partial points contribute $O(m^4)$.  Thus its leading vector is the
-$q=2$ vector.  Since
-$N^3\sim8m^6$, the displayed limits follow.
+Vandermonde's identity gives
+$\sum_tU_{k,r,t}=r/(k-1)!$, so centering this layer subtracts
+$2^kr/(k!(k-1)!)$ and produces $B_{k,r,t}$.  Coordinate collisions cost
+$O_{k,r}(m^{2k-3})$, and subsets with at least two boundary cells cost
+$O_{k,r}(m^{2k-4})$.  If $\varepsilon=1$, the final northeast point adds
+$P_{k,t}$ by the same one-point calculation.  This proves
+\eqref{eq:fixed-offset-profile}; maximizing and using
+$N_m^{k-1}\sim2^{k-1}m^{2k-2}$ gives the limit.  Substitution of the
+24 four-patterns yields the three displayed values.
 \end{proof}
 
-The square formula therefore determines a genuine leading constant, while
-the every-order extension has arithmetic subsequential behavior rather
-than one global constant.  The sharp leading constant for the extremal
-minimum $\delta_k(N)$ remains open, as does determining the largest
-$k=k(N)$ for which this particular family has uniformly vanishing
-relative profile error.
+\section{Conclusion and finite verification}
 
-\section{Finite verification}
+The construction simultaneously gives the optimal exponent for every
+fixed $k\geq4$, absolute balance through $k=o(N^{1/3})$, and relative
+balance through $k=o(N^{1/4})$.  Exact rectangular profiles reveal shape optimization
+and square extremizers, while the perturbation kernel separates
+first-order balance from higher-order boundary geometry.  The sharp
+leading constant for the extremal minimum $\delta_k(N)$ remains open, as
+does the largest growing length for which an explicit every-order family
+can have uniformly vanishing relative profile error.
 
-The proof is combinatorial and does not rely on computation.  An
-accompanying standard-library Python package separately implements
-the total orders and full profiles, a scaled-geometric oracle, the
-clean-boundary formula \eqref{eq:A-tau}, and the binomial-basis formula
-\eqref{eq:exact-square}.  It compares the latter with direct enumeration
-on square and nonsquare rectangles, checks the exact $k=4$ discrepancy,
-the leading coefficients for $2\leq k\leq6$, and the balanced-boundary
-clean layer, collision estimates, and finite master bound on multirow and
-repeated-column examples.  It also checks prefix balance, Vandermonde's
-identity, collision layers, odd padding, and zero-count patterns.  A
-one-command clean reproduction script records the complete exact audit.
-None of these checks is used in the proof.
+The proof is combinatorial and does not rely on computation.  The
+ancillary standard-library Python package independently implements the
+total orders and full profiles, a scaled-geometric oracle, the exact
+rectangular formula, local leading vectors, perturbation kernels, and the
+finite composition envelopes.  It compares independent formulations on
+square and nonsquare rectangles, checks the exact $k=4$ discrepancy and
+fixed-aspect values, exercises fixed-offset boundaries and holes, and
+validates prefix balance, Vandermonde identities, collision layers,
+padding, and zero-count patterns.  A one-command clean reproduction
+driver records the exact audit and builds this manuscript.  None of
+these checks is used in the proof.
 
-\begin{thebibliography}{9}
-\small
+\paragraph{Code and data availability.}
+All code needed for the finite checks and clean reproduction is supplied
+with the manuscript as ancillary source.  No external research data sets
+were generated or analyzed.
+
+\newpage
+\begin{thebibliography}{99}
 \raggedright
 \setlength{\itemsep}{0pt}
 
@@ -992,6 +1396,18 @@ J.~N. Cooper,
 \newblock Quasirandom arithmetic permutations,
 \newblock \emph{J. Number Theory} 114 (2005), 153--169,
 \newblock \texttt{doi:10.1016/j.jnt.2005.05.003}.
+
+\bibitem{CrudeleDukesNoel}
+G.~Crudele, P.~Dukes, and J.~A. Noel,
+\newblock Six permutation patterns force quasirandomness,
+\newblock \emph{Discrete Analysis} (2024), Paper 8,
+\newblock \texttt{doi:10.19086/da.122973}.
+
+\bibitem{GarbeKralMalekshahianPenaguiao}
+F.~Garbe, D.~Kr\'al', A.~Malekshahian, and R.~Penaguiao,
+\newblock The dimension of the feasible region of pattern densities,
+\newblock \emph{Math. Proc. Cambridge Philos. Soc.} 178 (2025), 1--14,
+\newblock \texttt{doi:10.1017/S0305004124000380}.
 
 \bibitem{KralPikhurko}
 D.~Kr\'al' and O.~Pikhurko,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+from collections import Counter
 from fractions import Fraction
 from itertools import permutations
 from math import comb, factorial
@@ -17,10 +18,21 @@ from revision.artifact.profiles import (
     balanced_prefix_errors,
     classify_even_subsets,
     clean_partial_formula,
+    composition_profile_envelope,
+    critical_kernel,
+    defect_profile_envelope,
     direct_profile,
     exact_discrepancy,
+    explicit_bound_coefficient,
+    fixed_offset_leading_coefficients,
+    global_bound_coefficient,
+    interaction_moment_coefficient,
     merge_profiles,
+    multi_boundary_envelope,
+    near_square_bound_coefficient,
     northeast_appended_leading_coefficients,
+    rectangular_normalized_leading_coefficients,
+    rectangular_profile_formula,
     square_leading_coefficients,
     square_leading_discrepancy,
     square_local_leading_coefficients,
@@ -40,6 +52,11 @@ REQUIRED_PREDICATES = (
     "square_local_leading_formula_matches",
     "square_four_boundary_oscillation_matches",
     "square_four_exact_discrepancy_matches",
+    "rectangular_aspect_leading_matches",
+    "fixed_offset_limits_match",
+    "cubic_bound_coefficients_match",
+    "critical_kernel_endpoint_cancellation",
+    "factorial_envelopes_valid",
     "all_permutations_valid",
     "geometric_oracle_matches",
 )
@@ -66,6 +83,16 @@ EXPECTED_SQUARE_FOUR_BOUNDARY = {
     1: Fraction(1, 6),
     2: Fraction(1, 3),
 }
+EXPECTED_RECTANGULAR_ASPECTS = {
+    Fraction(1, 2): Fraction(13, 576),
+    Fraction(1): Fraction(5, 288),
+    Fraction(2): Fraction(13, 576),
+}
+EXPECTED_FIXED_OFFSETS = {
+    (0, 0): Fraction(5, 288),
+    (0, 1): Fraction(1, 48),
+    (1, 0): Fraction(1, 24),
+}
 
 
 def _fraction(value: Fraction) -> str:
@@ -78,6 +105,22 @@ def _pattern_key(pattern) -> str:
 
 def _expected_profile_keys(k: int) -> set[str]:
     return {_pattern_key(pattern) for pattern in permutations(range(k))}
+
+
+def _parse_pattern_key(key: str, k: int) -> tuple[int, ...] | None:
+    if not isinstance(key, str):
+        return None
+    try:
+        pattern = tuple(int(part) - 1 for part in key.split(","))
+    except ValueError:
+        return None
+    if len(pattern) != k or sorted(pattern) != list(range(k)):
+        return None
+    return pattern
+
+
+def _vector_json(vector: dict) -> dict[str, str]:
+    return {_pattern_key(pattern): _fraction(value) for pattern, value in vector.items()}
 
 
 def _range(profile):
@@ -209,13 +252,39 @@ def run() -> dict:
         )
         for appended in EXPECTED_SQUARE_FOUR_BOUNDARY
     }
+    aspect_vectors = {
+        aspect: rectangular_normalized_leading_coefficients(4, aspect)
+        for aspect in EXPECTED_RECTANGULAR_ASPECTS
+    }
+    fixed_offset_vectors = {
+        key: fixed_offset_leading_coefficients(4, *key)
+        for key in EXPECTED_FIXED_OFFSETS
+    }
+    left_kernel = critical_kernel(4, 5, 2, (5, 1))
+    right_kernel = critical_kernel(4, 5, 2, (5, 5))
+    cubic_match = all(
+        explicit_bound_coefficient(k, Fraction(3))
+        < global_bound_coefficient(k)
+        and explicit_bound_coefficient(k, Fraction(k + 2, k))
+        < near_square_bound_coefficient(k)
+        and interaction_moment_coefficient(k, Fraction(3))
+        == comb(k, 3) * Fraction(10, 3) + comb(k, 2) * (2 * k - 3)
+        for k in range(2, 101)
+    )
+    envelope_match = all(
+        composition_profile_envelope(rows, columns, k)
+        >= max(rectangular_profile_formula(rows, columns, k).values())
+        and defect_profile_envelope(rows, columns, k) >= 0
+        and multi_boundary_envelope(rows, columns, 2, k) >= 0
+        for rows, columns, k in ((2, 2, 2), (3, 3, 3), (4, 4, 4))
+    )
     even_results = [case for case in results if case["order"] % 2 == 0]
     geometric_match = all(
         geometric_oracle(order) == permutation(order)
         for order in range(1, 101)
     )
     return {
-        "schema": 3,
+        "schema": 4,
         "python": platform.python_version(),
         "construction_orders_checked": [1, 80],
         "cases": results,
@@ -228,6 +297,32 @@ def run() -> dict:
             str(appended): _fraction(value)
             for appended, value in boundary_leading.items()
         },
+        "square_leading_vectors": {
+            str(k): _vector_json(vector) for k, vector in local_leading.items()
+        },
+        "rectangular_aspect_vectors": {
+            _fraction(aspect): _vector_json(vector)
+            for aspect, vector in aspect_vectors.items()
+        },
+        "fixed_offset_vectors": {
+            f"{r},{epsilon}": _vector_json(vector)
+            for (r, epsilon), vector in fixed_offset_vectors.items()
+        },
+        "critical_kernel_vectors": {
+            "4,5,2,5,1": _vector_json(left_kernel),
+            "4,5,2,5,5": _vector_json(right_kernel),
+        },
+        "factorial_envelopes": [
+            {
+                "rows": rows,
+                "columns": columns,
+                "k": k,
+                "profile": composition_profile_envelope(rows, columns, k),
+                "defect": defect_profile_envelope(rows, columns, k),
+                "multi_boundary_2": multi_boundary_envelope(rows, columns, 2, k),
+            }
+            for rows, columns, k in ((2, 2, 2), (3, 3, 3), (4, 4, 4))
+        ],
         "all_even_decompositions_match": all(
             case["classes_equal_direct"] is True for case in even_results
         ),
@@ -273,6 +368,25 @@ def run() -> dict:
             boundary_leading == EXPECTED_SQUARE_FOUR_BOUNDARY
         ),
         "square_four_exact_discrepancy_matches": square_four_exact_check(),
+        "rectangular_aspect_leading_matches": all(
+            sum(vector.values(), Fraction(0)) == 0
+            and max(abs(value) for value in vector.values())
+            == EXPECTED_RECTANGULAR_ASPECTS[aspect]
+            for aspect, vector in aspect_vectors.items()
+        ),
+        "fixed_offset_limits_match": all(
+            sum(vector.values(), Fraction(0)) == 0
+            and max(abs(value) for value in vector.values()) / 8
+            == EXPECTED_FIXED_OFFSETS[key]
+            for key, vector in fixed_offset_vectors.items()
+        ),
+        "cubic_bound_coefficients_match": cubic_match,
+        "critical_kernel_endpoint_cancellation": all(
+            left_kernel[pattern] + right_kernel[pattern] == 0
+            for pattern in left_kernel
+        )
+        and any(left_kernel.values()),
+        "factorial_envelopes_valid": envelope_match,
         "all_permutations_valid": all(
             sorted(permutation(order)) == list(range(order)) for order in range(1, 81)
         ),
@@ -341,6 +455,15 @@ def validate_result(result: dict) -> None:
                 profile_values = list(profile_counts.values())
                 if sum(profile_values) != comb(order, k):
                     case_failures.append(f"profile count mass at {(order, k)}")
+                parsed_counts = {
+                    _parse_pattern_key(key, k): value
+                    for key, value in profile_counts.items()
+                }
+                if (
+                    None in parsed_counts
+                    or Counter(parsed_counts) != direct_profile(order, k)
+                ):
+                    case_failures.append(f"semantic profile labels at {(order, k)}")
             try:
                 discrepancy = Fraction(case["discrepancy"])
             except (KeyError, TypeError, ValueError, ZeroDivisionError):
@@ -446,11 +569,52 @@ def validate_result(result: dict) -> None:
     }
     if result.get("square_four_boundary_leading") != expected_boundary:
         case_failures.append("square four boundary leading table")
+    expected_square_vectors = {
+        str(k): _vector_json(square_local_leading_coefficients(k))
+        for k in EXPECTED_SQUARE_LEADING
+    }
+    if result.get("square_leading_vectors") != expected_square_vectors:
+        case_failures.append("square leading vectors")
+    expected_aspect_vectors = {
+        _fraction(aspect): _vector_json(
+            rectangular_normalized_leading_coefficients(4, aspect)
+        )
+        for aspect in EXPECTED_RECTANGULAR_ASPECTS
+    }
+    if result.get("rectangular_aspect_vectors") != expected_aspect_vectors:
+        case_failures.append("rectangular aspect vectors")
+    expected_offset_vectors = {
+        f"{r},{epsilon}": _vector_json(
+            fixed_offset_leading_coefficients(4, r, epsilon)
+        )
+        for r, epsilon in EXPECTED_FIXED_OFFSETS
+    }
+    if result.get("fixed_offset_vectors") != expected_offset_vectors:
+        case_failures.append("fixed offset vectors")
+    expected_kernel_vectors = {
+        "4,5,2,5,1": _vector_json(critical_kernel(4, 5, 2, (5, 1))),
+        "4,5,2,5,5": _vector_json(critical_kernel(4, 5, 2, (5, 5))),
+    }
+    if result.get("critical_kernel_vectors") != expected_kernel_vectors:
+        case_failures.append("critical kernel vectors")
+    expected_envelopes = [
+        {
+            "rows": rows,
+            "columns": columns,
+            "k": k,
+            "profile": composition_profile_envelope(rows, columns, k),
+            "defect": defect_profile_envelope(rows, columns, k),
+            "multi_boundary_2": multi_boundary_envelope(rows, columns, 2, k),
+        }
+        for rows, columns, k in ((2, 2, 2), (3, 3, 3), (4, 4, 4))
+    ]
+    if result.get("factorial_envelopes") != expected_envelopes:
+        case_failures.append("factorial envelopes")
     if result.get("construction_orders_checked") != [1, 80]:
         case_failures.append("construction order range")
     if result.get("geometric_oracle_orders_checked") != [1, 100]:
         case_failures.append("geometric order range")
-    if result.get("schema") != 3:
+    if result.get("schema") != 4:
         case_failures.append("schema")
     if failed or case_failures:
         raise RuntimeError(

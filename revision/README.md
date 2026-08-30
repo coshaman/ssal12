@@ -1,51 +1,59 @@
-# Saturation revision owner
+# Near-Balanced Permutations — reproducible successor
 
-This directory is the sole writable successor for the scientific-saturation revision begun on 2026-08-30 KST. Read this file first, then `frontier.md`, `proof_notes.md`, `literature.md`, `venue.md`, and `manuscript.tex`. The predecessor package remains evidence, not authority.
+This directory is the sole active successor to the frozen predecessor. It contains the manuscript, standard-library Python audit, and isolated reproduction driver.
 
-The successor strengthens the square-subsequence result to an explicit permutation of **every** order: an even order uses a near-square complete signed grid plus a prefix-balanced partial row, and an odd order appends one northeast point. The paper gives the simultaneous bound `2*3^(k-1)k^4 N^(k-1)/k!`, improves it to `4e^2k^4 N^(k-1)/k!` once `N>=2k^2+1`, proves relative balance whenever `k!k^4=o(N)`, and gives an exact bivariate binomial-basis formula for every profile entry of every complete rectangle, including leading discrepancy constants for the square specialization. The artifact checks these claims independently on finite instances.
+## Scientific result
 
-## Pre-write repository discovery
+The construction is an explicit permutation of every order, independent of the pattern length. An even order uses a near-square complete signed rectangle plus a mechanical prefix-balanced partial row; an odd order appends one northeast point.
 
-- Git root: `/home/jihoon/paper_ssal/ssal12`.
-- Branch: `codex/near-balanced-profiles`; HEAD before this owner existed: `9e2527b1336b34498854e2ad5d70fe8e8624de0c` (`Add packaged audit archive`).
-- Remote: `origin = https://github.com/coshaman/ssal12`; the branch tracked `origin/codex/near-balanced-profiles` at the same commit.
-- Worktrees: only `/home/jihoon/paper_ssal/ssal12` at that HEAD. Sparse checkout: disabled. Submodules: none.
-- Pre-existing dirt: none (`git status --porcelain=v2 --branch --untracked-files=all` reported only branch headers).
-- Repository guidance/build rules: the only tracked guidance was `near_balanced_profiles/README.md`, which specifies `python -m unittest near_balanced_profiles.test_verify -v` and `python -m near_balanced_profiles.audit`; the historical plan also calls for LaTeX compilation and PDF inspection. There was no Makefile, latexmk configuration, dependency lock, CI configuration, CODEOWNERS, license, or top-level contribution guidance.
-- Existing claim/evidence owners: `near_balanced_profiles/proof_audit.md` (proof), `near_balanced_profiles/priority_audit.md` (literature priority), `near_balanced_profiles/results.json` plus `audit.py`/`test_verify.py` (computation), and `near_balanced_profiles/manuscript.tex` (claims). They are retained as frozen predecessor evidence because all are members of the dated packaged archive.
-- Frozen predecessor paths: every path tracked at the pre-write HEAD, including `near_balanced_profiles/**`, `docs/superpowers/plans/2026-08-30-near-balanced-profiles.md`, and `near_balanced_profiles_audit_2026-08-30.zip`. The archive SHA-256 is `de5687534ac89c8ff8f5a2b8e722a7ade159185e8ecbf8d198d17ae49df3fd2e`. The committed predecessor PDF SHA-256 is `6953e291ced0bd5b9a3c8313d34840131fae16682cdc0202a8682deb1dbf20f5`. No frozen path may be changed; exact Git blob identities remain available at commit `9e2527b1336b34498854e2ad5d70fe8e8624de0c`.
-- Package consistency warning: every archived member matched its worktree counterpart byte-for-byte except `near_balanced_profiles/results.json`; the archived member was 3030 bytes with SHA-256 `b9de7baa436bd45160c71d0964b002325a1e1e6a3494c6cfd95d60d011f08554`, while the committed file was 2890 bytes with SHA-256 `a24c6232686856c33bebb754b33866ea377df0532e21eea2074b1d83ba378094`. A fresh diff showed that the JSON data are identical and the difference is CRLF versus LF line endings. This is a byte-normalization limitation, not a scientific mismatch and not permission to alter the package.
-- Generated predecessor paths: `near_balanced_profiles/manuscript.pdf` and `near_balanced_profiles/results.json`; `audit.py` writes the latter in-tree. Historical LaTeX logs, `__pycache__`, and rendered page PNGs were removed in commit `903cc730ad3399cc98b53fc75ff5232d5e8e23f6`.
-- Unique active writable manuscript: `revision/manuscript.tex`, a successor copied from the frozen predecessor before scientific edits. Until a separate bibliography is introduced, its inline `thebibliography` is the unique active bibliography.
-- Current package/venue/deadline assumptions: the repository documents only the dated near-balanced-profile audit package. It names no submission venue, deadline, format, anonymity mode, page limit, or artifact track. Venue selection is therefore evidence-driven and owned by `revision/venue.md`; no deadline will be inferred.
-- Author-controlled gates: author names/order, affiliations, corresponding author, acknowledgments/funding, conflicts, prior/concurrent-submission disclosures, AI/tool disclosure, ORCIDs, and approval to submit are undocumented. They do not block local scientific revision but remain external submission gates.
+The manuscript proves:
 
-## Owner boundaries
+- `delta(Pi_N,k) < 16 k^3 N^(k-1)/(3 k!)` for all `2<=k<=N`;
+- the improved coefficient `14/3` when `N>=2k^2+1`;
+- `delta_k(N)=Theta_k(N^(k-1))` for each fixed `k>=4`;
+- absolute profile-density balance for `k=o(N^(1/3))`;
+- factorial-preserving relative balance with error `O(k^4/N)` for `k=o(N^(1/4))`;
+- an exact bivariate binomial-basis profile formula for every complete signed rectangle;
+- the full fixed-aspect leading vector and, for `k=4`, the optimal complete-rectangle aspect `3-sqrt(5)` (or its reciprocal) with normalized coefficient `(1+sqrt(5))/192`;
+- the corrected square coefficient `5/36` against grid side, equivalently `5/288` against permutation order;
+- a closed-form unique negative square extremizer and an explicit positive family proving the absolute value can be removed for `k>=5`;
+- a two-sided critical perturbation theorem for additions and holes;
+- exact leading profiles for every fixed nonnegative offset `N=2m^2+2r+epsilon`, including the limits `5/288`, `1/48`, and `1/24`.
 
-- `frontier.md`: the one deduplicated stable-ID claim/risk/opportunity frontier and disposition ledger.
-- `proof_notes.md`: definitions, derivations, proof obligations, counterexamples, validation scope, and failed routes.
-- `literature.md`: dated primary-source novelty and citation audit, with bounded negative-search statements.
-- `venue.md`: current official venue requirements, fit comparison, and author-controlled gates.
-- `manuscript.tex`: the sole active paper source and inline bibliography unless this file explicitly delegates bibliography ownership.
-- `artifact/`: exact construction, an import-independent scaled-geometric construction oracle, direct full-profile enumeration, a separate closed-form clean-boundary oracle, the exact composition/colour-word rectangular-profile formula, local square leading and boundary-oscillation evaluators, the proof-owned simultaneous-bound coefficient ledger, and regression tests. The tests independently enumerate multirow/repeated-column exterior boundaries and verify the stability theorem's clean layer, Bell collision estimates, and finite master bound. The direct enumerator materializes all $k!$ patterns and all $k$-subsets; it is a bounded proof-debugging oracle. The composition formula avoids subset enumeration but is likewise intended as an exact fixed-small-$k$ certificate rather than a scalable large-$k$ counter.
-- `reproduce.py`: one-command out-of-tree tests, exact audit, deterministic LaTeX build, start/end frozen-path integrity checks, PDF-text/font checks, and product manifest. It copies `revision/` to a read-only `_source/` snapshot and runs every scientific/build step there, so concurrent edits cannot change the tested source. Generated build products stay outside the repository under `/home/jihoon/tmp/tasks/ssal12/`.
+The exact complete rectangle is the Beniamini–Lavee–Linial core. The new construction component is the balanced completion; the paper preserves Cooper’s prior every-order explicit `O_k(N^(k-1) log N)` benchmark and claims the log-free rate, exact profiles, parameter dependence, perturbation criterion, and growing-length results.
 
-Do not duplicate these owners elsewhere in the repository.
+## Authoritative reproduction
 
-## Clean reproduction
+From the repository root, use an absolute empty output directory outside the repository:
 
-Requirements used by the validated local environment:
-
-- Python standard library (validated with 3.12.12 and independently with system Python 3.10.12);
-- `latexmk` 4.76 with pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2022);
-- Poppler `pdftotext`, `pdfinfo`, and `pdffonts`;
-- Git.
-
-From the Git root, choose a new empty output directory outside the repository and run:
-
-```text
-python3 -I -B revision/reproduce.py \
-  --output-dir /home/jihoon/tmp/tasks/ssal12/reproduction-1
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B revision/reproduce.py \
+  --output-dir /absolute/empty/directory
 ```
 
-The command refuses a nonempty or in-repository output path. It first re-executes a read-only byte copy under isolated Python and requires that executing copy to match both the live and snapshotted `revision/reproduce.py`; this closes startup source-load TOCTOU. A sanitized child environment prevents repository-external Python/TeX path injection. It writes the executed `_driver/` copy, tested read-only `_source/` snapshot, `results.json`, `manuscript.pdf`, clean `manuscript.txt`, test/audit/build logs, PDF metadata/font reports, and `manifest.json`. The audit emits every audited profile bin, including zeros; both validators independently reconstruct the full `S_k` label set, total mass, minimum/maximum, and exact discrepancy from those raw counts. A successful run reports passes for start/end frozen predecessor integrity, source-snapshot content and permission stability, exactly twenty-four unit tests, direct-versus-composition profile checks on square and nonsquare rectangles, exact multirow balanced-boundary checks, exact leading-coefficient checks, warning-free LaTeX, extractable text, and embedded non-Type-3 fonts. `SOURCE_DATE_EPOCH`, locale, and timezone are fixed by the driver so two fresh directories under the same declared toolchain must produce identical hashes for the three declared products. Diagnostic logs are evidence, not declared deterministic products: they may retain elapsed times and absolute output paths.
+The driver refuses a nonempty or in-repository output path. It:
+
+1. re-executes an immutable byte copy of itself under isolated Python;
+2. checks the frozen predecessor against commit `9e2527b1336b34498854e2ad5d70fe8e8624de0c`;
+3. rejects symbolic-link sources, snapshots all `revision/` sources read-only, and checks live/snapshot/driver hashes;
+4. builds subprocess environments from an explicit allowlist, isolates Git, TeX, and XDG user surfaces, and records resolved tool paths and binary hashes;
+5. runs exactly **26** unit tests;
+6. emits and independently validates schema-4 raw profile, leading-vector, aspect, fixed-offset, kernel, and envelope evidence against literal fixtures and canonical hashes of every full semantic field;
+7. builds the paper with `latexmk -norc`, rejects warnings and box defects, resolves both absolute and relative `.fls` inputs against approved roots, extracts text, checks PDF metadata/fonts, and rechecks all sources and frozen paths.
+
+Principal products are `results.json`, `manuscript.pdf`, `manuscript.txt`, and `manifest.json`. Generated products stay out of the repository.
+
+## Layout
+
+- `manuscript.tex` — active paper.
+- `artifact/construction.py` — every-order construction.
+- `artifact/profiles.py` — exact profiles, leading vectors, kernels, and envelopes.
+- `artifact/oracle.py` — import-independent geometric oracle.
+- `artifact/verify.py` — schema-4 exact audit and semantic validator.
+- `artifact/test_artifact.py` — mutation-resistant tests.
+- `reproduce.py` — authoritative isolated driver.
+- `proof_notes.md`, `literature.md`, `frontier.md`, `venue.md` — proof, priority, review, and venue records.
+
+## Publication boundary
+
+The supplied source has placeholder author metadata. Identity/order/affiliation, acknowledgments and funding, conflicts and contribution disclosures, AI/tool disclosure if required, venue choice, preprint decision, archive/license authority, and submission authority remain author-controlled gates. No external publication or archive is implied by this repository.
