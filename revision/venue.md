@@ -8,7 +8,7 @@ Refreshed: 2026-08-30 KST from official publisher pages. The science, not a dead
 
 Fit, not prestige, drives this recommendation. The paper closes an exponent question explicitly posed in a 2025 Combinatorica article and analyzes that article’s own two-sided Erdos--Szekeres construction. The result is a compact structural theorem in extremal/permutation combinatorics, not an algorithms or systems contribution. Combinatorica’s current instructions explicitly welcome short notes and demand motivation, background, exact references, and non-specialist clarity. That is precisely the package this successor must become.
 
-This is a credible stretch target, not an acceptance prediction. The frozen predecessor was too thin: it under-attributed the construction, had only one reference, gave no proof roadmap beyond the short argument, and its computational audit has a total-profile aggregation defect. The successor now supplies the every-order theorem, corrected attribution, full boundary proof, and an independent artifact; venue readiness still depends on final specialist and package closure.
+This is a credible stretch target, not an acceptance prediction. The frozen predecessor was too thin: it under-attributed the construction, had only one reference, gave no proof roadmap beyond the short argument, and its computational audit has a total-profile aggregation defect. The successor now supplies the every-order theorem, full boundary proof, and an independent artifact. Its corrected significance claim is precise rather than maximalist: Cooper's generic transfer and fixed-base products supply an upper bound with a logarithmic loss on geometric orders, Král'--Pikhurko already supply the qualitative implication, and the successor contributes the optimal-order finite rate plus all-order realization.
 
 ## Official Combinatorica requirements
 
@@ -49,7 +49,7 @@ STOC/FOCS/SODA/ICALP are not selected merely for prestige. The stabilized contri
 
 The official Combinatorica volume 46 issue 1 page was inspected. A representative 2026 article, Luka Milicevic’s “Good Bounds for Sets Lacking Skew Corners” (published 7 January 2026), presents an explicit prior open problem, sharply positions simultaneous independent work, states a headline theorem early, and gives a proof overview tied to established methods. Its depth is not a minimum-length rule, but it calibrates the expected narrative: exact problem lineage, a precise theorem, transparent novelty boundaries, and enough intuition for readers outside the immediate niche.
 
-The present paper can meet that bar as a short note only if it clearly explains the same-axis pair cancellation and prefix-balanced boundary, distinguishes them from Beniamini--Lavee--Linial’s `k=4` interpolation, and gives obligation-level counting rather than relying on computational examples.
+The present paper can meet that bar as a short note because it explains the same-axis pair cancellation and prefix-balanced boundary, distinguishes them from Beniamini--Lavee--Linial’s `k=4` interpolation, Cooper's logarithmic-loss benchmark, and the prior qualitative quasirandomness implication, and gives obligation-level counting rather than relying on computational examples.
 
 ## Submission-readiness gates
 

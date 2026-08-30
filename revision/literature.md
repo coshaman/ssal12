@@ -20,7 +20,7 @@ Applicable results and hypotheses:
 3. Their Theorem 8 determines its 4-profile discrepancy, `2m^6/9+O(m^5)` in their grid-side notation, by polynomial interpolation.
 4. Their introduction and §7 explicitly say that tightness of the `Omega(n^{k-1})` lower bound for `k>4` remains open and ask whether the true order is `n^{k-1}` or `n^{k-1/2}`.
 
-Therefore the defensible contribution is **not** the square construction. The successor first proves a stronger exact cancellation statement for every same-axis disjoint-pair layer, obtaining the all-fixed-`k` bound on the Beniamini--Lavee--Linial square family. It then removes the size-subsequence restriction with a new prefix-balanced partial row and a one-point odd-order extension. The resulting explicit family is independent of `k` and gives `O_k(N^{k-1})` for every `N>=k`. Combined with their Theorem 7, this closes the stated exponent question for all sufficiently large orders, not merely along `N=2m^2`. Titles, abstracts, related work, and theorem attribution must preserve both boundaries: BLL own the two-sided square family and its `k=4` analysis; the same-axis cancellation proof and every-order boundary balancing are the successor contributions.
+Therefore the defensible contribution is **not** the square construction, qualitative all-pattern quasirandomness, or the existence of one deterministic family for all fixed pattern sizes. The successor first proves a stronger exact cancellation statement for every same-axis disjoint-pair layer, obtaining the log-free all-fixed-`k` bound on the Beniamini--Lavee--Linial square family. It then removes the size-subsequence restriction with a new prefix-balanced partial row and a one-point odd-order extension. The resulting explicit family is independent of `k` and gives `O_k(N^{k-1})` for every `N>=k`. Combined with their Theorem 7, this closes the stated exponent question for all sufficiently large orders, not merely along `N=2m^2`. Titles, abstracts, related work, and theorem attribution must preserve all boundaries: BLL own the two-sided square family and its `k=4` analysis; Král'--Pikhurko already imply its qualitative all-fixed-`k` uniformity; Cooper's transfer and fixed-base products supply the nearest earlier general profile upper bound, with one logarithmic loss; the same-axis cancellation proof and every-order boundary balancing are the successor contributions.
 
 ## Citation-chain checks
 
@@ -36,8 +36,10 @@ OpenAlex’s citing-work query reported zero citing records, whereas Semantic Sc
 
 ### Earlier related work
 
+- Joshua N. Cooper, “Quasirandom Permutations,” *Journal of Combinatorial Theory, Series A* 106 (2004), 123--143, DOI `10.1016/j.jcta.2004.01.006`, arXiv:math/0211001, was inspected from the primary PDF. Theorem 4.1 and Proposition 4.4 show that interval discrepancy `D(sigma)` implies, for every fixed pattern size `k`, profile error `O_k((D(sigma)+1)N^{k-1})`. Corollary 5.5 and the discussion on pp. 25--27 give fixed-base self-products `sigma^(r)` of orders `N=2^r` with `D=O(r)=O(log N)`, hence the profile upper bound `O_k(N^{k-1} log N)` on those orders; Corollary 5.7 gives the matching `Omega(log N)` order for interval discrepancy of every permutation. Thus Cooper's generic transfer cannot certify a log-free profile rate merely by choosing a lower-interval-discrepancy family. This is the mandatory nearest quantitative comparison. It does not prove that the product profiles have discrepancy of exact logarithmic-loss order, the present log-free rate, or the present every-order construction. Temporary primary PDF: `/home/jihoon/tmp/tasks/ssal12/literature-refresh/cooper-quasirandom-permutations.pdf`, SHA-256 `5a156ec9c54aae1a2526f121d8ff6abd4184d70f44f373ea1520d56812be5b32`, 30 pages.
+- Daniel Král' and Oleg Pikhurko, “Quasirandom Permutations Are Characterized by 4-Point Densities,” *Geometric and Functional Analysis* 23 (2013), 570--579, DOI `10.1007/s00039-013-0216-9`, arXiv:1205.3074, was inspected at Theorem 1, Proposition 2, and Theorem 3. Since BLL's square family has every 4-pattern density tending to `1/24`, this characterization already implies that every fixed pattern density tends to uniform on the same family. That is only an `o(N^k)` error statement; it does not supply the finite `O_k(N^{k-1})` rate. Temporary primary PDF: `/home/jihoon/tmp/tasks/ssal12/literature-refresh/kral-pikhurko-quasirandom.pdf`, SHA-256 `f32401ee99e73320df73e353d35a6186dc93320c752d01ac53549c58d69fcb31`, 10 pages.
 - Joshua Cooper and Andrew Petrarca, “Symmetric and Asymptotically Symmetric Permutations,” arXiv:0801.4181v1 (2008), was inspected at the abstract, introduction, definitions, and asymptotic-symmetry section. It studies exact and asymptotic symmetry and inflation; it predates the finite `Omega(n^{k-1})` distance problem and does not contain the present collision-layer theorem. It is useful background but not the source of the claimed construction or bound.
-- The baseline’s own references and discussion connect the question to quasirandom permutations and pattern-profile counting. Those are background lanes, not evidence that the quantitative finite discrepancy theorem was already known.
+- Crudele--Dukes--Noel (arXiv:2303.04776) and the 2026 Cooper--Dukes fuzzy-Latin-square work were checked as title-adjacent qualitative/fractional lanes. Neither proves a finite `O_k(N^{k-1})` bound for a single permutation.
 
 ## Dated searches and decisions
 
@@ -47,18 +49,19 @@ Queries run on 2026-08-30 across the configured research/general/arXiv/code sear
 - problem wording: `"distance from k-balanced" permutation`, `"balanced permutations" "k-profile" discrepancy`, and `permutation profiles approximately balanced uniform discrepancy`;
 - construction aliases: `"two-sided Erdős–Szekeres"`, `"two-sided Erdos-Szekeres"`, and combinations with `permutation`, `pattern`, and `profile`;
 - result wording: `fixed k`, `k>4`, `tight`, `n^{k-1}`, `near-balanced permutation profiles`, and `collision defect`;
+- contradiction queries: `permutation discrepancy O(log n)`, `low discrepancy permutation intervals`, `quasirandom permutations O(log N)`, and `N^{k-1} log N` pattern discrepancy;
 - author/citation chains: `Beniamini Lavee Linial` with `follow-up`, `k-profile`, and `discrepancy`;
 - code/artifacts: exact baseline title with `GitHub` and the ICALP artifact chain.
 
-Results were followed to the published baseline, arXiv records, DBLP, the official ICALP record and artifact, and the Cooper--Petrarca primary preprint. No searched public result stated the present all-fixed-`k` upper bound, and none supplied the stronger every-order family. Search-engine results were noisy and several lanes reported incomplete indexing, so the correct novelty language is:
+Results were followed to the published baseline, arXiv records, DBLP, the official ICALP record and artifact, Cooper's 2004 primary paper, the Král'--Pikhurko primary paper, and the Cooper--Petrarca primary preprint. Cooper materially narrows the significance boundary: his discrepancy transfer and fixed-base self-products supply the prior `O_k(N^{k-1} log N)` profile upper bound for every fixed pattern size on orders `N=2^r`, not merely the random `N^{k-1/2}` scale. Král'--Pikhurko materially narrows the qualitative boundary: all-fixed-`k` quasirandomness of the BLL square family was already implicit. No searched public result stated the present log-free all-fixed-`k` upper bound for that family, and none supplied the stronger every-order family. Search-engine results were noisy and several lanes reported incomplete indexing, so the correct novelty language is:
 
-> “Against the public corpus searched on 30 August 2026, we found no previous proof that the two-sided Erdos--Szekeres family has `O_k(N^{k-1})` discrepancy for every fixed `k`, nor an every-order extension with this bound; Beniamini, Lavee and Linial proved the square-family case `k=4` and explicitly left `k>4` open.”
+> “Against the public corpus searched on 30 August 2026, we found no previous proof that the two-sided Erdos--Szekeres family has log-free `O_k(N^{k-1})` discrepancy for every fixed `k`, nor an every-order extension with this bound. Beniamini, Lavee and Linial proved the square-family case `k=4` and explicitly left `k>4` open; Král'--Pikhurko imply qualitative all-fixed-`k` uniformity; Cooper's generic discrepancy transfer and fixed-base products supply a profile upper bound with an additional logarithmic factor on geometric orders.”
 
 Do not write “first”, “novel”, or “no prior work” without this dated scope.
 
-## Terminal novelty expansion pass (2026-08-30 KST)
+## Terminal novelty expansion passes (2026-08-30 KST)
 
-A final exact-title/citation-chain refresh queried the published DOI and the phrases `k-balanced`, `two-sided Erdős--Szekeres`, and `permutation profile discrepancy` across the research/general lanes. The Semantic Scholar DOI endpoint still reported exactly one indexed citer, arXiv:2407.04971 / ICALP 2025, whose primary record is an algorithmic profile-counting paper rather than an upper-bound predecessor. OpenAlex citation endpoints were inaccessible in this final pass, and broad search results were noisy; no new primary candidate reached the relevance threshold for a novelty or theorem change. This closes the terminal search lane only within the stated dated corpus and access limits.
+The first exact-title/citation-chain refresh queried the published DOI and the phrases `k-balanced`, `two-sided Erdős--Szekeres`, and `permutation profile discrepancy` across the research/general lanes. A late independent significance review then exposed a real omission in that pass: Cooper 2004 and Král'--Pikhurko 2013 had not been followed from broad quasirandom-permutation background into their exact quantitative and qualitative consequences. Their primary papers were inspected, and the manuscript was corrected rather than treating the earlier negative search as closure. A subsequent adversarial search for `O(log N)` interval-discrepancy permutations and pattern-count consequences found no closer log-free theorem. The Semantic Scholar DOI endpoint still reported exactly one indexed BLL citer, arXiv:2407.04971 / ICALP 2025, whose primary record is algorithmic profile counting. This closes the refreshed lane only within the stated dated corpus and access limits; it is not an absolute priority guarantee.
 
 ## Access limits and negative-search bound
 
@@ -68,10 +71,12 @@ A final exact-title/citation-chain refresh queried the published DOI and the phr
 - The Elsevier JCTA official pages blocked automated access; this affects venue comparison, not the scientific priority audit.
 - The arXiv exact-title API endpoint was unavailable through one extractor, but the arXiv abstract/PDF and other metadata sources were directly inspected.
 
-## Required manuscript changes
+## Manuscript constraints after the refreshed audit
 
 1. Credit Beniamini--Lavee--Linial for both the construction and the `k=4` analysis.
 2. State their lower bound with the same fixed-`k`, asymptotic quantifiers.
-3. Add Cooper--Petrarca only as concise historical background if space permits; do not imply it proves the quantitative bound.
-4. Cite the ICALP 2025 profile-counting paper only if discussing computational verification or the broader `k`-profile literature; it is not a novelty predecessor for the theorem.
-5. Bound every priority statement by this dated corpus and locate the contribution in the same-axis layer-uniformity argument plus the prefix-balanced every-order boundary.
+3. Cite Cooper 2004 as the nearest quantitative comparison and state the one-logarithm gap without implying his product orders already give the present every-order result.
+4. Cite Král'--Pikhurko to distinguish prior qualitative all-pattern quasirandomness from the new finite `O_k(1/N)` normalized rate.
+5. Keep Cooper--Petrarca as concise historical background; it does not prove the quantitative bound.
+6. Cite the ICALP 2025 profile-counting paper only when discussing computational verification or the broader `k`-profile literature; it is not a novelty predecessor for the theorem.
+7. Bound every priority statement by this dated corpus and locate the contribution in the log-free same-axis layer-uniformity argument plus the prefix-balanced every-order boundary.

@@ -43,8 +43,8 @@ $k\geq2$ there are explicit permutations $\Pi_N\in\Ssym_N$ with
 $\delta_{\Pi_N,k}=O_k(N^{k-1})$ for all $N\geq k$.
 \end{abstract}
 
-\noindent\textbf{Keywords.} permutation patterns; balanced permutations;
-profile discrepancy; Erd\H{o}s--Szekeres permutation.
+\noindent\textbf{Keywords.} permutation patterns; quasirandom permutations;
+balanced permutations; profile discrepancy; Erd\H{o}s--Szekeres permutation.
 
 \noindent\textbf{2020 Mathematics Subject Classification.}
 Primary 05A05; Secondary 05D99.
@@ -63,9 +63,18 @@ $\tau$.  Define
 \]
 A permutation is $k$-balanced when this discrepancy is zero.  Exact and
 asymptotic balance were studied by Cooper and Petrarca
-\cite{CooperPetrarca}; Beniamini, Lavee, and Linial subsequently
-settled exact existence and obtained the first sharp quantitative
-obstruction for $k\geq4$ \cite{BLL}.
+\cite{CooperPetrarca}.  Earlier, Cooper showed that interval discrepancy
+$D(\pi)$ controls every fixed pattern profile with error
+$O_k((D(\pi)+1)N^{k-1})$ \cite[Theorem~4.1 and
+Proposition~4.4]{Cooper}.  For fixed $\sigma\in\Ssym_2$, his
+self-products $\sigma^{(r)}\in\Ssym_{2^r}$ have
+$D(\sigma^{(r)})=O(r)=O(\log N)$ \cite[Corollary~5.5]{Cooper}, while
+every permutation has $D(\pi)=\Omega(\log N)$
+\cite[Corollary~5.7]{Cooper}.  Thus this generic transfer supplies the
+upper bound $O_k(N^{k-1}\log N)$ on those orders, not the log-free
+target.  Beniamini, Lavee, and Linial subsequently settled exact
+existence and obtained the sharp general obstruction for $k\geq4$
+\cite{BLL}.
 
 For every fixed $k\geq4$, Beniamini--Lavee--Linial proved
 \[
@@ -80,9 +89,15 @@ whether the lower bound remains tight for $k>4$, or whether the true
 order increases to the $N^{k-1/2}$ scale typical of a random
 permutation.
 
-We answer the first alternative.  The square construction already has
-the optimal exponent for every fixed $k$; a balanced partial row removes
-the restriction on the order.
+The $4$-profile estimate and the characterization of Kr\'al' and
+Pikhurko \cite{KralPikhurko} already imply qualitative all-fixed-$k$
+quasirandomness of this square family, namely profile error $o(N^k)$.
+They do not give the finite $O_k(N^{k-1})$ rate.  We prove that sharper
+rate directly: the square construction has the optimal exponent for
+every fixed $k$, improving by a logarithmic factor over the profile
+upper bound obtained from Cooper's generic transfer and fixed-base
+self-products, and a balanced partial row removes the restriction on
+the order.
 
 \begin{theorem}\label{thm:main}
 For every fixed integer $k\geq2$, there is a constant $C_k$ and an
@@ -115,9 +130,7 @@ subsets that is too numerous to discard directly.
 The construction is Beniamini--Lavee--Linial's construction when the
 core is square and the partial row is empty.  The new ingredients are
 the all-$k$ collision decomposition and the balanced-boundary argument;
-we do not claim the underlying two-sided grid as new.  Algorithms for
-computing fixed permutation profiles form a separate line of work; see,
-for example, \cite{BeniaminiLavee}.
+we do not claim the underlying two-sided grid as new.
 
 \section{The every-order construction}
 
@@ -267,7 +280,8 @@ layers $d=0$ and $d=1$ are separately pattern-uniform.
 \begin{proof}
 Suppose first that all $y$-coordinates are distinct.  Let the fixed
 $x$-multiset have $q$ repeated pairs.  These pairs occupy $q$ disjoint
-blocks of adjacent positions in $X$-order.  For a prescribed
+blocks of adjacent positions in the $X$-order restricted to the selected
+points.  For a prescribed
 $\tau\in\Ssym_k$, each pair must receive the unordered pair of
 $y$-ranks specified by $\tau$ at its two positions, while every
 singleton position receives its specified rank.  Thus the uncoloured
@@ -438,13 +452,8 @@ $N=50,k=5$ counts.  Its README gives a one-command clean reproduction
 path.  None of these finite checks is used in the proof.
 
 \begin{thebibliography}{9}
-
-\bibitem{BeniaminiLavee}
-G.~Beniamini and N.~Lavee,
-\newblock Counting permutation patterns with multidimensional trees,
-\newblock in \emph{52nd International Colloquium on Automata, Languages,
-and Programming (ICALP 2025)}, LIPIcs 334 (2025), Article 24,
-\newblock \texttt{doi:10.4230/LIPIcs.ICALP.2025.24}.
+\small
+\raggedright
 
 \bibitem{BLL}
 G.~Beniamini, N.~Lavee, and N.~Linial,
@@ -457,10 +466,17 @@ J.~N. Cooper and A.~Petrarca,
 \newblock Symmetric and asymptotically symmetric permutations,
 \newblock arXiv:0801.4181v1 [math.CO], 2008.
 
-\bibitem{ES}
-P.~Erd\H{o}s and G.~Szekeres,
-\newblock A combinatorial problem in geometry,
-\newblock \emph{Compositio Math.} 2 (1935), 463--470.
+\bibitem{Cooper}
+J.~N. Cooper,
+\newblock Quasirandom permutations,
+\newblock \emph{J. Combin. Theory Ser. A} 106 (2004), 123--143,
+\newblock \texttt{doi:10.1016/j.jcta.2004.01.006}.
+
+\bibitem{KralPikhurko}
+D.~Kr\'al' and O.~Pikhurko,
+\newblock Quasirandom permutations are characterized by 4-point densities,
+\newblock \emph{Geom. Funct. Anal.} 23 (2013), 570--579,
+\newblock \texttt{doi:10.1007/s00039-013-0216-9}.
 
 \end{thebibliography}
 
