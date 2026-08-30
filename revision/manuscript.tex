@@ -1,0 +1,467 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{cmap}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Ssym}{\mathfrak S}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+
+\title{Optimal-Order Near-Balanced Permutations at Every Size}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\delta_k(N)$ be the minimum, over $\pi\in\Ssym_N$, of the largest
+additive deviation of an entry of the $k$-profile from $\binom Nk/k!$.
+Beniamini, Lavee, and Linial proved
+$\delta_k(N)=\Omega_k(N^{k-1})$ for every fixed $k\geq4$, and matched
+this asymptotic order for $k=4$ with their two-sided
+Erd\H{o}s--Szekeres permutation.  They left $k>4$ open.  We prove
+$\delta_k(N)=\Theta_k(N^{k-1})$ for every fixed $k\geq4$ as
+$N\to\infty$, with an explicit construction available at every size.
+
+The construction is independent of $k$.  At even order, it consists of
+two oppositely perturbed copies of a nearly square grid, completed by a
+low-discrepancy partial row; at odd order, one northeast point is added.
+Inside the complete rectangular core, every layer made only of
+disjoint pair collisions on one coordinate is exactly equidistributed;
+in particular, this holds with at most one collision.  The remaining
+core subsets are second-order in the grid
+side length.  A summation-by-parts estimate shows that the partial row
+introduces only the same order of error.  Consequently, for every fixed
+$k\geq2$ there are explicit permutations $\Pi_N\in\Ssym_N$ with
+$\delta_{\Pi_N,k}=O_k(N^{k-1})$ for all $N\geq k$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} permutation patterns; balanced permutations;
+profile discrepancy; Erd\H{o}s--Szekeres permutation.
+
+\noindent\textbf{2020 Mathematics Subject Classification.}
+Primary 05A05; Secondary 05D99.
+
+\section{Introduction}
+
+For $\pi\in\Ssym_N$ and $\tau\in\Ssym_k$, write
+$\#_\tau(\pi)$ for the number of $k$-subsets of positions that induce
+$\tau$.  Define
+\[
+ \delta_{\pi,k}
+ =\max_{\tau\in\Ssym_k}
+   \left|\#_\tau(\pi)-\frac1{k!}\binom Nk\right|,
+ \qquad
+ \delta_k(N)=\min_{\pi\in\Ssym_N}\delta_{\pi,k}.
+\]
+A permutation is $k$-balanced when this discrepancy is zero.  Exact and
+asymptotic balance were studied by Cooper and Petrarca
+\cite{CooperPetrarca}; Beniamini, Lavee, and Linial subsequently
+settled exact existence and obtained the first sharp quantitative
+obstruction for $k\geq4$ \cite{BLL}.
+
+For every fixed $k\geq4$, Beniamini--Lavee--Linial proved
+\[
+ \delta_k(N)=\Omega_k(N^{k-1})
+ \quad\text{as }N\longrightarrow\infty.
+\]
+They also introduced the two-sided Erd\H{o}s--Szekeres permutation,
+formed from oppositely rotated copies of an $m\times m$ grid, and
+computed that its $4$-profile has discrepancy $\Theta(m^6)$ at order
+$2m^2$ \cite[Definition~5.6 and Theorem~8]{BLL}.  Their Section~7 asks
+whether the lower bound remains tight for $k>4$, or whether the true
+order increases to the $N^{k-1/2}$ scale typical of a random
+permutation.
+
+We answer the first alternative.  The square construction already has
+the optimal exponent for every fixed $k$; a balanced partial row removes
+the restriction on the order.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $k\geq2$, there is a constant $C_k$ and an
+explicit family $(\Pi_N)_{N\geq1}$, independent of $k$, such that
+\[
+ \delta_{\Pi_N,k}\leq C_k N^{k-1}
+ \qquad\text{for every }N\geq k.
+\]
+Consequently, for every fixed $k\geq4$,
+\[
+ \delta_k(N)=\Theta_k(N^{k-1})
+ \qquad\text{as }N\longrightarrow\infty.
+\]
+\end{theorem}
+
+Here ``optimal-order'' refers only to this fixed-$k$ asymptotic growth
+rate, up to constants depending on $k$; no pointwise equality or sharp
+leading constant is asserted.
+
+The proof separates two mechanisms.  First, in a complete rectangle,
+opposite perturbations exactly cancel all disjoint pair collisions on
+one coordinate, including every configuration with at most one
+collision.  This requires no asymptotic calculation.  Second, an
+arbitrary order is obtained from a complete
+near-square rectangle by adding one partial row.  The columns in that
+row form a set whose discrepancy in every prefix is less than one.  A
+discrete summation-by-parts argument then controls the only class of
+subsets that is too numerous to discard directly.
+
+The construction is Beniamini--Lavee--Linial's construction when the
+core is square and the partial row is empty.  The new ingredients are
+the all-$k$ collision decomposition and the balanced-boundary argument;
+we do not claim the underlying two-sided grid as new.  Algorithms for
+computing fixed permutation profiles form a separate line of work; see,
+for example, \cite{BeniaminiLavee}.
+
+\section{The every-order construction}
+
+We first treat even order.  Write $N=2E$ and set
+\[
+ a=\lfloor\sqrt E\rfloor,
+ \qquad b=\left\lfloor\frac Ea\right\rfloor,
+ \qquad r=E-ab.
+\]
+Then
+\begin{equation}\label{eq:shape}
+ 0\leq r<a,
+ \qquad a\leq b\leq a+2.
+\end{equation}
+If $r>0$, define
+\[
+ R=R_{b,r}
+   =\left\{\left\lceil\frac{jb}{r}\right\rceil:1\leq j\leq r\right\}
+   \subseteq[b];
+\]
+put $R=\varnothing$ when $r=0$.  Our cell set is
+\[
+ F_E=([a]\times[b])\,\cup\,(\{a+1\}\times R),
+\]
+which has exactly $E$ cells.  The first rectangle is the \emph{core};
+the cells in the last row are \emph{partial}.
+
+Place two coloured points above each cell:
+\[
+ Q_E=F_E\times\{-1,+1\}.
+\]
+For $p=(x,y,c)$, order these $2E$ points by the two injective keys
+\begin{align}
+ K_X(p)&=(x,-cy,c),
+ &K_Y(p)&=(y,cx,c).                         \label{eq:keys}
+\end{align}
+Listing the points in $K_X$-order and recording their ranks in
+$K_Y$-order defines $\Pi_{2E}\in\Ssym_{2E}$.
+
+The final coordinate in each key is redundant for distinct points in
+our set, but makes injectivity immediate.  These orders also have an
+exact geometric realization.  Put $M=\max\{a+1,b\}$ and choose
+$\varepsilon>0$ with $\tan\varepsilon<1/(2M)$.  Rotate the copy of
+colour $c$ through angle $c\varepsilon$; its coordinates become
+\[
+ (x\cos\varepsilon-cy\sin\varepsilon,\quad
+  y\cos\varepsilon+cx\sin\varepsilon).
+\]
+A unit difference between original $x$-coordinates contributes
+$\cos\varepsilon$, while the perturbation difference has magnitude at
+most $2b\sin\varepsilon$; hence unequal $x$-coordinates keep their
+order.  The analogous bound $2(a+1)\sin\varepsilon$ handles unequal
+$y$-coordinates.  Original ties are resolved by $-cy$ and $cx$.
+Therefore the rotated coordinate orders are precisely
+\eqref{eq:keys}.  When $r=0$ and $a=b$, this is the sufficiently
+small-angle two-sided Erd\H{o}s--Szekeres order type of
+Beniamini--Lavee--Linial \cite{BLL}.
+
+For odd $N>1$, obtain $\Pi_N$ from $\Pi_{N-1}$ by appending a point that
+is both rightmost and highest.  Let $\Pi_1$ be the unique permutation of
+order one.
+
+\section{A balanced partial row}
+
+The set $R$ distributes its $r$ columns evenly through $[b]$.
+
+\begin{lemma}[prefix balance]\label{lem:prefix}
+For every integer $0\leq z\leq b$,
+\[
+ |R\cap[z]|=\left\lfloor\frac{rz}{b}\right\rfloor.
+\]
+In particular, if $d_y=\mathbf1_R(y)-r/b$, then
+\[
+ \left|\sum_{y=1}^z d_y\right|<1
+ \quad (0\leq z<b),
+ \qquad
+ \sum_{y=1}^b d_y=0.
+\]
+\end{lemma}
+
+\begin{proof}
+For $r>0$, the inequality $\lceil jb/r\rceil\leq z$ is equivalent to
+$j\leq rz/b$.  Counting the eligible integers $j$ gives the formula.
+The case $r=0$ is immediate.
+\end{proof}
+
+For $1\leq t\leq k$ and $1\leq y\leq b$, use the convention that an
+out-of-range binomial coefficient is zero and put
+\[
+ f_t(y)=\binom{y-1}{t-1}\binom{b-y}{k-t}.
+\]
+This counts the $(k-1)$-subsets of $[b]\setminus\{y\}$ in which $y$ has
+rank $t$ after it is inserted.
+
+\begin{lemma}[rank balance]\label{lem:rank-balance}
+For fixed $k$ and uniformly in $1\leq t\leq k$,
+\begin{equation}\label{eq:rank-balance}
+ \sum_{y\in R} f_t(y)
+ =\frac rb\binom bk+O_k(b^{k-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Vandermonde's identity gives
+\[
+ \sum_{y=1}^b f_t(y)=\binom bk,
+\]
+independently of $t$.  Let $D_z=\sum_{y=1}^z d_y$.  By
+Lemma~\ref{lem:prefix}, $|D_z|<1$ for $z<b$ and $D_b=0$.
+Discrete summation by parts therefore yields
+\[
+ \left|\sum_{y=1}^b d_y f_t(y)\right|
+ \leq \sum_{y=1}^{b-1}|f_t(y+1)-f_t(y)|.
+\]
+Pascal's identity gives the exact difference
+\begin{align*}
+ f_t(y+1)-f_t(y)
+ ={}&\binom{y-1}{t-2}\binom{b-y-1}{k-t}\\
+ &-\binom{y-1}{t-1}\binom{b-y-1}{k-t-1}.
+\end{align*}
+Each summand is $O_k(b^{k-2})$, so the displayed total variation is
+$O_k(b^{k-1})$.  Expanding $d_y$ proves
+\eqref{eq:rank-balance}.
+\end{proof}
+
+\section{Exact cancellation in the core}
+
+Consider first the coloured complete rectangle
+$[a]\times[b]\times\{-1,+1\}$ with the orders
+\eqref{eq:keys}.  For a $k$-subset $S$, let $r_x(S)$ and $r_y(S)$ be
+the numbers of distinct $x$- and $y$-coordinates, and define its
+\emph{collision defect}
+\[
+ d(S)=(k-r_x(S))+(k-r_y(S)).
+\]
+
+\begin{lemma}[same-axis pair-collision cancellation]
+\label{lem:core-uniform}
+For every fixed $x$-coordinate multiset and fixed set of distinct
+$y$-coordinates, the corresponding coloured subsets are pattern-uniform
+if every $x$-multiplicity is at most two.  Symmetrically, the same holds
+for a fixed set of distinct $x$-coordinates and a fixed $y$-coordinate
+multiset whose multiplicities are at most two.  In particular, the
+layers $d=0$ and $d=1$ are separately pattern-uniform.
+\end{lemma}
+
+\begin{proof}
+Suppose first that all $y$-coordinates are distinct.  Let the fixed
+$x$-multiset have $q$ repeated pairs.  These pairs occupy $q$ disjoint
+blocks of adjacent positions in $X$-order.  For a prescribed
+$\tau\in\Ssym_k$, each pair must receive the unordered pair of
+$y$-ranks specified by $\tau$ at its two positions, while every
+singleton position receives its specified rank.  Thus the uncoloured
+coordinate assignment is unique.
+
+For a repeated pair with ordinates $y_1<y_2$, the four colour pairs
+give two orders of the keys $-cy$ in each direction.  The required
+resolution therefore has two colour choices.  These choices are
+independent across the $q$ disjoint pairs, and the $k-2q$ singleton
+colours are free.  Exactly
+$2^q2^{k-2q}=2^{k-q}$ colourings realize $\tau$, independently of
+$\tau$.  Summing over the fixed coordinate multisets preserves
+uniformity.
+
+The second case is symmetric.  Repeated $y$-pairs occupy disjoint
+adjacent rank blocks in $Y$-order, and the key $cx$ gives two colour
+choices for each required resolution.  The case $q=0$ is the
+defect-zero layer, and $q=1$ on either axis gives the two parts of the
+defect-one layer.
+\end{proof}
+
+\begin{lemma}[second-order core bound]\label{lem:core-bad}
+For fixed $k$, the number of core $k$-subsets with $d(S)\geq2$ is
+$O_k(E^{k-1})$.
+\end{lemma}
+
+\begin{proof}
+Order the selected points and let $P_x,P_y$ be their equality
+partitions.  If they have $s$ and $t$ blocks, respectively, then
+$d=2k-s-t$.  Thus $d\geq2$ implies $s+t\leq2k-2$.  There are at most
+$B_k^2$ partition pairs, where $B_k$ is the $k$th Bell number.  For a
+fixed pair there are at most $a^s b^t$ coordinate assignments and
+$2^k$ colour assignments.  By \eqref{eq:shape}, $a$ and $b$ differ by
+at most two, so the resulting ordered-tuple bound is
+$O_k(b^{2k-2})=O_k(E^{k-1})$.  Passing to subsets only decreases the
+bound.
+\end{proof}
+
+\section{The boundary decomposition}
+
+We now count subsets that use the partial row.  A subset with at least
+two partial-row points belongs to a family of size at most
+\begin{equation}\label{eq:two-partial}
+ \binom{2r}{2}\binom{2E}{k-2}=O_k(E^{k-1}).
+\end{equation}
+
+Consider a subset with exactly one partial-row point.  If its remaining
+$k-1$ core points have any repeated coordinate, equality partitions as
+in Lemma~\ref{lem:core-bad}, now with defect at least one, give
+$O_k(b^{2k-3})=O_k(E^{k-3/2})$ choices.  Multiplication by the
+$2r=O(\sqrt E)$ choices of the partial point gives $O_k(E^{k-1})$.
+There is one additional collision possibility: a core point may share
+the partial point's $y$-coordinate.  A union bound gives at most
+\begin{equation}\label{eq:shared-y}
+ (2r)(2a)\binom{2ab}{k-2}=O_k(E^{k-1})
+\end{equation}
+subsets of this kind.  The partial row has a new $x$-coordinate, so
+there is no analogous shared-$x$ case.
+
+It remains to analyze subsets with exactly one partial-row point and no
+coordinate collision.  This is the only boundary class with more than
+$O_k(E^{k-1})$ members.
+
+\begin{lemma}[clean boundary profile]\label{lem:boundary-profile}
+Let $A_\tau$ be the number of collision-free $k$-subsets that contain
+exactly one partial-row point and induce $\tau$.  If
+$t=\tau(k)$, then
+\begin{equation}\label{eq:A-tau}
+ A_\tau
+ =2^k\binom{a}{k-1}
+   \sum_{y\in R}
+     \binom{y-1}{t-1}\binom{b-y}{k-t}.
+\end{equation}
+Consequently,
+\[
+ \left|A_\tau-\frac1{k!}\sum_{\sigma\in\Ssym_k}A_\sigma\right|
+ =O_k(E^{k-1}).
+\]
+\end{lemma}
+
+\begin{proof}
+The partial row is last in $X$-order.  Fix its ordinate $y\in R$.
+For it to have rank $t$ among the selected ordinates, choose $t-1$
+ordinates below $y$ and $k-t$ above it.  Choose the other $k-1$
+distinct abscissae from the $a$ core rows.  Once these coordinate sets
+and a pattern $\tau$ with $\tau(k)=t$ are fixed, $\tau$ specifies a
+unique bijection from the core abscissae to the non-special ordinates.
+There are no ties, so all $2^k$ colourings induce the same pattern.
+This proves \eqref{eq:A-tau}.
+
+Lemma~\ref{lem:rank-balance} now gives
+\[
+ A_\tau
+ =2^k\binom{a}{k-1}\frac rb\binom bk
+  +O_k(a^{k-1}b^{k-1}).
+\]
+The main term is independent of $\tau$, and
+$a^{k-1}b^{k-1}=O(E^{k-1})$.  Averaging over $\tau$ proves the final
+assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for even $N$]
+Partition the $k$-subsets into three classes.  Let $\cU$ be the core
+subsets of defect at most one, $\cA$ the clean one-partial-point class
+of Lemma~\ref{lem:boundary-profile}, and $\cB$ all remaining subsets.
+Lemma~\ref{lem:core-uniform} gives
+$U_\tau=|\cU|/k!$.  Lemma~\ref{lem:core-bad} and
+\eqref{eq:two-partial}--\eqref{eq:shared-y} give
+$|\cB|=O_k(E^{k-1})$.  Therefore, for every $\tau$,
+\begin{align*}
+ \#_\tau(\Pi_{2E})-\frac1{k!}\binom{2E}{k}
+ ={}&\left(A_\tau-\frac{|\cA|}{k!}\right)
+    +\left(B_\tau-\frac{|\cB|}{k!}\right).
+\end{align*}
+The first parenthesis is $O_k(E^{k-1})$ by
+Lemma~\ref{lem:boundary-profile}; the second has absolute value at most
+$|\cB|$.  Since $N=2E$, this proves
+$\delta_{\Pi_N,k}=O_k(N^{k-1})$ for all sufficiently large even $N$.
+For fixed $k$, the finitely many smaller orders $N\geq k$ are absorbed
+by increasing the constant $C_k$.
+\end{proof}
+
+\section{Odd orders and consequences}
+
+\begin{lemma}[one-point padding]\label{lem:padding}
+Let $2\leq k\leq M$.  Suppose $\pi\in\Ssym_M$ and
+$\pi^+\in\Ssym_{M+1}$ is obtained by appending a
+rightmost-and-highest point.  Then
+\[
+ \delta_{\pi^+,k}
+ \leq \delta_{\pi,k}
+   +\left(1+\frac1{k!}\right)\binom{M}{k-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+For each pattern, only subsets containing the new point can change its
+count, and there are $\binom{M}{k-1}$ such subsets.  Meanwhile,
+Pascal's identity shows that the uniform target increases by
+$\binom{M}{k-1}/k!$.  The triangle inequality gives the claim.
+\end{proof}
+
+For odd $N\geq k+1$, Lemma~\ref{lem:padding} transfers the even-order
+upper bound from $M=N-1$ to $N$.  The only remaining admissible odd
+order, $N=k$, occurs when $k$ is odd and is one of the finitely many
+orders already absorbed into $C_k$.  This completes the first assertion
+of Theorem~\ref{thm:main}.  The second follows by combining it with the
+lower bound of Beniamini--Lavee--Linial
+\cite[Theorem~7]{BLL}.
+
+The fixed-$k$ qualification is essential: our constants depend on $k$,
+and the argument makes no uniform assertion when $k$ grows with $N$.
+The proof also targets the exponent rather than the optimal leading
+constant.  Determining the sharp constant, or identifying further
+exactly uniform collision strata, remains open.
+
+\section{Finite verification}
+
+The proof is combinatorial and does not rely on computation.  A
+supplementary standard-library Python artifact provides three finite
+checks: an exact total-order construction and full-profile enumerator;
+an import-independent scaled-geometric construction oracle; and the
+closed formula \eqref{eq:A-tau} for the clean boundary class.  It also
+checks the prefix formula in Lemma~\ref{lem:prefix}, Vandermonde's
+identity, separate defect-zero and defect-one layers, same-axis pair
+layers, odd padding, zero-count patterns, and the square
+$N=50,k=5$ counts.  Its README gives a one-command clean reproduction
+path.  None of these finite checks is used in the proof.
+
+\begin{thebibliography}{9}
+
+\bibitem{BeniaminiLavee}
+G.~Beniamini and N.~Lavee,
+\newblock Counting permutation patterns with multidimensional trees,
+\newblock in \emph{52nd International Colloquium on Automata, Languages,
+and Programming (ICALP 2025)}, LIPIcs 334 (2025), Article 24,
+\newblock \texttt{doi:10.4230/LIPIcs.ICALP.2025.24}.
+
+\bibitem{BLL}
+G.~Beniamini, N.~Lavee, and N.~Linial,
+\newblock How balanced can permutations be?,
+\newblock \emph{Combinatorica} 45 (2025), Article 9,
+\newblock \texttt{doi:10.1007/s00493-024-00127-x}.
+
+\bibitem{CooperPetrarca}
+J.~N. Cooper and A.~Petrarca,
+\newblock Symmetric and asymptotically symmetric permutations,
+\newblock arXiv:0801.4181v1 [math.CO], 2008.
+
+\bibitem{ES}
+P.~Erd\H{o}s and G.~Szekeres,
+\newblock A combinatorial problem in geometry,
+\newblock \emph{Compositio Math.} 2 (1935), 463--470.
+
+\end{thebibliography}
+
+\end{document}
