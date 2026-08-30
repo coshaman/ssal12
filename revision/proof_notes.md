@@ -63,7 +63,7 @@ The contribution is a pure extremal-combinatorics theorem with an explicit permu
 
 **Dependencies.** C-D0/C-D1, the weighted version of C-BOUNDARY, equality-partition counting, and a disjoint class assignment that sends one-boundary core collisions before shared-column cases. The generic theorem is fixed-`k`; the factorial-preserving specialized ledger remains the owner of growing-`k` consequences.
 
-**Evidence and obligations.** Independent symbolic audits found no P0/P1 defect; one P2 wording defect in the source report (overlapping classes called a partition) was removed by the ordered class assignment. A standalone exhaustive checker covered 694 parameter triples and 58,701 boundary sets, including repeated columns, multiple exterior rows, `k=2`, and `k` above one or both side lengths, with no inequality or formula failure. The committed test independently checks seven representative multirow cases, the exact clean formula, weighted-rank bound, Bell estimates, and finite master inequality.
+**Evidence and obligations.** Independent symbolic audits found no P0/P1 defect; one P2 wording defect in the source report (overlapping classes called a partition) was removed by the ordered class assignment. A standalone exhaustive checker covered 4,008 full-profile instances over 1,341 boundary configurations and 20,469,749 directly enumerated subsets, including repeated columns, multiple exterior rows, `k=2`, and `k` above one or both side lengths, with no inequality or formula failure. The committed test independently checks seven representative multirow cases, the exact clean formula, weighted-rank bound, Bell estimates, and finite master inequality.
 
 ### C-UPPER: all-pattern upper bound
 
