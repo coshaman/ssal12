@@ -21,7 +21,7 @@ from math import comb, factorial, isqrt
 from pathlib import Path
 
 SOURCE_DATE_EPOCH = "1788071164"  # frozen predecessor commit time
-EXPECTED_UNIT_TESTS = 26
+EXPECTED_UNIT_TESTS = 27
 BOOTSTRAP_FLAG = "SSAL12_REPRO_BOOTSTRAPPED"
 BOOTSTRAP_REPO = "SSAL12_REPRO_REPO"
 BASELINE_HEAD = "9e2527b1336b34498854e2ad5d70fe8e8624de0c"
@@ -30,6 +30,21 @@ FROZEN_PATHS = (
     "near_balanced_profiles",
     "near_balanced_profiles_audit_2026-08-30.zip",
 )
+EXPECTED_PDF_METADATA = {
+    "Title": (
+        "Every-Order Near-Balanced Permutations: Exact Profiles, Transport, "
+        "and Growing Pattern Length"
+    ),
+    "Author": "Seonghyeon Bak; Jihoon Kim; Geonwoo Kim; Woojun Jeong",
+    "Subject": (
+        "Explicit permutation pattern discrepancy, exact profiles, and "
+        "growing pattern length"
+    ),
+    "Keywords": (
+        "permutation patterns, quasirandom permutations, profile discrepancy, "
+        "Erdos-Szekeres permutation"
+    ),
+}
 EXPECTED_PROFILE_HASHES = {
     (8, 4): "3b442afdebdf65b0b4d0de32e690f9207e3741c3447e3608090d1eee0c0b1246",
     (16, 2): "c6f429a006e418bed3f377277d383f698643f73dcf3ca3db73752c89f9c9837f",
@@ -441,13 +456,21 @@ def validate_unit_test_output(stdout: str) -> None:
 def check_pdf_text(text_path: Path) -> None:
     text = text_path.read_text(encoding="utf-8")
     required = (
-        "Near-Balanced Permutations: Exact Leading Profiles and",
+        "Every-Order Near-Balanced Permutations:",
         "The every-order construction",
         "Exact rectangular profiles and square leading terms",
+        "An independent alternating one-sheet family",
         "Critical perturbation transfer",
+        "Transport beyond the critical scale",
+        "complementary all-order estimate",
         "The boundary decomposition",
+        "The high-pattern-length transition and two obstructions",
         "nonnegative fixed-offset limits",
         "Conclusion and finite verification",
+        "Seonghyeon Bak",
+        "Jihoon Kim",
+        "Geonwoo Kim",
+        "Woojun Jeong",
         "Beniamini",
     )
     missing = [phrase for phrase in required if phrase not in text]
@@ -462,6 +485,43 @@ def check_pdf_text(text_path: Path) -> None:
         )
 
 
+def validate_latex_log(log_text: str) -> None:
+    blocking_patterns = {
+        "LaTeX warning": r"\bLaTeX(?: Font)? Warning:",
+        "package warning": r"\bPackage\s+\S+\s+Warning:",
+        "class warning": r"\bClass\s+\S+\s+Warning:",
+        "pdfTeX warning": r"\bpdfTeX warning",
+        "overfull box": r"\bOverfull \\[hv]box",
+        "underfull box": r"\bUnderfull \\[hv]box",
+        "undefined reference or citation": (
+            r"undefined references|Reference .+ undefined|Citation .+ undefined"
+        ),
+    }
+    found = [
+        label
+        for label, pattern in blocking_patterns.items()
+        if re.search(pattern, log_text, flags=re.I)
+    ]
+    if found:
+        raise RuntimeError(f"LaTeX log contains blocking warnings: {found}")
+
+
+def validate_pdf_metadata(pdfinfo_text: str) -> None:
+    observed: dict[str, str] = {}
+    for line in pdfinfo_text.splitlines():
+        if ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        observed[key.strip()] = value.strip()
+    mismatches = {
+        key: {"expected": expected, "observed": observed.get(key)}
+        for key, expected in EXPECTED_PDF_METADATA.items()
+        if observed.get(key) != expected
+    }
+    if mismatches:
+        raise RuntimeError(f"PDF metadata mismatch: {mismatches}")
+
+
 def revision_source_hashes(repo: Path) -> dict[str, str]:
     paths = sorted(
         path
@@ -472,11 +532,19 @@ def revision_source_hashes(repo: Path) -> dict[str, str]:
 
 
 def check_frozen_integrity(repo: Path, env: dict[str, str]) -> str:
-    integrity = run(
+    """Compare frozen filesystem bytes directly with the baseline Git tree.
+
+    This deliberately avoids ``git diff`` and ``git status`` because index
+    flags such as ``skip-worktree`` or ``assume-unchanged`` can hide working
+    tree mutations from those commands.
+    """
+
+    tree = run(
         [
             "git",
-            "diff",
-            "--exit-code",
+            "ls-tree",
+            "-r",
+            "--full-tree",
             BASELINE_HEAD,
             "--",
             *FROZEN_PATHS,
@@ -484,24 +552,76 @@ def check_frozen_integrity(repo: Path, env: dict[str, str]) -> str:
         cwd=repo,
         env=env,
     )
-    frozen_status = run(
-        [
-            "git",
-            "status",
-            "--porcelain",
-            "--untracked-files=all",
-            "--",
-            *FROZEN_PATHS,
-        ],
-        cwd=repo,
-        env=env,
-    )
-    if frozen_status.stdout.strip():
+    expected: dict[str, tuple[str, str]] = {}
+    for line in tree.stdout.splitlines():
+        metadata, path = line.split("\t", 1)
+        mode, object_type, object_id = metadata.split()
+        if object_type != "blob":
+            raise RuntimeError(
+                f"unsupported frozen baseline entry {path}: {object_type}"
+            )
+        expected[path] = (mode, object_id)
+    if not expected:
+        raise RuntimeError("frozen baseline tree resolved to no files")
+
+    observed: set[str] = set()
+    for frozen in FROZEN_PATHS:
+        root = repo / frozen
+        if root.is_symlink() or root.is_file():
+            observed.add(frozen)
+        elif root.is_dir():
+            observed.update(
+                path.relative_to(repo).as_posix()
+                for path in root.rglob("*")
+                if path.is_file() or path.is_symlink()
+            )
+
+    missing = sorted(set(expected) - observed)
+    extra = sorted(observed - set(expected))
+    if missing or extra:
         raise RuntimeError(
-            "frozen predecessor has tracked or untracked dirt:\n"
-            + frozen_status.stdout
+            "frozen predecessor filesystem differs from baseline tree; "
+            f"missing={missing}, extra={extra}"
         )
-    return integrity.stdout
+
+    failures: list[str] = []
+    for relative, (baseline_mode, baseline_object_id) in sorted(expected.items()):
+        current = repo / relative
+        if current.is_symlink():
+            failures.append(f"{relative}: symbolic link is not allowed")
+            continue
+        if not current.is_file():
+            failures.append(f"{relative}: not a regular file")
+            continue
+        current_mode = "100755" if current.stat().st_mode & 0o111 else "100644"
+        if baseline_mode not in {"100644", "100755"}:
+            failures.append(
+                f"{relative}: unsupported baseline mode {baseline_mode}"
+            )
+            continue
+        if current_mode != baseline_mode:
+            failures.append(
+                f"{relative}: mode {current_mode} != baseline {baseline_mode}"
+            )
+        current_object_id = run(
+            ["git", "hash-object", "--no-filters", "--", relative],
+            cwd=repo,
+            env=env,
+        ).stdout.strip()
+        if current_object_id != baseline_object_id:
+            failures.append(
+                f"{relative}: blob {current_object_id} != baseline "
+                f"{baseline_object_id}"
+            )
+    if failures:
+        raise RuntimeError(
+            "frozen predecessor content mismatch:\n" + "\n".join(failures)
+        )
+
+    return (
+        "PASS: frozen predecessor filesystem directly matches "
+        f"{BASELINE_HEAD} across {len(expected)} files and contains no extras\n"
+    )
 
 
 def make_readonly_source_snapshot(repo: Path, output: Path) -> Path:
@@ -742,6 +862,38 @@ def main() -> None:
     audit_result = json.loads((output / "results.json").read_text(encoding="utf-8"))
     validate_audit_contract(audit_result)
 
+    consolidation = run(
+        isolated_python_module(
+            snapshot_root,
+            "revision.artifact.consolidation_verify",
+            [],
+        ),
+        cwd=snapshot_root,
+        env=env,
+    )
+    consolidation_result = json.loads(consolidation.stdout)
+    expected_consolidation_checks = {
+        "controller_envelope": 10996,
+        "mechanical_earthmover": 125249,
+        "packet_adjacent_swap": 97,
+        "packet_support_interpolation": 256,
+        "selector_transport": 63,
+        "serpentine_defect_one": 3,
+        "square_obstruction_formula": 4,
+    }
+    if (
+        consolidation_result.get("status") != "PASS"
+        or consolidation_result.get("checks") != expected_consolidation_checks
+    ):
+        raise RuntimeError(
+            "consolidation verification contract mismatch: "
+            f"{consolidation_result!r}"
+        )
+    (output / "consolidation-audit.json").write_text(
+        json.dumps(consolidation_result, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
     latex = run(
         [
             tool_paths["latexmk"],
@@ -758,10 +910,7 @@ def main() -> None:
     (output / "latexmk.txt").write_text(latex.stdout, encoding="utf-8")
 
     log_text = (output / "manuscript.log").read_text(encoding="utf-8", errors="replace")
-    forbidden = ("LaTeX Warning", "Overfull \\hbox", "Overfull \\vbox", "undefined references")
-    found = [token for token in forbidden if token.lower() in log_text.lower()]
-    if found:
-        raise RuntimeError(f"LaTeX log contains blocking warnings: {found}")
+    validate_latex_log(log_text)
 
     pdf = output / "manuscript.pdf"
     text = output / "manuscript.txt"
@@ -769,6 +918,7 @@ def main() -> None:
     check_pdf_text(text)
 
     pdfinfo = run([tool_paths["pdfinfo"], str(pdf)], cwd=repo, env=env)
+    validate_pdf_metadata(pdfinfo.stdout)
     (output / "pdfinfo.txt").write_text(pdfinfo.stdout, encoding="utf-8")
     fonts = run([tool_paths["pdffonts"], str(pdf)], cwd=repo, env=env)
     (output / "pdffonts.txt").write_text(fonts.stdout, encoding="utf-8")
@@ -798,7 +948,12 @@ def main() -> None:
     check_frozen_integrity(repo, env)
     with (output / "frozen-integrity.txt").open("a", encoding="utf-8") as handle:
         handle.write("PASS: frozen predecessor rechecked after all build steps\n")
-    products = ("results.json", "manuscript.pdf", "manuscript.txt")
+    products = (
+        "results.json",
+        "consolidation-audit.json",
+        "manuscript.pdf",
+        "manuscript.txt",
+    )
     manifest = {
         "schema": 1,
         "python": platform.python_version(),
@@ -819,6 +974,7 @@ def main() -> None:
             "exact_audit": "PASS",
             "latex_warnings": 0,
             "pdf_text": "PASS",
+            "pdf_metadata": "PASS",
             "fonts_embedded_without_type3": True,
             "sources_unchanged_during_run": True,
             "read_only_source_snapshot": True,

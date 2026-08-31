@@ -6,7 +6,8 @@
 \usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
- pdftitle={Near-Balanced Permutations: Exact Leading Profiles and Every-Order Bounds},
+ pdftitle={Every-Order Near-Balanced Permutations: Exact Profiles, Transport, and Growing Pattern Length},
+ pdfauthor={Seonghyeon Bak; Jihoon Kim; Geonwoo Kim; Woojun Jeong},
  pdfsubject={Explicit permutation pattern discrepancy, exact profiles, and growing pattern length},
  pdfkeywords={permutation patterns, quasirandom permutations, profile discrepancy, Erdos-Szekeres permutation}
 }
@@ -24,8 +25,27 @@
 \newcommand{\cA}{\mathcal A}
 \newcommand{\cB}{\mathcal B}
 
-\title{Near-Balanced Permutations: Exact Leading Profiles and Every-Order Bounds}
-\author{}
+\title{Every-Order Near-Balanced Permutations:\\Exact Profiles, Transport, and Growing Pattern Length}
+\author{%
+ Seonghyeon Bak\textsuperscript{1,*}
+ \quad
+ Jihoon Kim\textsuperscript{2,*,\ensuremath{\dagger}}
+ \quad
+ Geonwoo Kim\textsuperscript{3,\ensuremath{\ddagger}}
+ \quad
+ Woojun Jeong\textsuperscript{4,\ensuremath{\ddagger}}\\[0.5em]
+ \small\textsuperscript{1}\,Department of Computer Science and Engineering, Seoul National University;\\
+ \small\texttt{coshaman@snu.ac.kr}; \href{https://orcid.org/0009-0003-9375-5540}{ORCID 0009-0003-9375-5540}\\[0.25em]
+ \small\textsuperscript{2}\,CAPP Lab, Department of Electrical and Computer Engineering,\\
+ \small Seoul National University, Seoul, Republic of Korea; \texttt{jihoon@capp.snu.ac.kr}\\[0.25em]
+ \small\textsuperscript{3}\,School of Undergraduate Studies, Daegu Gyeongbuk Institute of Science and Technology,\\
+ \small 333 Techno Jungang-daero, Hyeonpung-eup, Dalseong-gun, Daegu 42988, Republic of Korea;\\
+ \small\texttt{koi@dgist.ac.kr}; \href{https://orcid.org/0009-0002-2359-8909}{ORCID 0009-0002-2359-8909}\\[0.25em]
+ \small\textsuperscript{4}\,Kyonggi University; \texttt{jwj7140@gmail.com}\\[0.25em]
+ \small\textsuperscript{*}\,Seonghyeon Bak and Jihoon Kim contributed equally and share first authorship.\\
+ \small\textsuperscript{\ensuremath{\ddagger}}\,Geonwoo Kim and Woojun Jeong contributed equally as second authors.\\
+ \small\textsuperscript{\ensuremath{\dagger}}\,Corresponding author: Jihoon Kim.
+}
 \date{}
 
 \begin{document}
@@ -44,8 +64,13 @@ every order with one explicit family, independent of $k$:
 and improve $16/3$ to $14/3$ when $N\geq2k^2+1$.  Thus
 $\delta_k(N)=\Theta_k(N^{k-1})$ for every fixed $k\geq4$.
 The same family has absolute profile-density balance for
-$k=o(N^{1/3})$ and, by a factorial-preserving composition ledger,
-relative balance for $k=o(N^{1/4})$ with relative error $O(k^4/N)$.
+$k=o(N^{1/3})$.  A factorial-resolved estimate yields relative balance
+for $k=o(N^{1/4})$ and normalized additive error $O_\eta(N^{-1})$
+throughout an explicit range ending
+$(3/\sqrt2+\eta)\sqrt N$ below $N$.
+At the other extreme, the square subsequence already loses relative
+balance at pattern length $\asymp N^{1/3}$, before the universal
+integrality obstruction at scale $\asymp\sqrt N$.
 
 For every complete two-sided rectangle we give an exact bivariate
 binomial-basis profile formula and its full fixed-aspect leading vector.
@@ -56,11 +81,13 @@ $(1+\sqrt5)/192$; the square coefficient is $5/288$, corresponding to
  \delta_{\mathrm{ES}^{\pm}(m,m),4}=\frac5{36}m^6+O(m^4),
 \]
 rather than the previously printed $2m^6/9$.  A local all-$k$ formula
-also identifies the unique negative square extremizer and the parameter
-dependence of the leading constant.  Finally, for fixed $k$ and bounded
-core aspect, a two-sided transfer theorem gives a necessary-and-sufficient
-first-order criterion for additions and holes of total size $O(\sqrt A)$
-around a core of area $A$, while an exact leading formula for every fixed
+identifies the unique negative square extremizer.  We also isolate a
+packet-transport principle for moving boundary blocks, and record an
+independent alternating one-sheet rectangle whose defect-one parity
+cancellation attains the same fixed-$k$ exponent.  Finally, a two-sided
+transfer theorem gives a necessary-and-sufficient first-order criterion
+for additions and holes of total size $O(\sqrt A)$ around a bounded-aspect
+core of area $A$, while an exact leading formula for every fixed
 nonnegative offset $N=2m^2+c$ exposes arithmetic boundary oscillation.
 \end{abstract}
 
@@ -153,9 +180,14 @@ aspect, a critical perturbation theorem then treats additions and holes
 and identifies the exact first-order criterion at the $O(\sqrt A)$ scale.
 The every-order ledger removes the
 logarithmic loss in Cooper's benchmark, gives absolute balance through
-$k=o(N^{1/3})$ and relative balance through $k=o(N^{1/4})$, and
+$k=o(N^{1/3})$ and relative balance through $k=o(N^{1/4})$, proves
+normalized additive error $O_\eta(N^{-1})$ almost to the top order, and
 computes all nonnegative fixed-offset leading profiles rather than
-leaving boundary behavior open.
+leaving boundary behavior open.  A matching square-subsequence analysis
+locates a construction-specific obstruction at $k\asymp N^{1/3}$.
+For fixed $k$, a complementary controller coupling also sharpens the
+leading finite-envelope coefficient to $7/6$, at the price of replacing
+$N^{k-1}$ by $(N+2\sqrt N)^{k-1}$.
 
 \Needspace{26\baselineskip}
 \begin{theorem}\label{thm:main}
@@ -225,20 +257,31 @@ Consequently, for every $4\leq k\leq N$,
 with an absolute implied constant.  This does not make the additive
 $\Omega_k(N^{k-1})$ constants independent of $k$.
 
-The proof separates four mechanisms.  Independent jitter replaces a
+The proof separates six mechanisms.  Independent jitter replaces a
 coarse collision union bound and preserves cubic dependence on $k$.
 Exact composition summation retains both factorials when
 $k=o(N^{1/4})$.  A two-sided kernel isolates the necessary and sufficient
-first-order contribution of critical additions and holes.  Finally, a
+first-order contribution of critical additions and holes, while packet
+transport controls changes of an entire boundary block.  Weak-sequence
+encoding handles the high-$k$ additive regime, and an exact square
+calculation supplies the $N^{1/3}$ relative obstruction.  Finally, a
 mechanical partial row has prefix discrepancy less than one and reaches
 every even order; one northeast point supplies adjacent odd orders.
 
 Every complete rectangular core is Beniamini--Lavee--Linial's two-sided
 Erd\H{o}s--Szekeres construction.  Our contribution is the balanced
 completion and its quantitative analysis: exact rectangular and
-fixed-aspect profiles, unique negative square extremizer, jitter and
-perturbation transfer principles, factorial-preserving growing-length
-bounds, and nonnegative fixed-offset limits.
+fixed-aspect profiles, the unique negative square extremizer, jitter,
+critical-perturbation, and packet-transport principles, factorial-resolved
+high-$k$ bounds, the square obstruction, and nonnegative fixed-offset
+limits.  Appendix~\ref{app:one-sheet} records the distinct one-sheet
+parity mechanism only as a comparison family.
+
+Preliminary working drafts treated the balanced completion, high-pattern
+estimates, and the one-sheet comparison in separate repositories.  Those
+drafts partially overlapped.  The present manuscript consolidates and
+supersedes them and is the sole intended archival submission; no sibling
+draft is intended for separate review.
 
 \section{The every-order construction}
 
@@ -327,6 +370,22 @@ In particular, if $d_y=\mathbf1_R(y)-r/b$, then
 For $r>0$, the inequality $\lceil jb/r\rceil\leq z$ is equivalent to
 $j\leq rz/b$.  Counting the eligible integers $j$ gives the formula.
 The case $r=0$ is immediate.
+\end{proof}
+
+\begin{lemma}[integrated mechanical discrepancy]\label{lem:mechanical-earthmover}
+For $0\leq r<b$, the mechanical row satisfies
+\[
+ W(R):=\sum_{z=1}^{b-1}
+ \left||R\cap[z]|-\frac{rz}{b}\right|
+ =\frac{b-\gcd(b,r)}2\leq\frac{b-1}2.
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:prefix} makes the $z$th summand the fractional part
+$\{rz/b\}$.  If $g=\gcd(b,r)$, the nonzero residues of $rz$ modulo $b$
+consist of each of $g,2g,\ldots,b-g$ repeated $g$ times.  Their normalized
+sum is $(b-g)/2$.
 \end{proof}
 
 For $1\leq t\leq k$ and $1\leq y\leq b$, use the convention that an
@@ -1216,7 +1275,7 @@ $r<b$, and prefix discrepancy $D(R)$,
  +4D(R)\mathcal M_{a,b}(k-1)\notag\\
  &+\mathcal T_{a,b,r}(k)
  +\frac rb\mathcal T_{a,b,b}(k).
- \tag{7.1}\label{eq:factorial-ledger}
+ \label{eq:factorial-ledger}
 \end{align}
 \end{proposition}
 
@@ -1269,29 +1328,475 @@ Uniformly along every sequence with $k=o(N^{1/4})$,
 \]
 \end{corollary}
 
+\subsection{Transport beyond the critical scale}
+
+The critical-transfer kernel is the sharp geometry-specific statement, and
+the preceding decomposition completes the canonical one-row argument.  The
+following optional-support interpolation theorem controls whole boundary
+packets, including strips whose height can grow with the core.
+Its transport step is the finite Kantorovich--Rubinstein principle
+\cite[Chapter~1]{Villani}; the profile-specific content is the exact
+optional-support decomposition and its pair-marked remainder.
+
+Let $\Omega$ be a finite set with two total orders, let $P\subseteq\Omega$,
+and let $(Q_u)_{u\in\cU}$ be pairwise disjoint nonempty subsets of
+$\Omega\setminus P$.  For $C\subseteq\cU$, write
+\[
+ P_C=P\cup\bigcup_{u\in C}Q_u,\qquad
+ F_\tau(C)=\#_\tau(P_C),\qquad
+ g_\tau(u)=F_\tau(\{u\})-F_\tau(\varnothing).
+\]
+Put $b_u=|Q_u|$, $L=\sum_{u\in\cU}b_u$,
+$A_C=\sum_{u\in C}b_u$, $\alpha=A_C/L$, and
+\[
+ e_2(C)=\sum_{\{u,v\}\in\binom C2}b_ub_v.
+\]
+For equal-mass measures on a finite pseudometric space $(\cU,d)$, let
+$W_1$ denote the minimum transport cost over all couplings.
+
+\begin{lemma}[packet-transport interpolation]\label{lem:packet-interpolation}
+Assume $k\geq2$ and $L>0$.  Let
+$\mu_C=\sum_{u\in C}b_u\delta_u$ and
+$\mu_{\cU}=\sum_{u\in\cU}b_u\delta_u$.  Suppose
+$\phi_\tau(u)=g_\tau(u)/b_u$ is $K_\tau$-Lipschitz.  If
+$N_*=|P|+L$, then
+\begin{align*}
+ |F_\tau(C)&-(1-\alpha)F_\tau(\varnothing)-\alpha F_\tau(\cU)|\\
+ &\leq K_\tau W_1(\mu_C,\alpha\mu_{\cU})\\
+ &\quad+\max\!\left\{(1-\alpha)e_2(C),
+ \alpha\bigl(e_2(\cU)-e_2(C)\bigr)\right\}
+ \binom{N_*-2}{k-2}\\
+ &\leq K_\tau W_1(\mu_C,\alpha\mu_{\cU})
+ +A_C(L-A_C)\binom{N_*-2}{k-2}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Decompose each occurrence by its exact nonempty packet support
+$J\subseteq\cU$.  Supports of size one contribute
+\[
+ \sum_{u\in\cU}b_u(\mathbf1_{u\in C}-\alpha)\phi_\tau(u),
+\]
+which is bounded by the transport term because the signed measure has
+mass zero.  For $|J|\geq2$, mark two packets and one point in each.
+The positive and negative parts are bounded by
+$(1-\alpha)e_2(C)\binom{N_*-2}{k-2}$ and
+$\alpha(e_2(\cU)-e_2(C))\binom{N_*-2}{k-2}$.  Finally,
+\[
+ (1-\alpha)e_2(C)\leq\frac{A_C^2(L-A_C)}{2L},\qquad
+ \alpha(e_2(\cU)-e_2(C))
+ \leq\frac{A_C(L-A_C)(L+A_C)}{2L},
+\]
+and both are at most $A_C(L-A_C)$.
+\end{proof}
+
+Now let $B=\mathrm{ES}^{\pm}(a,b)$ and add a right strip of height
+$h\geq1$.  Index its optional cells by
+$\cU=[b]\times[h]$, where $(y,j)$ denotes $(a+j,y)$, and let $P_C$
+contain both colours in each chosen cell, with both orders induced from
+$T=\mathrm{ES}^{\pm}(a+h,b)$.  Put
+\[
+ q=bh,
+ \qquad \ell=|C|,
+ \qquad c_y=|\{j:(y,j)\in C\}|,
+\]
+and
+\[
+ D_t(C)=\sum_{y\leq t}c_y-\frac{\ell t}{b},
+ \qquad
+ W(C)=\sum_{t=1}^{b-1}|D_t(C)|.
+\]
+
+\begin{theorem}[boundary-strip interpolation]\label{thm:strip}
+For every $k\geq2$, $\tau\in\Ssym_k$, and $C\subseteq\cU$, put
+$M=2ab$, $N_*=M+2q$, and $\alpha=\ell/q$.  Then
+\begin{align}
+ \left|\#_\tau(P_C)-(1-\alpha)\#_\tau(B)-\alpha\#_\tau(T)\right|
+ &\leq4a\binom{M}{k-2}W(C)\notag\\
+ &\quad+4\ell(q-\ell)\binom{N_*-2}{k-2}.
+ \label{eq:strip-explicit}
+\end{align}
+Consequently, fix $\Gamma,K,L_0\geq1$.  If
+\[
+ \Gamma^{-1}\leq a/b\leq\Gamma,
+ \qquad h\leq\Gamma a,
+ \qquad W(C)\leq Kb,
+ \qquad \ell(q-\ell)\leq L_0M,
+\]
+then
+$\delta_{P_C,k}=O_{k,\Gamma,K,L_0}(M^{k-1})$.
+\end{theorem}
+
+\begin{proof}
+For $u=(y,j)$, let $Q_u$ be the two points in its cell.  Its one-packet
+influence is independent of $j$.  Moving $Q_{(y,j)}$ to
+$Q_{(y+1,j)}$ makes its two points cross at most $4a$ core points in
+total.  Any changed pattern contains a crossed optional--core pair, so
+\[
+ |g_\tau(y+1)-g_\tau(y)|\leq4a\binom{M}{k-2}.
+\]
+Apply Lemma~\ref{lem:packet-interpolation} with
+$d((y,j),(y',j'))=|y-y'|$.  Since $b_u=2$,
+$\phi_\tau=g_\tau/2$ is
+$2a\binom{M}{k-2}$-Lipschitz, while the one-dimensional coupling identity
+is
+\[
+ W_1(\mu_C,\alpha\mu_{\cU})=2W(C).
+\]
+This proves \eqref{eq:strip-explicit}.  Under the stated hypotheses,
+$N_*=O_\Gamma(M)$; the endpoint rectangles have bounded aspect, and the
+transport, interaction, and binomial-chord errors are all
+$O_{k,\Gamma,K,L_0}(M^{k-1})$.
+\end{proof}
+
+For the canonical one-row selector, Lemma~\ref{lem:mechanical-earthmover}
+gives $W(R)\leq(b-1)/2$, while $r(b-r)=O(M)$ in the near-square shapes.
+Thus Theorem~\ref{thm:strip} applies without changing the exact
+fixed-offset formulas.  More generally, $W(C)=O(b)$ may hold even when
+maximum prefix discrepancy diverges: for even $t$, the half-density set
+$[t]\cup\{2t+1,2t+3,\ldots,t^2-1\}\subseteq[t^2]$ has maximum prefix
+discrepancy $t/2$ but earthmover discrepancy $O(t^2)$.  At every strip cardinality the
+nearest-integer loads
+\[
+ c_y=\left\lfloor\frac{\ell y}{b}+\frac12\right\rfloor
+     -\left\lfloor\frac{\ell(y-1)}{b}+\frac12\right\rfloor
+\]
+have $W(C)\leq(b-1)/2$.  Growing strips are allowed near either endpoint:
+if $h\leq a$ and at most $s\leq\min\{b,\lfloor a/h\rfloor\}$ balanced
+cells are omitted from the full strip, then
+$W(C)=O(b)$ and $\ell(q-\ell)\leq ab=M/2$.
+
+\begin{proposition}[complementary all-order estimate]
+\label{prop:coarse-growing}
+For every $N\geq4$ and $2\leq k\leq N$,
+\[
+ \delta_{\Pi_N,k}
+ \leq \frac{7k^3}{6k!}(N+2\sqrt N)^{k-1}.
+\]
+Consequently this estimate and Theorem~\ref{thm:main} may be minimized
+pointwise; for fixed $k$ the displayed bound has leading coefficient
+$7/6$.
+\end{proposition}
+
+\begin{proof}
+We first record the endpoint estimate used here.  Put $M=2uv$ and
+$\sigma=u/v+v/u$.  View $k!\#_\tau$ as the number of ordered distinct
+$k$-tuples inducing $\tau$, and couple them to a with-replacement sample
+whose two macro-orders are independently and uniformly tie-broken.  This
+controller coupling gives
+\begin{equation}\label{eq:controller-endpoint}
+ \delta_{\mathrm{ES}^{\pm}(u,v),k}
+ \leq \frac{M^{k-1}}{k!}
+ \left[
+  \left(\frac{\sigma}{3}+\frac{(u-1)(v-1)}{2uv}\right)(k)_3
+  +(k)_2
+ \right].
+\end{equation}
+Indeed, on the good event no three labels share either macro-coordinate,
+no two occupy one cell, and no label controls both a row tie and a column
+tie.  The distinct controller colours can then be coupled to the ideal
+tie coins.  A union bound for failure has probability at most
+\[
+ \frac{(k)_3}{6u^2}+\frac{(k)_3}{6v^2}
+ +\frac{(k)_2}{2uv}
+ +\frac{(k)_3(u-1)(v-1)}{4u^2v^2}.
+\]
+The same-point term also covers the difference between with-replacement
+sampling and the binomial uniform target.  Multiplication by
+$(2uv)^k/k!$ proves
+\eqref{eq:controller-endpoint}.
+
+Now let $N=2(ab+r)$ be even and put $X=2b(a+1)$.  For the two endpoints
+$(u,v)=(a,b)$ and $(a+1,b)$, direct substitution using
+$a\leq b\leq a+2$ shows that the coefficient of $(k)_3$ in
+\eqref{eq:controller-endpoint} is at most $7/6$.  Their convex endpoint
+error is therefore at most
+\[
+ \frac{X^{k-1}}{k!}\left\{\frac76(k)_3+(k)_2\right\}.
+\]
+For the transport term,
+\[
+ 4a\binom{2ab}{k-2}W(R)
+ \leq \frac{(k)_2}{k!}X^{k-1}.
+\]
+For the interaction term, $4r(b-r)\leq b^2\leq X$, so
+\[
+ 4r(b-r)\binom{X-2}{k-2}
+ \leq \frac{(k)_2}{k!}X^{k-1}.
+\]
+Thus Theorem~\ref{thm:strip} bounds the two row terms together by
+$2(k)_2X^{k-1}/k!$; the binomial chord costs at most
+$X^{k-1}/k!$.  For odd $N$, Lemma~\ref{lem:padding} adds at most
+$kN^{k-1}/k!$.  When $N\geq8$, the near-square shape gives
+$X\leq N+2\sqrt N$, and
+\[
+ \frac76(k)_3+3(k)_2+k+1\leq\frac76k^3.
+\]
+For $4\leq N<8$, the result follows directly from
+$\delta_{\Pi_N,k}\leq\binom Nk$.
+\end{proof}
+
+\section{The high-pattern-length transition and two obstructions}
+
+The same factorial ledger also controls normalized additive error well
+beyond the relative range.  For $u\geq1$ and $j\geq0$, write
+\[
+ \mathsf B_u(j)=\binom{u+j-1}{j}.
+\]
+Put $q_2=\binom{k}{2}$, $s_2=\binom{q_2}{2}$, and define
+\begin{align*}
+ \mathcal H_{u,v,k}=2^k\Bigl[&\binom{k-1}{2}
+ \{\mathsf B_u(k-2)\mathsf B_v(k)
+  +\mathsf B_u(k)\mathsf B_v(k-2)\}\\
+ &+(k-1)^2\mathsf B_u(k-1)\mathsf B_v(k-1)\Bigr],\\
+ \mathcal J_{u,v,k}=\frac{2^k}{(k!)^2}\Bigl[&s_2
+ \{u^{k-2}v^k+u^kv^{k-2}\}+q_2^2u^{k-1}v^{k-1}\Bigr],\\
+ \mathcal R_{u,v,k}={}&\mathcal H_{u,v,k}+\mathcal J_{u,v,k}.
+\end{align*}
+
+\begin{proposition}[factorial-resolved finite estimate]\label{prop:factorial-resolved}
+For every $N\geq4$ and $2\leq k\leq N$,
+\[
+ \delta_{\Pi_N,k}
+ \leq43\frac{k^4}{(k!)^2}N^{k-1}
+ \exp\!\left(\frac{4k^2}{\sqrt N}\right).
+\]
+For even $N=2(ab+r)$, $X=2b(a+1)$, the sharper coordinatewise bound is
+\begin{align}
+ \left|\#_\tau(\Pi_N)-\frac1{k!}\binom Nk\right|
+ \leq{}&(1-r/b)\mathcal R_{b,a,k}+(r/b)\mathcal R_{b,a+1,k}\notag\\
+ &+16a2^{k-2}\mathsf B_b(k-2)\mathsf B_a(k-2)W(R)\notag\\
+ &+2^k\mathsf B_b(k)\mathsf B_{a+1}(k-2)
+ +\frac{b^2}{2k!}\binom{X-2}{k-2}.
+ \label{eq:resolved-even}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+In an endpoint rectangle, sort an occurrence by each order.  Its two
+macro-coordinate sequences are weakly increasing.  If one sequence has
+two adjacent equalities, or each has one, collapsing the selected equality
+slots gives exactly the three terms in $\mathcal H_{u,v,k}$.  The
+corresponding two-edge forest bound on the total exceptional mass gives
+$\mathcal J_{u,v,k}$.  Defect-zero and defect-one configurations contribute
+uniformly, so their centered profile is bounded by
+$\mathcal R_{u,v,k}$.
+
+For the partial row, moving one two-colour cell by one column creates
+$4a$ optional--core crossings.  Fixing the crossed slots leaves at most
+$2^{k-2}\mathsf B_b(k-2)\mathsf B_a(k-2)$ encodings; Abel summation gives
+the $W(R)$ term in \eqref{eq:resolved-even}.  Occurrences using at least
+two boundary points give the next weak-sequence term, and the last term is
+the binomial chord error.  This proves the explicit even bound.
+
+Finally,
+\[
+ \mathsf B_u(j)\leq\frac{u^j}{j!}
+ \exp\!\left(\frac{j(j-1)}{2u}\right),
+ \qquad
+ W(R)\leq\frac{b-1}{2}.
+\]
+For the canonical near-square shapes, term-by-term substitution in
+\eqref{eq:resolved-even} gives
+\[
+ \left|\#_\tau(\Pi_N)-\frac1{k!}\binom Nk\right|
+ \leq21\frac{k^4}{(k!)^2}N^{k-1}e^{3k^2/\sqrt N}
+\]
+for even $N\geq8$: the endpoint terms cost $3+3+2+2$ units, the linear
+boundary term $4$, the multi-boundary term $6$, and the chord term $1$.
+For odd $N$, the exact one-point recurrence in
+Lemma~\ref{lem:padding} applies the even estimate at orders $k$ and
+$k-1$; these cost $21+21$ units after enlarging the exponential from $3$
+to $4$, and the centre term costs one.  The finitely many smaller orders
+follow from $\delta_{\pi,k}\leq\binom Nk$.
+\end{proof}
+
+\begin{corollary}[normalized additive range]\label{cor:additive-range}
+For every fixed $\eta>0$, uniformly over
+\[
+ 2\leq k\leq N-\left(\frac3{\sqrt2}+\eta\right)\sqrt N,
+\]
+we have
+\[
+ \max_{\tau\in\Ssym_k}
+ \left|\frac{\#_\tau(\Pi_N)}{\binom Nk}-\frac1{k!}\right|
+ =O_\eta(N^{-1}).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose a sufficiently small absolute $\alpha>0$.  Proposition
+\ref{prop:factorial-resolved}, Stirling's lower bound
+$\log k!\geq k\log k-k$, and concavity show that its right-hand side is
+$O(N^{-1})$ for $2\leq k\leq\alpha\sqrt N\log N$.
+
+For larger $k$, sort an occurrence by the first order.  For even $N$,
+its macro-column--colour sequence is weakly increasing in an alphabet of
+size $2b$, while its macro-row sequence is weakly increasing in $[a+1]$.
+For fixed $\tau$ these two sequences determine every candidate point, so
+invalid cells and repeated points only overcount.  Thus
+\[
+ \#_\tau(\Pi_N)\leq
+ \mathsf B_{2b}(k)\mathsf B_{a+1}(k).
+\]
+For odd $N$, the appended maximum adds at most one category to each
+alphabet.  Since $a,b=(1/\sqrt2+o(1))\sqrt N$,
+\[
+ \log\#_\tau(\Pi_N)
+ \leq\left(\frac3{2\sqrt2}+o(1)\right)\sqrt N\log N.
+\]
+Consider the interval
+\[
+ \alpha\sqrt N\log N
+ \leq k\leq
+ N-\left(\frac3{\sqrt2}+\eta\right)\sqrt N.
+\]
+The entropy lower bound
+$\binom Nk\geq e^{NH(k/N)}/(N+1)$ is smallest at an endpoint.  At the
+lower endpoint it is $\Omega(\!\sqrt N(\log N)^2)$; at the upper endpoint
+it is
+\[
+ \left(\frac3{2\sqrt2}+\frac\eta2+o(1)\right)\sqrt N\log N.
+\]
+The exponent gap is therefore positive and dominates $\log N$, giving
+$\#_\tau(\Pi_N)/\binom Nk\leq N^{-1}$, while $1/k!\leq N^{-1}$.
+\end{proof}
+
+Relative uniformity cannot be extended to this whole interval.
+Let $\iota_k=12\cdots k$.
+
+\begin{proposition}[square-subsequence obstruction]\label{prop:square-obstruction}
+On the square subsequence $N=2t^2$, if $k\sim cN^{1/3}$ with fixed
+$c>0$, then
+\[
+ \frac{\#_{\iota_k}(\Pi_N)}{\binom Nk/k!}\longrightarrow e^{-c^3/6}.
+\]
+Consequently,
+\[
+ \frac{\delta_{\Pi_N,k}}{\binom Nk/k!}
+ \geq1-e^{-c^3/6}+o(1),
+\]
+so this family is not relatively profile-uniform at scale $N^{1/3}$.
+\end{proposition}
+
+\begin{proof}
+Here $\Pi_N$ is the complete two-sheet square.  Sort an increasing
+occurrence horizontally and write its macro-coordinates as
+$(x_i,y_i)_{i=1}^k$.  Both coordinate sequences are weakly increasing,
+and consecutive points cannot repeat both coordinates.  Classify a
+transition as $H$ if only $x$ increases, $V$ if only $y$ increases, and
+$D$ if both increase.  If their counts are $h,v,d$, the tie rules force
+the later colour after an $H$-step and after a $V$-step, whereas the first
+colour and every colour after a $D$-step are free.  Hence
+\[
+ \#_{\iota_k}(\Pi_N)=
+ \sum_{h+v\leq k-1}
+ 2^{k-h-v}\frac{(k-1)!}{h!v!(k-1-h-v)!}
+ \binom{t}{k-v}\binom{t}{k-h}.
+\]
+With $(z)_j=z(z-1)\cdots(z-j+1)$ and
+$z^{\overline j}=z(z+1)\cdots(z+j-1)$, division by the uniform mean gives
+\[
+ R_{t,k}=\frac{2^k(t)_k^2}{(2t^2)_k}S_{t,k},
+\]
+where
+\[
+ S_{t,k}=\sum_{h+v\leq k-1}
+ \frac{(k-1)_{h+v}}{h!v!2^{h+v}}
+ \frac{(k)_h}{(t-k+1)^{\overline h}}
+ \frac{(k)_v}{(t-k+1)^{\overline v}}.
+\]
+Put $\lambda=k^2/(2t)$.  If $H,V$ are independent Poisson variables
+of mean $\lambda$, then $S_{t,k}=e^{2\lambda}\mathbb E e^{A(H,V)}$,
+with the summand set to zero when $H+V>k-1$.  Uniformly on
+$H,V=\lambda+O(\lambda^{2/3})$, Taylor expansion gives, for $s=H+V$,
+\[
+ A(H,V)=\frac{sk}{t}-\frac{s^2+H^2+V^2}{2k}+o(1).
+\]
+The omitted terms are
+\[
+ O\!\left(\frac{s^3+H^3+V^3}{k^2}
+ +\frac{sk^2}{t^2}+\frac{H^2+V^2}{t}\right)=o(1).
+\]
+Outside this window the Poisson tails are exponential, while the factorial
+ratios are bounded under an exponential tilt
+$\exp\{2(H+V)k/t\}$, which preserves the same concentration.  Therefore
+\[
+ \log S_{t,k}=\frac{k^2}{t}+\frac{k^3}{4t^2}+o(1).
+\]
+The complementary prefactor has expansion
+\[
+ \log\frac{2^k(t)_k^2}{(2t^2)_k}
+ =-\frac{k^2}{t}-\frac{k^3}{3t^2}+o(1),
+\]
+whose next remainder is $O(k^4/t^3)=o(1)$.  Thus
+$\log R_{t,k}=-k^3/(12t^2)+o(1)$, which equals
+$-c^3/6+o(1)$ because $N=2t^2$.
+\end{proof}
+
+There is also a construction-independent obstruction.  For $4\leq k\leq N$,
+exact balance is impossible by \cite{BLL}; integrality therefore gives
+\[
+ \delta_{\pi,k}\geq\frac12,
+ \qquad
+ \frac{\delta_{\pi,k}}{\binom Nk/k!}\geq\frac{k!}{2\binom Nk}.
+\]
+For $k\sim c\sqrt N$, Stirling expansion gives
+\[
+ \log\frac{k!}{\binom Nk}
+ =2c(\log c-1)\sqrt N+O(\log N),
+\]
+so the elementary support obstruction turns on at
+$k=(e+o(1))\sqrt N$.  More precisely, its transition is centred at
+\[
+ k_*(N)=e\sqrt N-\frac14\log N
+ -\frac12\log(2\pi e)-\frac{e^2}{4}.
+\]
+For $k=k_*(N)+t_N$, the necessary mean count can diverge only when
+$t_N\to-\infty$.  The square obstruction is earlier, while the gap
+between the proved $o(N^{1/4})$ relative range and the $N^{1/3}$
+construction-specific obstruction remains open.
+
 \section{Odd orders and consequences}
 
 \begin{lemma}[one-point padding]\label{lem:padding}
 Let $2\leq k\leq M+1$.  Suppose $\pi\in\Ssym_M$ and
 $\pi^+\in\Ssym_{M+1}$ is obtained by appending a
-rightmost-and-highest point.  With the convention $\delta_{\pi,M+1}=0$,
+rightmost-and-highest point.  Write
+\[
+ D_k(\tau)=\#_\tau(\pi)-\frac1{k!}\binom Mk,
+ \qquad
+ D_k^+(\tau)=\#_\tau(\pi^+)-\frac1{k!}\binom{M+1}k,
+ \qquad
+ c_{M,k}=\frac1{k!}\binom M{k-1}.
+\]
+If $\tau(k)=k$, let $\tau'$ be obtained by deleting its last entry.  Then
+\begin{equation}\label{eq:odd-recurrence}
+ D_k^+(\tau)=D_k(\tau)+
+ \begin{cases}
+  D_{k-1}(\tau')+(k-1)c_{M,k},&\tau(k)=k,\\
+  -c_{M,k},&\tau(k)\ne k.
+ \end{cases}
+\end{equation}
+With the convention $\delta_{\pi,M+1}=0$,
 \begin{align}
  \delta_{\pi^+,k}
  &\leq \delta_{\pi,k}
    +\beta_k\binom{M}{k-1},
- \tag{8.1}\label{eq:padding-coarse}\\
+ \label{eq:padding-coarse}\\
  \delta_{\pi^+,k}
  &\leq \delta_{\pi,k}+\delta_{\pi,k-1}
    +\frac{k-1}{k!}\binom{M}{k-1}.
- \tag{8.2}\label{eq:padding-sharp}
+ \label{eq:padding-sharp}
 \end{align}
 \end{lemma}
 
 \begin{proof}
 For each pattern, the number $X_\tau$ of new copies is either zero or
 the number of copies of the standardized prefix of $\tau$, according as
-$\tau(k)\neq k$ or $\tau(k)=k$.  Pascal's identity shows that the
-uniform target increases by $\binom{M}{k-1}/k!$.  The range
+$\tau(k)\neq k$ or $\tau(k)=k$.  Pascal's identity and centering
+$X_\tau$ at $\binom{M}{k-1}/(k-1)!$ give
+\eqref{eq:odd-recurrence} exactly.  The range
 $0\leq X_\tau\leq\binom{M}{k-1}$ proves
 \eqref{eq:padding-coarse}.  If $\tau(k)=k$, center $X_\tau$ first at
 $\binom{M}{k-1}/(k-1)!$; the remaining deterministic difference is
@@ -1388,38 +1893,117 @@ $N_m^{k-1}\sim2^{k-1}m^{2k-2}$ gives the limit.  Substitution of the
 \section{Conclusion and finite verification}
 
 The construction simultaneously gives the optimal exponent for every
-fixed $k\geq4$, absolute balance through $k=o(N^{1/3})$, and relative
-balance through $k=o(N^{1/4})$.  Exact rectangular profiles reveal shape optimization
-and the unique negative square extremizer, while the perturbation kernel
-separates first-order balance from higher-order boundary geometry.  The sharp
-leading constant for the extremal minimum $\delta_k(N)$ remains open, as
-does the largest growing length for which an explicit every-order family
-can have uniformly vanishing relative profile error.
+fixed $k\geq4$, absolute balance through $k=o(N^{1/3})$, relative
+balance through $k=o(N^{1/4})$, and normalized additive error
+$O_\eta(N^{-1})$ until $(3/\sqrt2+\eta)\sqrt N$ below the top order.
+Exact rectangular profiles reveal shape optimization and the unique
+negative square extremizer.  The critical kernel separates first-order
+balance from higher-order boundary geometry, packet transport controls
+selector replacement, and the alternating one-sheet family exhibits an
+independent parity-cancellation mechanism.  The square subsequence proves
+failure of relative uniformity at $k\asymp N^{1/3}$.  The sharp leading
+constant for the extremal minimum $\delta_k(N)$ remains open, as does the
+gap between the $o(N^{1/4})$ relative range and that $N^{1/3}$ obstruction.
 
 The proof is combinatorial and does not rely on computation.  The
 accompanying standard-library Python package independently implements the
 total orders and full profiles, a scaled-geometric oracle, the exact
 rectangular formula, local leading vectors, perturbation kernels, and the
-finite composition envelopes.  It compares independent formulations on
-square and nonsquare rectangles, checks the exact $k=4$ discrepancy and
-fixed-aspect values, exercises fixed-offset boundaries and first-order
-kernels, and validates prefix balance, Vandermonde identities, collision
-layers, padding, and zero-count patterns.  A one-command clean
-reproduction driver, run from the repository root, records the exact
-audit and builds this manuscript.  None of these checks is used in the
-proof.
+finite composition envelopes.  Consolidation checks additionally cover
+the exact mechanical earthmover identity, pattern-specific packet
+interpolation, the packet swap bound, monotone selector transport, the alternating
+one-sheet defect-one formula, and the exact square-obstruction count.  The
+suite compares independent formulations on square and nonsquare rectangles,
+checks the exact $k=4$ discrepancy and fixed-aspect values, exercises
+fixed-offset boundaries and first-order kernels, and validates prefix
+balance, Vandermonde identities, collision layers, padding, and zero-count
+patterns.  A one-command clean reproduction driver, run from the repository
+root, records the exact audit and builds this manuscript.  None of these
+checks is used in the proof.
 
 \paragraph{Code and data availability.}
 The finite-check package and isolated reproduction driver are supplied
 with the manuscript source.  The driver is invoked from the repository
-root and compares frozen predecessor paths against a recorded baseline
-commit; a standalone copy of the successor directory is not a complete
+root and directly compares every frozen predecessor blob, mode, and path
+against a recorded baseline commit independently of Git index flags; a
+standalone copy of the successor directory is not a complete
 reproduction contract.  No external research data sets were generated or
 analyzed.
 
-\newpage
+\appendix
+
+\section{An independent alternating one-sheet family}\label{app:one-sheet}
+
+The two-sheet core is the canonical every-order construction, but the
+following comparison family records a genuinely different cancellation
+mechanism.  For $p,q\geq1$, assign to each $(i,j)\in[p]\times[q]$ the
+integer ranks
+\begin{align*}
+ X(i,j)&=q(i-1)+
+ \begin{cases}q-j+1,&i\text{ odd},\\ j,&i\text{ even},\end{cases}\\
+ Y(i,j)&=p(j-1)+
+ \begin{cases}p-i+1,&j\text{ odd},\\ i,&j\text{ even}.
+ \end{cases}
+\end{align*}
+Both rank sets are $[pq]$, so sorting by $X$ and reading the $Y$-ranks
+defines a permutation $\operatorname{Ser}_{p,q}\in\Ssym_{pq}$.
+
+\begin{proposition}[alternating one-sheet rectangles]\label{prop:serpentine}
+For every fixed $k\geq2$,
+\[
+ \delta_{\operatorname{Ser}_{p,q},k}
+ =O_k\!\left(p^{k-2}q^k+p^{k-1}q^{k-1}+p^kq^{k-2}\right).
+\]
+Consequently, if $p/q$ stays in a compact subset of $(0,\infty)$ and
+$N=pq\to\infty$, then
+$\delta_{\operatorname{Ser}_{p,q},k}=O_k(N^{k-1})$.
+\end{proposition}
+
+\begin{proof}
+Give a selected $k$-set defect
+$2k-\#\{\text{rows}\}-\#\{\text{columns}\}$.
+Defect-zero selections use distinct rows and columns.  For every choice
+of $k$ rows, $k$ columns, and $\tau\in\Ssym_k$, exactly one matching has
+pattern $\tau$, so this stratum is exactly uniform.
+
+Suppose exactly one row is repeated and no column is repeated.  If the
+repeated row is $i$ and its two entries occupy adjacent positions
+$t,t+1$ in row order, its contribution to a fixed pattern is
+\[
+ \binom{q}{k}\binom{i-1}{t-1}\binom{p-i}{k-1-t}
+ \mathbf1\{(i\text{ even})=(\tau(t)<\tau(t+1))\}.
+\]
+The analogous column formula is obtained by the full transpose
+$p\leftrightarrow q$, $i\leftrightarrow j$, and
+$\tau\mapsto\tau^{-1}$.  Thus, if the repeated column is $j$ and its two
+entries occupy adjacent positions $s,s+1$ in column order, its
+contribution is
+\[
+ \binom{p}{k}\binom{j-1}{s-1}\binom{q-j}{k-1-s}
+ \mathbf1\{(j\text{ even})=(\tau^{-1}(s)<\tau^{-1}(s+1))\}.
+\]
+Splitting the parity indicator into a constant and
+an alternating sign shows that the pattern-dependent part is an
+alternating sum of a polynomial of degree at most $k-2$.  It is therefore
+$O_k(p^{k-2})$ for rows and $O_k(q^{k-2})$ for columns.  Multiplication by
+the free-coordinate choices gives
+$O_k(p^{k-2}q^k+p^kq^{k-2})$.
+
+A defect of at least two forces either two row equalities, two column
+equalities, or one of each.  A union bound over the $O_k(1)$ equality
+patterns gives respectively
+$O_k(p^{k-2}q^k)$, $O_k(p^kq^{k-2})$, and
+$O_k(p^{k-1}q^{k-1})$.  These strata need no cancellation, and the
+claim follows.
+\end{proof}
+
+This family is retained as an independent comparison, not as a second
+candidate for the canonical every-order definition: it has no comparably
+clean arbitrary-order completion, whereas $\Pi_N$ does.
+
 \begin{thebibliography}{99}
 \raggedright
+\footnotesize
 \setlength{\itemsep}{0pt}
 
 \bibitem{BLL}
@@ -1473,6 +2057,12 @@ M.~Kure\v{c}ka,
 \newblock Lower bound on the size of a quasirandom forcing set of permutations,
 \newblock \emph{Combin. Probab. Comput.} 31 (2022), 304--319,
 \newblock \texttt{doi:10.1017/S0963548321000298}.
+
+\bibitem{Villani}
+C.~Villani,
+\newblock \emph{Optimal Transport: Old and New},
+\newblock Grundlehren der mathematischen Wissenschaften 338, Springer, 2009,
+\newblock \texttt{doi:10.1007/978-3-540-71050-9}.
 
 \end{thebibliography}
 

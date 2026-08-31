@@ -1,0 +1,33 @@
+# Repository-local transient files (paper revisions)
+# Final PDFs, source archives, manifests, and research data are intentionally tracked.
+
+# Editor and OS noise
+.DS_Store
+**/.DS_Store
+*~
+*.swp
+*.swo
+
+# Python caches and local test state
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+.coverage
+htmlcov/
+
+# LaTeX build intermediates (not final PDFs or source archives)
+**/*.aux
+**/*.blg
+**/*.fdb_latexmk
+**/*.fls
+**/*.log
+**/*.out
+**/*.synctex.gz
+**/*.toc
+**/*.xdv
+**/*.bcf
+**/*.run.xml
+**/*.lof
+**/*.lot

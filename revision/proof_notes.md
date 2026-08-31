@@ -116,9 +116,75 @@ For fixed `r>=0`, `epsilon in {0,1}`, and `N_m=2m^2+2r+epsilon`, the boundary co
 
 For `k=4`, `(r,epsilon)=(0,0),(0,1),(1,0)` give `5/288`, `1/48`, and `1/24` after normalization by `N^3`.
 
-## 8. Exact computational evidence
+## 8. Consolidated selector, packet, and comparison results
 
-The schema-4 artifact has 26 tests and five independent evidence routes:
+For the mechanical selector `R={ceil(jb/r):1<=j<=r}`, summation by
+parts gives the exact integrated discrepancy
+
+`W(R)=sum_(z=1)^(b-1) |#(R cap [z])-rz/b|=(b-gcd(b,r))/2`.
+
+This is the bridge from the retired midpoint-selector analysis to the
+canonical mechanical selector: it preserves the fixed-offset locations
+while supplying the same sharp `W(R)<=b/2` transport budget.
+
+The packet theorem treats a fixed core `P` and disjoint optional packets
+`Q_u`.  A one-packet occurrence count `g_tau(u)` is Lipschitz in a chosen
+packet metric.  Coupling the signed packet masses gives a linear term
+`K W_1`, while occurrences meeting at least two packets are bounded by
+the second elementary masses `e_2(C)` and `alpha e_2(U)`.  Applied to a
+strip of `h` complete rows over a signed `a by b` core, moving a packet
+between columns crosses exactly `2a|y-y'|` core points, yielding the
+explicit strip theorem in the manuscript.  The one-row mechanical
+completion has `W(R)<=b/2` and `r(b-r)=O(A)` in the near-square regime.
+
+The same bridge transfers the complementary controller envelope.  For a
+complete `u by v` signed rectangle, coupling distinct colour controllers to
+independent ideal tie coins gives endpoint coefficient
+`(u/v+v/u)/3+(u-1)(v-1)/(2uv)`.  At both canonical endpoints this is at most
+`7/6`.  The transport term costs one `(k)_2` because
+`4a W(R)<=2a(b-1)<=2ab<=X`; the interaction term costs one more because
+`4r(b-r)<=b^2<=X`.  The binomial chord costs one, and odd padding costs
+`k`, so `7(k)_3/6+3(k)_2+k+1 <= 7k^3/6`.  Since the endpoint size is at
+most `N+2sqrt(N)`, this proves the complementary all-order estimate recorded
+in the manuscript.  It does not replace the jitter proof or the factorial
+`21/43` estimate; the available finite bounds are minimized pointwise.
+
+The alternating one-sheet comparison is independent of the main
+two-sheet proof.  Defect-zero layers are exactly uniform.  For defect
+one, alternating row/column orientation converts the pattern-dependent
+part into alternating sums of degree-`k-2` polynomials.  Selections with
+coordinate defect at least two contribute only
+`O_k(p^(k-2)q^k+p^kq^(k-2)+p^(k-1)q^(k-1))`, hence fixed-`k`
+`O_k(N^(k-1))` discrepancy at bounded aspect.
+
+## 9. Explicit all-order envelope and obstructions
+
+The factorial ledger can be made completely explicit.  Using weak
+composition counts `B_u(j)=C(u+j-1,j)`, the complete-rectangle endpoint
+ledger, one-row transport term, interaction term, and target chord sum to
+
+`delta_(Pi_N,k) <= 21 k^4 N^(k-1) exp(3k^2/sqrt(N))/(k!)^2`
+
+for even `N`; the exact one-point recurrence yields
+
+`delta_(Pi_N,k) <= 43 k^4 N^(k-1) exp(4k^2/sqrt(N))/(k!)^2`
+
+for every order.  A complementary weak-sequence encoding bounds each
+pattern count by `B_(2b+O(1))(k) B_(a+1+O(1))(k)`.  Together, these show
+normalized additive error `O_eta(N^(-1))` uniformly through
+`k<=N-(3/sqrt(2)+eta)sqrt(N)`.
+
+The square subsequence `N=2t^2` has an exact increasing-pattern count.
+Poisson tilting gives relative ratio `exp(-c^3/6)` at
+`k~cN^(1/3)`, proving construction-specific loss of relative balance.
+For every permutation, support counting gives relative discrepancy at
+least one when `k!>C(N,k)`; its transition is at `k=(e+o(1))sqrt(N)`.
+The interval between the proved `o(N^(1/4))` relative range and the
+`N^(1/3)` square obstruction remains open.
+
+## 10. Exact computational evidence
+
+The schema-4 artifact has 27 tests and five independent evidence routes:
 
 1. direct subset enumeration from exact total orders, including zero-count bins;
 2. an import-independent scaled-geometric oracle for orders 1–100;
@@ -126,7 +192,7 @@ The schema-4 artifact has 26 tests and five independent evidence routes:
 4. the composition/colour-word formula, independent of point-subset enumeration;
 5. local/aspect/fixed-offset vectors, perturbation kernels, and composition envelopes.
 
-The validator reconstructs every raw profile semantically from its pattern labels, not merely its mass/range. Independent literal release fixtures and canonical hashes pin every recorded profile and the complete square/aspect/fixed-offset/kernel/envelope vectors, so coordinated relabelling or sign mutation cannot survive a self-consistent serializer change. Selected labelled coefficients are also pinned independently of the serialized vectors: square-aspect identity `-5/288` and `4213` `1/72`, zero-offset identity `-5/36` and `4213` `1/9`, and the `k=2` exterior kernel values `±32`. It rejects false predicates, missing or relabelled bins, inconsistent discrepancy, mutated semantic vectors, malformed structures, and inflated check ranges. The test contract is exactly 26 unskipped tests.
+The validator reconstructs every raw profile semantically from its pattern labels, not merely its mass/range. Independent literal release fixtures and canonical hashes pin every recorded profile and the complete square/aspect/fixed-offset/kernel/envelope vectors, so coordinated relabelling or sign mutation cannot survive a self-consistent serializer change. Selected labelled coefficients are also pinned independently of the serialized vectors: square-aspect identity `-5/288` and `4213` `1/72`, zero-offset identity `-5/36` and `4213` `1/9`, and the `k=2` exterior kernel values `±32`. It rejects false predicates, missing or relabelled bins, inconsistent discrepancy, mutated semantic vectors, malformed structures, and inflated check ranges. The test contract is exactly 27 unskipped tests.
 
 Additional disposable independent evidence includes:
 
@@ -135,7 +201,14 @@ Additional disposable independent evidence includes:
 - direct/interpolated fixed-offset checks for both parities;
 - exact aspect-envelope and perturbation-kernel scripts.
 
-## 9. Reproduction contract
+The mandatory consolidation checker additionally pins 10,996 exact
+controller-envelope inequalities, the mechanical earthmover identity for all
+`2<=b<=500`, 256 pattern-specific packet-support interpolation inequalities,
+97 adjacent-swap packet cases, 63 selector-transport cases, exact one-sheet
+defect-one formulas, and the square increasing-pattern formula.
+`reproduce.py` requires the exact checker key set and counts.
+
+## 11. Reproduction contract
 
 The authoritative command is:
 
@@ -143,13 +216,15 @@ The authoritative command is:
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B revision/reproduce.py --output-dir /absolute/empty/directory
 ```
 
-The driver uses a byte-copy bootstrap, rejects symbolic-link sources, creates a read-only full-source snapshot, runs the schema-4 audit under an explicit subprocess-environment allowlist, records resolved tool paths and binary hashes, resolves both absolute and relative `.fls` inputs against the recorded TeX working directory, sets deterministic build variables, checks PDF text/metadata/fonts, detects source drift, compares frozen paths against `9e2527b1336b34498854e2ad5d70fe8e8624de0c`, and rejects skipped or expected-failure unit-test reports.
+The driver uses a byte-copy bootstrap, rejects symbolic-link sources, creates a read-only full-source snapshot, runs the schema-4 audit under an explicit subprocess-environment allowlist, records resolved tool paths and binary hashes, resolves both absolute and relative `.fls` inputs against the recorded TeX working directory, sets deterministic build variables, pins visible author names and exact PDF title/author/subject/keywords, detects source drift, directly compares every frozen filesystem blob/mode/path against `9e2527b1336b34498854e2ad5d70fe8e8624de0c` independently of Git index flags, and rejects skipped or expected-failure unit-test reports.
 
-## 10. Claim boundaries
+## 12. Claim boundaries
 
 - The complete rectangular core and its qualitative square quasirandomness are prior work.
 - Cooper’s Sós permutations are already explicit at every order with generic `O_k(N^(k-1) log N)` profile error.
 - Novelty searches are dated and corpus-bounded; they cannot exclude unpublished or unindexed work.
 - The exact paper corrects a printed coefficient under source-matched notation but does not infer authorial intent.
 - The sharp extremal leading constant and optimal growing-length threshold remain open.
-- Author identity, disclosures, venue, license/archive, preprint, and submission authority remain unresolved external gates.
+- Funding/acknowledgments, conflicts/contributions/AI disclosure if required,
+  venue, license/archive, preprint, and submission authority remain unresolved
+  external gates; confirmed author metadata is already pinned in source and PDF.

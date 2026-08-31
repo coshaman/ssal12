@@ -1,12 +1,18 @@
 from __future__ import annotations
 
 import copy
+import os
+import subprocess
+import tempfile
 import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations, permutations
 from math import comb, exp, factorial
 from pathlib import Path
+from unittest import mock
+
+from revision import reproduce as reproduce_driver
 
 from revision.artifact.construction import (
     balanced_partial_columns,
@@ -51,7 +57,9 @@ from revision.artifact.profiles import (
 )
 from revision.reproduce import (
     validate_audit_contract,
+    validate_latex_log,
     validate_latex_recorder_text,
+    validate_pdf_metadata,
     validate_unit_test_output,
 )
 
@@ -534,6 +542,59 @@ class ExactCoreFormulaTests(unittest.TestCase):
 
 
 class AuditContractTests(unittest.TestCase):
+    def test_frozen_integrity_reads_filesystem_bytes_not_index_flags(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            env = os.environ.copy()
+
+            def git(*arguments: str) -> str:
+                result = subprocess.run(
+                    ["git", *arguments],
+                    cwd=repo,
+                    env=env,
+                    check=True,
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                )
+                return result.stdout.strip()
+
+            git("init", "-q")
+            git("config", "user.name", "Reproduction Test")
+            git("config", "user.email", "reproduction@example.invalid")
+            frozen = repo / "frozen"
+            frozen.mkdir()
+            tracked = frozen / "value.txt"
+            tracked.write_text("baseline\n", encoding="utf-8")
+            git("add", "frozen/value.txt")
+            git("commit", "-qm", "baseline")
+            baseline = git("rev-parse", "HEAD")
+
+            with (
+                mock.patch.object(reproduce_driver, "BASELINE_HEAD", baseline),
+                mock.patch.object(reproduce_driver, "FROZEN_PATHS", ("frozen",)),
+            ):
+                self.assertIn(
+                    "directly matches",
+                    reproduce_driver.check_frozen_integrity(repo, env),
+                )
+
+                git("update-index", "--skip-worktree", "frozen/value.txt")
+                tracked.write_text("tampered\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "content mismatch"):
+                    reproduce_driver.check_frozen_integrity(repo, env)
+
+                git("update-index", "--no-skip-worktree", "frozen/value.txt")
+                tracked.write_text("baseline\n", encoding="utf-8")
+                (frozen / "extra.txt").write_text("extra\n", encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, "extra="):
+                    reproduce_driver.check_frozen_integrity(repo, env)
+
+                (frozen / "extra.txt").unlink()
+                tracked.unlink()
+                with self.assertRaisesRegex(RuntimeError, "missing="):
+                    reproduce_driver.check_frozen_integrity(repo, env)
+
     def test_false_scientific_predicate_and_missing_case_are_release_blocking(self):
         result = run_audit()
         validate_result(result)
@@ -694,13 +755,41 @@ class AuditContractTests(unittest.TestCase):
                 f"PWD {snapshot}\nINPUT ../outside.tex\n", snapshot, output
             )
 
-        validate_unit_test_output("test_one ... ok\n\nRan 26 tests in 0.001s\n\nOK\n")
+        validate_latex_log("This is a clean LaTeX log.\n")
+        for warning in (
+            "LaTeX Warning: synthetic failure",
+            "LaTeX Font Warning: synthetic failure",
+            "Package hyperref Warning: synthetic failure",
+            "Class article Warning: synthetic failure",
+            "pdfTeX warning (dest): synthetic failure",
+            "Overfull \\hbox (1.0pt too wide)",
+            "Underfull \\vbox (badness 10000)",
+            "LaTeX Warning: There were undefined references.",
+        ):
+            with self.subTest(warning=warning):
+                with self.assertRaisesRegex(RuntimeError, "blocking warnings"):
+                    validate_latex_log(warning)
+
+        valid_metadata = "\n".join(
+            f"{key}: {value}"
+            for key, value in reproduce_driver.EXPECTED_PDF_METADATA.items()
+        )
+        validate_pdf_metadata(valid_metadata)
+        with self.assertRaisesRegex(RuntimeError, "PDF metadata mismatch"):
+            validate_pdf_metadata(
+                valid_metadata.replace(
+                    reproduce_driver.EXPECTED_PDF_METADATA["Author"],
+                    "BROKEN METADATA MUTANT",
+                )
+            )
+
+        validate_unit_test_output("test_one ... ok\n\nRan 27 tests in 0.001s\n\nOK\n")
         with self.assertRaises(RuntimeError):
             validate_unit_test_output(
-                "test_one ... skipped\n\nRan 26 tests in 0.000s\n\nOK (skipped=26)\n"
+                "test_one ... skipped\n\nRan 27 tests in 0.000s\n\nOK (skipped=27)\n"
             )
         with self.assertRaises(RuntimeError):
-            validate_unit_test_output("test_one ... ok\n\nRan 26 tests in 0.001s\n\nFAILED\n")
+            validate_unit_test_output("test_one ... ok\n\nRan 27 tests in 0.001s\n\nFAILED\n")
 
 
 class IndependentProfileTests(unittest.TestCase):
