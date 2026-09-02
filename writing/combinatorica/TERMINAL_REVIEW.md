@@ -98,8 +98,11 @@ enumeration with the exact square-profile formula through grid side seven.
 
 ## Remaining external gate
 
-The package is technically ready.  Its author block follows the confirmed
-canonical metadata, but final manuscript approval, funding, acknowledgments,
-conflicts, originality/non-simultaneous-submission status, approval of the BLL
-comparison, and external submission authority remain human author
-responsibilities; see `AUTHOR_CONFIRMATION_REQUIRED.md`.
+All author-side facts needed in the manuscript are now confirmed: the displayed
+author block, current-manuscript approval, originality and non-simultaneous
+submission, the BLL comparison, no funding, no acknowledgments, and no
+financial or non-financial conflicts. The declarations are printed in the
+manuscript and recorded in `AUTHOR_CONFIRMATION_REQUIRED.md`.
+
+External submission was expressly **not authorized yet**. Do not upload, publish,
+accept a license, or contact third parties until that authority is given.

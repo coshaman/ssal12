@@ -11,7 +11,9 @@ The manuscript distinguishes the complete-rectangle core originating in the cite
 
 The manuscript is self-contained and uses no datasets or computational result as a premise.
 
-Before use, the authors must add their confirmed originality/no-simultaneous-submission statement and any other declaration requested by the editorial system.
+The work is original, is not under consideration elsewhere, and is approved by
+all four authors. It received no funding; the authors have no acknowledgments
+to report and declare no financial or non-financial conflicts of interest.
 
 Sincerely,
 

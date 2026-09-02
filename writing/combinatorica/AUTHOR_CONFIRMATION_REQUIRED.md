@@ -1,35 +1,26 @@
-# Author confirmation required before submission
+# Author confirmations and remaining submission authority
 
-The package is technically buildable. Its author order, equal-contribution
-relationships, corresponding author, confirmed affiliations, e-mails, and the
-two confirmed ORCIDs follow the authors' canonical metadata record. That
-private provenance record is intentionally not distributed with the submission
-package.
+The technical package is complete. The following facts were confirmed in the
+project session on 2026-09-02 KST; no placeholder attestation is used.
 
-No unknown declaration is guessed. Before external submission, an authorized
-author must complete the short confirmation block below.
+## Confirmed for the current manuscript
 
-## Required submission confirmation
+- All four authors approve the current manuscript.
+- The displayed author block, affiliations, e-mails, equal-contribution pairs,
+  and Jihoon Kim's corresponding-author designation are approved exactly as
+  printed.
+- The explicit Beniamini--Lavee--Linial comparison is approved: the same
+  construction and centered statistic have leading coefficient `5/36` in grid
+  side (`5/288` in permutation size), in place of the `2/9` printed in their
+  Theorem 8.
+- The work is original and is not under consideration elsewhere.
+- Funding: **No funding.**
+- Acknowledgments: **None.**
+- Competing interests: **The authors declare no financial or non-financial
+  conflicts of interest.**
 
-Copy, complete, and date this block in the submission record:
-
-```text
-Current manuscript approved by all four authors: YES / NO
-Displayed author block approved: YES / NO
-BLL coefficient comparison (5/36 in place of printed 2/9) approved: YES / NO
-Original work and not under consideration elsewhere: YES / NO
-Funding statement: [exact text, or "No funding"]
-Acknowledgments: [exact text, or "None"]
-Financial/non-financial conflicts: [exact text, or "None"]
-Authorized corresponding author: Jihoon Kim / [correction]
-External submission authorized: YES / NO
-Confirmed by: [name]
-Date: [YYYY-MM-DD]
-```
-
-A `NO` or correction must be resolved in the manuscript or portal before
-submission. Repository preparation itself grants no authority to upload,
-publish, accept a license, or speak for another author.
+These funding, acknowledgment, and competing-interest declarations are printed
+in the manuscript.
 
 ## Confirmed metadata to transfer to EditFlow
 
@@ -45,15 +36,23 @@ publish, accept a license, or speak for another author.
 The displayed ordering is Seonghyeon Bak and Jihoon Kim as equal first authors,
 followed by Geonwoo Kim and Woojun Jeong as an equal second tier.
 
+## Deliberately not authorized
+
+**Do not submit or upload the manuscript yet.** External submission authority
+was expressly withheld for now. Repository preparation and manuscript approval
+do not authorize an upload, public release, license acceptance, or communication
+on another author's behalf.
+
 ## Optional or portal-dependent items
+
+Resolve these only if the EditFlow form or editor requests them:
 
 - Jihoon Kim's and Woojun Jeong's ORCIDs, if they have authenticated identifiers;
 - a department, campus, or postal address for Woojun Jeong, if required;
-- CRediT contribution statements, if requested;
-- AI/tool-use disclosure, if requested by the journal or editor;
+- CRediT contribution statements;
+- AI/tool-use disclosure;
 - preprint, source-code, and artifact-release choices;
-- whether to send the repository-side `BLL_AUTHOR_CONTACT_DRAFT.md` before
-  submission;
+- whether to send the repository-side `BLL_AUTHOR_CONTACT_DRAFT.md`;
 - copyright or license acceptance.
 
 ORCIDs are not printed in the manuscript because the journal instructions do

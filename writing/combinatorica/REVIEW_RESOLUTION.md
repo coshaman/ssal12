@@ -40,4 +40,9 @@ The submission source archive recompiles independently. The released PDF has 26 
 
 ## External gate
 
-The author block follows confirmed canonical metadata. Final approval remains necessary for the BLL comparison and current manuscript, funding, acknowledgments, conflicts, originality/non-simultaneous-submission status, and external submission authority. See `AUTHOR_CONFIRMATION_REQUIRED.md`. No upload or public release is authorized by this record.
+The author block, current manuscript, originality/non-simultaneous-submission
+status, BLL coefficient comparison, no-funding/no-acknowledgment statements,
+and conflict declaration are confirmed. External submission remains expressly
+unauthorized; no upload, third-party communication, public release, or license
+acceptance may occur until separate authority is given. See
+`AUTHOR_CONFIRMATION_REQUIRED.md`.
