@@ -3,7 +3,7 @@
 This directory is the sole active computational validation package for
 `writing/combinatorica/main.tex` and `sharp_four.tex`.
 
-The tests exercise only claims retained by the current 26-page submission:
+The tests exercise only claims retained by the current 29-page submission:
 
 - the all-size near-square construction and independent geometric realization;
 - balanced partial-row prefix counts and the clean boundary formula;

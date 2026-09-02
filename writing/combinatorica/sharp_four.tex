@@ -142,6 +142,23 @@ condition depends on the coordinate blocks, not on the admissible colour
 word, so the complete colour sum $w_\tau(\alpha,\beta)$ remains intact.
 This is the point at which summing the colours is essential.
 
+For reference, the complete degree-and-centering audit of the partial-row
+terms is
+\[
+\begin{array}{c|c|c}
+ (p,q)&\text{coordinate defect}&
+ \text{centred contribution after division by }N^{k-1}\\ \hline
+ (k,k)&\text{none}&
+ \dfrac{2}{(k-1)!}q_{k,\tau(k)}(b,R)+o(1)\\[3pt]
+ (k-1,k)&\text{one }X\text{-pair}&o(1)\\
+ (k,k-1)&\text{one }Y\text{-pair}&o(1)\\
+ p+q\le2k-2&\text{at least two}&o(1)
+\end{array}
+\]
+The next three paragraphs prove the four rows of this table.  In particular,
+the two defect-one rows vanish only after density replacement and the full
+admissible-colour sum; they are not being discarded termwise.
+
 The summand \eqref{eq:partial-composition} is
 $O_k(a^{p-1}b^q)$.  Hence all terms with $p+q\le2k-2$ are
 $O_k(b^{2k-3})=o(N^{k-1})$.  If $p=q=k$, then
@@ -213,14 +230,32 @@ $|Q|=\alpha_p\in\{1,2\}$, independently of $\tau$.  After
 \eqref{eq:density-replacement}, its main term is
 $(r/b)^{\alpha_p}$ times the corresponding complete-row class with the
 largest abscissa fixed at $a+1$.  For each fixed original
-$x$-multiset and set of distinct ordinates, this complete colour sum is
-pattern-uniform by the first part of Lemma~\ref{lem:core-uniform}.
+$x$-multiset and set of distinct ordinates, the first part of
+Lemma~\ref{lem:core-uniform} makes this vector pattern-uniform after summing
+all admissible colour words.  Equation~\eqref{eq:partial-composition} retains
+exactly that complete colour sum; no uniformity for an individual sign word is
+asserted.  The scalar $(r/b)^{\alpha_p}$ depends only on the composition.
 If $(p,q)=(k,k-1)$, then $\alpha=1^k$ and $|Q|=1$; the main term is
 $r/b$ times the corresponding class with distinct abscissae and one
 repeated ordinate, which is pattern-uniform by the symmetric part of
 that lemma.  Crucially, uniformity is invoked only after the full
 admissible colour sum in \eqref{eq:partial-composition}, never for a fixed
 sign word.
+
+Equivalently, let $U_{\alpha,\beta}(\tau)$ denote the complete-row profile
+entry with the same prescribed equality blocks and with the largest
+abscissa fixed.  In either defect-one type, Lemma~\ref{lem:core-uniform}
+gives
+\[
+ U_{\alpha,\beta}(\tau)=u_{\alpha,\beta}
+ \qquad(\tau\in\Ssym_k)
+\]
+for a number depending on the two compositions but not on the pattern.
+After \eqref{eq:density-replacement}, the partial-row main term is exactly
+$\gamma_{\alpha,\beta}U_{\alpha,\beta}(\tau)$, where
+$\gamma_{\alpha,\beta}=(r/b)^{\alpha_p}$ in the first type and $r/b$ in
+the second.  This displayed factorization makes its centred part identically
+zero; only the replacement error can contribute to discrepancy.
 
 For either type the replacement error in one composition is
 \[
@@ -328,10 +363,46 @@ finite quadrature term that the lemma sends to zero:
 The equidistribution argument above, rather than these finite values, proves
 the limit.
 
+We first isolate the only Diophantine input.  For $u\in\mathbb R$, write
+$\{u\}=u-\lfloor u\rfloor$ and
+$\|u\|=\min_{m\in\mathbb Z}|u-m|$; on $\mathbb R/\mathbb Z$ put
+\[
+ d_{\mathbb R/\mathbb Z}(u,v)=\min_{m\in\mathbb Z}|u-v-m|.
+\]
+
+\begin{lemma}[bounded-type rotation window]\label{lem:rotation-window}
+Let $\xi\in(0,1)$ be irrational with continued-fraction partial quotients
+bounded by $A$.  There is a constant $C_A$ such that, for every real $x$ and
+every sufficiently large integer $L$, the circular set
+\[
+ \bigl\{\{x-j\xi\}:0\le j\le L\bigr\}
+\]
+is $C_A/L$-dense in $\mathbb R/\mathbb Z$.
+\end{lemma}
+
+\begin{proof}
+Write $p_j/q_j$ for the convergents of $\xi$, with partial quotients
+$a_j\le A$, and choose $n$ with $q_n\le L<q_{n+1}$.  The recurrence
+$q_{n+1}=a_{n+1}q_n+q_{n-1}$ gives
+$q_n>L/(A+1)$.  Order the indices modulo $q_n$ by repeated addition of
+$q_{n-1}$.  The determinant identity
+$p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}$ gives the cyclic order of the corresponding
+points.  Its adjacent gaps have length at most
+$\|q_{n-1}\xi\|+\|q_n\xi\|$.  The standard convergent-error bounds therefore
+give
+\[
+ \|q_{n-1}\xi\|+\|q_n\xi\|<\frac2{q_n}
+ <\frac{2(A+1)}L.
+\]
+Translation by $x$ does not change the gaps, and the full block
+$0\le j\le L$ contains these $q_n$ points.  Thus one may take
+$C_A=2(A+1)$.
+\end{proof}
+
 We now specify the aspect at every cell count.  Given an integer
 $E\ge50$, let $B$ be the nearest integer to $\sqrt{E/\alpha}$ and let
 $L=\lfloor B^{1/3}\rfloor$.  Among $b=B,B+1,\ldots,B+L$, choose the
-smallest minimizer of
+smallest $b$ attaining the minimum of
 \[
  \left|\frac{E-b\lfloor E/b\rfloor}{b}-\alpha\right|.
 \]
@@ -341,58 +412,46 @@ Set $a=\lfloor E/b\rfloor$ and $r=E-ab$.  This deterministic search gives
  \qquad
  \frac rb=\alpha+O(B^{-1/3}).
 \end{equation}
-Since $B\asymp\sqrt E$, the complete
-rectangle already has $a/b\approx\alpha$.  Moving $b$ through a window of
-length $L$ makes the fractional parts of $E/b$ follow, up to the Taylor error
-$O(L^2/B)$, a rotation with step $\alpha$; but that fractional part is exactly
-$r/b$.  Bounded partial quotients ensure that this orbit has no gap larger
-than $O(1/L)$, so one candidate simultaneously keeps the rectangle near the
-optimal aspect and places the partial-row density near the same value.
-Indeed, uniformly for $0\le j\le L$,
-\[
- \frac{E}{B+j}=\frac EB-\alpha j+O(L^2/B).
-\]
-To make both errors explicit, nearest-integer choice gives
-$E/B^2=\alpha+O(B^{-1})$.  Taylor's formula then yields, uniformly for
-$0\le j\le L$,
+Here is a complete proof, including the passage from a circular rotation to
+the ordinary remainder $r/b$.  Nearest-integer choice gives
+$E/B^2=\alpha+O(B^{-1})$.  Uniformly for $0\le j\le L$, Taylor's formula gives
 \[
  \frac{E}{B+j}
  =\frac EB-\frac{E}{B^2}j+O\!\left(\frac{j^2}{B}\right)
  =\frac EB-\alpha j+O\!\left(\frac{L^2}{B}\right).
 \]
-The continued fraction of the quadratic irrational $\alpha$ has bounded
-partial quotients, say $a_n\le A$.  Choose convergent denominators
-$q_n\le L<q_{n+1}$.  Since
-$q_{n+1}=a_{n+1}q_n+q_{n-1}\le(A+1)q_n$, we have
-$q_n\ge L/(A+1)$.  The standard convergent partition of the first $q_n$
-orbit points has gaps at most
-$\|q_{n-1}\alpha\|+\|q_n\alpha\|<2/q_n$; this is the usual elementary
-rotation-gap consequence of the two adjacent convergents.  Any $L$
-consecutive orbit points contain a translated block of $q_n$ such points,
-so their maximum gap is at most $2(A+1)/L$.  This rotation-gap bound is the
-only Diophantine input.  More explicitly, translation does not change these
-gaps, and
-perturbing each orbit point by at most
-$\varepsilon=O(L^2/B)$ enlarges every circular gap by at most $2\varepsilon$.
-The target point $\alpha$ therefore lies within
-$2/q_n+2\varepsilon=O(L^{-1}+L^2/B)$ of one perturbed point.  Hence some
-$j\le L$ has
+The number $\alpha=3-\sqrt5$ is a quadratic irrational, so its continued-fraction
+partial quotients are bounded.  Apply Lemma~\ref{lem:rotation-window} with
+$\xi=\alpha$ and $x=E/B$.  There is a witness $0\le j_0\le L$ for which
 \[
- \left|\left\{\frac{E}{B+j}\right\}-\alpha\right|
+ d_{\mathbb R/\mathbb Z}\!\left(
+ \left\{\frac{E}{B+j_0}\right\},\alpha\right)
  =O\!\left(L^{-1}+L^2/B\right)=O(B^{-1/3});
 \]
-for large $B$ the circular and ordinary distances agree because
-$\alpha\in(0,1)$.  Since the fractional part is $r/b$, the minimizer has the
-second estimate in \eqref{eq:dimension-search}.  Finally,
+here the Taylor estimate transfers the lemma's bound from
+$\{E/B-\alpha j_0\}$ to the displayed fractional part.  Put
+\[
+ b_0=B+j_0,\qquad a_0=\lfloor E/b_0\rfloor,
+ \qquad r_0=E-a_0b_0.
+\]
+Because $\alpha$ is fixed in the interior of $(0,1)$ and the error tends to
+zero, the circular bound is the ordinary estimate
+$|r_0/b_0-\alpha|=O(B^{-1/3})$.  By the defining minimality of the selected
+$b$, one has
+\[
+ \left|\frac rb-\alpha\right|
+ \le \left|\frac{r_0}{b_0}-\alpha\right|=O(B^{-1/3}),
+\]
+which proves the second estimate in \eqref{eq:dimension-search}.  Finally put
+$j_*=b-B$, so $0\le j_*\le L$.  Then
 \[
  \frac ab=\frac{E-r}{b^2}
- =\frac{E}{B^2}\left(1+\frac jB\right)^{-2}-\frac r{b^2}
+ =\frac{E}{B^2}\left(1+\frac{j_*}{B}\right)^{-2}-\frac r{b^2}
  =\alpha+O(L/B)+O(B^{-1}),
 \]
-which is the first estimate $O(B^{-2/3})$.  This proves
-\eqref{eq:dimension-search} with constants independent of $E$.
-In particular, since $r/b\to\alpha\in(0,1)$, the selected candidate has
-$0<r<b$ for all sufficiently large $E$.
+which is the first estimate $O(B^{-2/3})$.  The constants are independent of
+$E$.  In particular, since the selected remainder satisfies
+$r/b\to\alpha\in(0,1)$, one has $0<r<b$ for all sufficiently large $E$.
 
 For $1\le N<100$, set $\Sigma_N=\Pi_N$.  For $N=2E\ge100$ with
 $0<r<b$, define $\Sigma_N$ from the signed cell set
@@ -465,27 +524,32 @@ The unpaired point contributes
  {6(t-1)!(4-t)!}-\frac1{144},
  \qquad v=\frac14.
 \]
-To see the latter formula, choose $t-1$ old points below $p_*$ and $4-t$
-above it in $Y$-order.  The numbers of available old points are
-$vN+o(N)$ and $(1-v)N+o(N)$, respectively.  Except for
-$O(b^5)=o(N^3)$ triples with a coordinate collision or another boundary
-point, fix the three distinct core abscissae and ordinates.  Membership in the
-intervals below and above $p_*$ depends only on the chosen ordinates, not on
-sheet signs.  The defect-zero case of Lemma~\ref{lem:core-uniform} is therefore
-still applicable after this restriction: summing over the coordinate
-bijections and sheet signs gives, within each fixed final-rank class
-$t=\tau(4)$, each of the six relative patterns on the three old points the
-same count.  Thus each occurs with leading proportion $1/6$, and the number of
-copies of a fixed pattern that use $p_*$ is
+To see the latter formula, put $N_0=N-1=2E$ for the old signed-grid
+size, put $\ell=\lfloor b/4+1/3\rfloor$, and let $P_\tau$ count copies of
+$\tau$ in $\Sigma_N$ that use $p_*$.  Copies containing another partial-row
+point, or a coordinate collision among the three old points, number
+$O(b^5)=o(N_0^3)$.  Every remaining copy uses three complete-core points
+with distinct original coordinates.  Fix their three abscissae, choose
+$t-1$ distinct ordinates from $[\ell]$ and $4-t$ from
+$\{\ell+1,\ldots,b\}$, and list both coordinate sets increasingly.  Deleting
+the last position and value $t$ from $\tau$ specifies exactly one of the six
+bijections between these sets, and all $2^3$ sheet-colour choices induce the
+same old pattern because there are no ties.  Thus the complete-core leading
+count is exact:
 \[
- \frac16\binom{vN+o(N)}{t-1}
-          \binom{(1-v)N+o(N)}{4-t}
- =\frac{v^{t-1}(1-v)^{4-t}}
-       {6(t-1)!(4-t)!}N^3+o(N^3).
+ P_\tau
+ =2^3\binom a3\binom\ell{t-1}\binom{b-\ell}{4-t}+O(b^5).
 \]
-Subtracting the increase $N^3/144+o(N^3)$ in the uniform target gives the
-stated correction.  Terms using $p_*$ together with another boundary point
-are included in the same $O(b^5)=o(N^3)$ error.
+Since $N_0\sim N\sim2ab$ and $\ell/b\to v=1/4$, this gives
+\[
+ \frac{P_\tau}{N^3}
+ \longrightarrow
+ \frac{v^{t-1}(1-v)^{4-t}}
+      {6(t-1)!(4-t)!}.
+\]
+The uniform target changes by exactly
+$\binom{N}{4}/24-\binom{N_0}{4}/24=\binom{N_0}{3}/24
+=N^3/144+o(N^3)$, giving the stated centred correction.
 Substitution into the eight explicit classes following
 \eqref{eq:k4-aspect} gives
 \[
@@ -534,6 +598,8 @@ absolute value is the $1243$ entry and
  D_*-\left(\frac5{256}-\frac{\sqrt5}{384}\right)
  =\frac{9\sqrt5-20}{1152}>0.
 \]
-Thus the odd subsequence lies strictly
+Because $\Ssym_4$ is finite, the preceding $o(1)$ errors are uniform in
+$\tau$; hence the normalized odd-order discrepancy converges to $D_*$.  Thus
+the odd subsequence lies strictly
 below $C_*$ and the even subsequence determines the limsup.
 \end{proof}

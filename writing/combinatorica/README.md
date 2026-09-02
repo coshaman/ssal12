@@ -45,6 +45,6 @@ The resulting PDF is `main.pdf`. A successful build must have 30 or fewer pages 
 ./package.sh
 ```
 
-This creates `release/manuscript.pdf`, `release/submission-source.zip`, and `release/CHECKSUMS.sha256`, then recompiles the ZIP after fresh extraction under `/home/jihoon/tmp/tasks/clean-paper-packages/`.
+This creates `release/manuscript.pdf`, `release/submission-source.zip`, and `release/CHECKSUMS.sha256`, then recompiles the ZIP after fresh extraction in a disposable directory under `/home/jihoon/tmp/tasks/`.
 
 No upload, submission, license acceptance, or public release is authorized by these scripts.

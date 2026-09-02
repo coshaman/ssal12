@@ -6,7 +6,7 @@ This is a claim-level disposition record, not a substitute for the manuscript pr
 
 ## Current scope
 
-The active submission is a focused 26-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
+The active submission is a focused 29-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
 
 The superseded factorial, packet-transport, perturbation, square-obstruction, fixed-offset, and near-top programs remain outside the active paper. No abstract, theorem, conclusion, or availability statement depends on them.
 
@@ -23,7 +23,22 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
 
 5. **The cancellation mechanism is visible before the dense proofs.** A native LaTeX schematic shows the two signed sheets, the partial row, and the hierarchy from collision-free configurations through isolated equality pairs to interacting wedges. A nearby worked explanation gives the `2^k`, `2^(k-1)`, and interacting-collision cases. The figure has source-level alt text and no external-file dependency.
 
-6. **Compressed finite arguments were made auditable.** The six strings defining `A_m` are shown to partition `[6m-1]`, and the peak sets of `A_m` and its inverse are justified from block monotonicity and junction inequalities. The manuscript contains the complete defect-two orientation table, six square profile classes, and eight four-pattern limiting values. The two-indicator Abel step now names the exact support and bounds its endpoint and variation terms separately. The deterministic irrational-aspect search spells out `q_n >= L/(A+1)` and the resulting `2(A+1)/L` orbit-gap bound. None of these arguments is replaced by a computational assertion.
+6. **Compressed finite arguments were made auditable.** The six strings defining `A_m` are shown to partition `[6m-1]`; their monotonicity, joins, inverse peak positions, and complete four-interval `H_iV_i` ledger are displayed. The mixed defect-two argument now identifies the unique forced colour for each axis equality and gives the complete agree/conflict count, including the repeated-cell case. The manuscript contains six exact square-profile classes and all sixteen distinct odd four-pattern limiting values. The two-indicator Abel step names the exact support and bounds its endpoint and variation terms separately. The deterministic irrational-aspect search spells out `q_n >= L/(A+1)` and the resulting `2(A+1)/L` orbit-gap bound. None of these arguments is replaced by a computational assertion.
+
+7. **The boundary cardinality and the coefficient normalization are explicit.** The manuscript no longer incorrectly describes the clean one-partial-point class as `O_k(E^(k-1))`; it records its possible `Theta_k(E^(k-1/2))` size and distinguishes that size from its `O_k(E^(k-1))` centred profile after mechanical-rank cancellation. Coordinate collisions, repeated cells with opposite colours, and forbidden repeated labelled points are separated. The bad-class and reserved-padding normalization is displayed as `(2J_k+3(k-1)+1)/k^2 = 2-3/k+2/k^2`. For the BLL comparison, direct composition ledgers for `1234` and `4213` and an independent local-statistic derivation expose the unscaled `m^6` coefficient before conversion to `N=2m^2`.
+
+8. **The final referee audit is now visible at the exact points of use.** The four-point aspect calculation maps all 24 patterns into its eight Laurent classes rather than listing only the eight values. Proposition 8.2 now begins its asymptotic reduction with a four-row degree-and-centering table covering the clean, two defect-one, and lower-order composition strata. The accompanying warning states that the defect-one rows vanish only after density replacement and the full admissible-colour sum, not termwise.
+
+9. **The previous all-size benchmark is now traceable at theorem level.** The
+   introduction identifies Cooper's quantitative discrepancy-to-pattern step as
+   Theorem 4.1 and the proof of Proposition 4.4, defines the exact interval
+   discrepancy normalization, and states all quantifiers and the `k`-only
+   dependence of the comparison constant. It fixes
+   `alpha=(sqrt(5)-1)/2`, defines the associated all-size S\'os family by
+   ranking fractional parts, and cites Theorem 3.24 of the arithmetic paper for
+   `D(sigma_N)=O_alpha(log N)`. The resulting
+   `O_(k,alpha)(N^(k-1) log N)` benchmark is therefore independently
+   reconstructible from the cited literature without hidden uniformity claims.
 
 ## Verification boundary
 
@@ -36,7 +51,7 @@ The packaged `BLL_COEFFICIENT_AUDIT.txt` is reproduced identically from the live
 tree and a fresh source-ZIP extraction; direct enumeration agrees with the
 exact profile formula for grid sides two through seven.
 
-The submission source archive recompiles independently. The released PDF has 26 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The source ZIP, validation ZIP, recorded results, and release checksums are regenerated from the current files and are byte-identical on repeated runs from unchanged source.
+The submission source archive recompiles independently. The released PDF has 29 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
 
 ## External gate
 

@@ -7,7 +7,7 @@ Canonical source: `main.tex` with `sharp_four.tex`.
 ## Current submission facts
 
 - Title: **Near-Balanced Permutations at Every Size**.
-- Final PDF: 26 US-letter pages, 11-point text, one-inch margins.
+- Final PDF: 29 US-letter pages, 11-point text, one-inch margins.
 - Submission source ZIP contains exactly `main.tex`, `sharp_four.tex`, and
   `SOURCE_README.txt` and compiles independently.
 - The validation source ZIP uses only the Python standard library; a fresh
@@ -85,7 +85,7 @@ record.  They were repaired as follows.
 - Build and package scripts derive a unique temporary directory from
   `SSAL12_TMP_ROOT`, `TMPDIR`, or `$HOME/tmp/tasks`; no host-absolute path is
   embedded in either release.
-- This record now reports 26 pages and 27 tests.
+- This record now reports 29 pages and 27 tests.
 - The previously untracked consolidation is recorded in version control rather
   than depending on the working tree.
 
@@ -95,6 +95,97 @@ nontrivial incomplete row, while the asymptotic density replacement is proved
 in the manuscript by two explicit Abel-summation steps and bounded prefix
 discrepancy.  The separate coefficient audit compares complete direct
 enumeration with the exact square-profile formula through grid side seven.
+
+## Final manuscript-only acceptance hardening
+
+A fresh referee-style read found one true expositional error and several
+compressed proof transitions.  The active 29-page source now:
+
+- gives the exact cardinality
+  `2^k r (k-1)! binom(a,k-1) binom(b-1,k-1)` of the clean partial-row
+  class and distinguishes its possible `Theta_k(E^(k-1/2))` size from its
+  `O_k(E^(k-1))` centred profile;
+- separates repeated labelled points, repeated cells, and one-axis
+  collisions, and treats the repeated-cell mixed defect-two case before the
+  independent forced-colour argument;
+- displays the complete `A_m` interval ledger and the endpoint behavior under
+  the appended block;
+- makes boundary-leading colour aggregation explicit, retaining the full
+  admissible-colour sum before invoking uniformity;
+- replaces the odd inserted-point heuristic by the exact complete-core count
+  `2^3 binom(a,3) binom(ell,t-1) binom(b-ell,4-t) + O(b^5)` and states the
+  finite-pattern uniformity needed to pass the maximum through the limit; and
+- supplies direct composition ledgers and a local-statistic audit for the two
+  extremal four-patterns before converting the BLL coefficient from grid side
+  to permutation size;
+- maps every one of the 24 four-patterns into the eight aspect classes used in
+  the extremal comparison; and
+- places a complete four-row degree-and-centering audit at the start of the
+  boundary-leading reduction, explicitly separating clean, defect-one, and
+  lower-order composition strata.
+
+The rebuilt article remains within the 30-page venue limit.  All 27 tests, the
+formula-free BLL audit, fresh source-archive compilation, release checksums, and
+visual inspection of the modified pages pass.
+
+## Final closure review
+
+A final paper-only Combinatorica closure review returned
+`strong_accept/no_revision`.  It confirmed that Remark 7.5 now identifies the
+common construction and statistic, performs both grid-side and permutation-size
+normalizations, states that the correction changes the displayed constant but
+not the `O(N^3)` order, and supplies finite cross-checks.  It also confirmed that
+the complete 24-pattern aspect table is present and that the 29-page manuscript
+satisfies the official 30-page limit.  No mandatory revision remained.
+
+## Additional paper-only auditability hardening
+
+A later hostile read did not produce a counterexample but identified two places
+where a referee still had to reconstruct a short bijection.  The active source
+now removes that burden.  Lemma 4.2 enumerates the four colour pairs on an
+$x$-edge, proves the two-to-one realization count for either resolution, invokes
+the symmetric $y$-edge statement, and explains explicitly why the matching and
+repeated-cell hypotheses make all edge constraints independent.  It further
+separates one fixed joint resolution from the full colour set: each resolution
+has $2^{k-m}$ realizing words, the $2^m$ resolution classes partition all $2^k$
+words, and multiplication of its jitter probability $2^{-m}$ by the
+normalization $2^k$ gives the same mass.  In Proposition 8.2, the
+defect-one density-replaced term is now factored as a scalar
+$\gamma_{\alpha,\beta}$ times a complete-row profile
+$U_{\alpha,\beta}(\tau)$; Lemma 4.1 makes the latter independent of $\tau$, so
+its centred contribution vanishes transparently.  The article remains 29 pages,
+and clean and fresh-archive builds retain embedded fonts, US-letter format, and
+no unresolved references, duplicate labels, or overfull boxes.  A hostile
+closure reread of the corrected normalization returned
+`strong_accept/no_revision`, explicitly confirming that the $2^m$ classes
+partition all $2^k$ words and that no multiplicity or normalization ambiguity
+remains.
+
+## Post-closure literature auditability
+
+A skeptical delta referee asked that the previous all-size benchmark expose all
+quantifiers, normalizations, and implicit-constant dependencies rather than
+leaving them inside the cited proofs.  The introduction now states Cooper's
+uniform comparison for every $k$, $N$, and $\pi\in\mathfrak S_N$, defines the
+unnormalized interval discrepancy $D(\pi)$, fixes
+$\alpha=(\sqrt5-1)/2$, defines the all-size S\'os family by ranking fractional
+parts, and writes the resulting constant dependence as $O_{k,\alpha}$.
+
+A fresh isolated zero-tolerance review of that final text returned
+`strong_accept/no_revision` with confidence `0.93` and no mandatory findings.
+It specifically confirmed the discrepancy normalization, quantifier and
+constant uniformity, tie-free S\'os definition, and the logical use of Cooper's
+cited results.  The final page-2 layout remains clean and the article remains
+29 pages.
+
+A delayed wording review then asked that the comparison distinguish an explicit
+family from an explicit constant and avoid suggesting that Cooper's logarithm
+is intrinsic.  The final primary-contribution paragraph now states the exact
+domain $N\ge k\ge4$, repeats the finite-size inequality for $(\Pi_N)$, scopes
+both asymptotics to fixed $k$ and fixed $\alpha$, and says only that the new
+family improves Cooper's corresponding upper bound by a logarithmic factor.
+A fresh zero-tolerance review of this final wording returned
+`strong_accept/no_revision` with confidence `0.96` and no mandatory findings.
 
 ## Remaining external gate
 

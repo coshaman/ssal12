@@ -69,9 +69,10 @@ partial row.  A coupling shows that collision-free configurations and
 isolated same-axis collision pairs are pattern-uniform, leaving only
 interacting collisions to estimate.  As structural consequences of the
 same cancellation, we derive the exact profile of every complete two-sheet
-rectangle and its fixed-aspect leading vector.  The square aspect is optimal
-for every $k\ge5$, whereas four-point patterns have a better nonsquare
-aspect.  Completing that aspect at every permutation size gives
+rectangle and its fixed-aspect leading vector.  Among fixed-aspect complete
+two-sheet rectangles, the square aspect is optimal for every $k\ge5$,
+whereas four-point patterns have a better nonsquare aspect.  Completing that
+aspect at every permutation size gives
 \[
  \limsup_{N\to\infty}\frac{\delta_4(N)}{N^3}
  \leq\frac{1+\sqrt5}{192}.
@@ -122,12 +123,37 @@ proved that no permutation is $4$-balanced and obtained the lower bound
 $\delta_k(N)=\Omega_k(N^{k-1})$ for every fixed $k\ge4$
 \cite[Theorems~6 and 7]{BLL}.  Their two-sided Erd\H{o}s--Szekeres
 construction matches this order for $k=4$ along orders $2m^2$, but the
-sharp exponent for each fixed $k>4$ was left open.  Combining Cooper's finite
-discrepancy-to-pattern estimate with his arithmetic permutations gives an
-explicit all-size profile-error benchmark
-$O_k(N^{k-1}\log N)$ \cite{Cooper,CooperArithmetic}.  The question
-is therefore not whether explicit quasirandom permutations exist at every
-integer size,
+sharp exponent for each fixed $k>4$ was left open.  More precisely, Cooper's
+quantitative discrepancy-to-pattern estimate
+\cite[Theorem~4.1 and the proof of Proposition~4.4]{Cooper} states that, for
+every integer $k\ge2$, there is a constant $C_k<\infty$, depending only on
+$k$, such that
+\[
+ \delta_{\pi,k}\le C_kD(\pi)N^{k-1}
+ \qquad\text{for every integer $N>k$ and every $\pi\in\Ssym_N$},
+\]
+where
+\[
+ D(\pi):=\max_{\substack{I,J\subseteq[N]\\ I,J\text{ intervals}}}
+ \left|\#\bigl(\pi(I)\cap J\bigr)-\frac{|I||J|}{N}\right|.
+\]
+Fix $\alpha=(\sqrt5-1)/2$ and let $\sigma_N^{(\alpha)}\in\Ssym_N$ rank the
+fractional parts $\{\alpha\},\ldots,\{N\alpha\}$; equivalently,
+$\sigma_N^{(\alpha)}(i)<\sigma_N^{(\alpha)}(j)$ exactly when
+$\{i\alpha\}<\{j\alpha\}$; there are no ties because $\alpha$ is
+irrational.  This S\'os family is defined for every $N$, and
+\[
+ D(\sigma_N^{(\alpha)})=O_{\alpha}(\log N)
+ \qquad(N\longrightarrow\infty)
+\]
+by \cite[Theorem~3.24]{CooperArithmetic}; the implicit constant is independent
+of $N$.  Consequently, for each fixed $k$,
+\[
+ \delta_{\sigma_N^{(\alpha)},k}
+   =O_{k,\alpha}(N^{k-1}\log N).
+\]
+The question is therefore not whether explicit quasirandom permutations exist
+at every integer size,
 but whether one can remove the logarithm while retaining all patterns and
 all permutation sizes.
 
@@ -158,12 +184,18 @@ $k!$ patterns.
 \end{theorem}
 
 \paragraph{Primary contribution.}
-Theorem~\ref{thm:main} is the central result: one $k$-independent family
-attains the optimal fixed-$k$ exponent at every integer permutation size.
-For each fixed $k\ge4$, this closes the exponent question left by the
-square-subsequence construction of Beniamini--Lavee--Linial; simultaneously,
-the same family removes the logarithmic loss from Cooper's explicit
-all-size benchmark.
+Theorem~\ref{thm:main} is the central result.  For every pair of integers
+$N\ge k\ge4$, its single $k$-independent family satisfies the explicit
+finite-size inequality
+$\delta_{\Pi_N,k}<14k^3N^{k-1}/(3k!)$.  Together with the lower bound of
+Beniamini--Lavee--Linial, this proves
+$\delta_k(N)=\Theta_k(N^{k-1})$ as $N\to\infty$ for each fixed integer
+$k\ge4$, closing their exponent question.  For the same fixed $k$ and the
+fixed $\alpha$ above, Cooper's S\'os family instead satisfies
+$\delta_{\sigma_N^{(\alpha)},k}=O_{k,\alpha}(N^{k-1}\log N)$ as $N\to\infty$,
+whereas $(\Pi_N)$ satisfies the displayed logarithm-free inequality for every
+$N\ge k$.  Thus the new family improves Cooper's corresponding upper bound
+by a logarithmic factor without restricting $N$ to a subsequence.
 
 The complete two-sheet rectangle and the lower bound are inherited from
 \cite{BLL}.  Our new ingredient is an arbitrary-size completion that
@@ -539,10 +571,25 @@ $q_z$ is a probability vector.  Thus, componentwise,
 Join two labels when their cells have the same $x$-coordinate or the same
 $y$-coordinate.  Call $z$ good when this union graph is a matching and no
 two labels occupy the same cell.  If the graph has $m$ edges, every choice
-of its $m$ independent jitter resolutions has probability $2^{-m}$.  The
-same choice is realized by exactly $2^{k-m}$ colour words: each edge
-orientation has two colour realizations, and the colours on the
-$k-2m$ singleton labels are free.  Hence $A_z=B_z$ for every good $z$.
+of its $m$ independent jitter resolutions has probability $2^{-m}$.  We
+spell out the corresponding colour count.  On an $x$-edge $\{i,j\}$ the
+ordinates are distinct, so the relative $Y$-order is already fixed.  If,
+say, $y_i<y_j$, the colour pairs $(-,-)$ and $(+,-)$ put $i$ before $j$ in
+$K_X$-order, whereas $(+,+)$ and $(-,+)$ put $j$ before $i$; reversing the
+ordinate inequality merely exchanges the two same-colour cases.  Thus each
+prescribed resolution of an $x$-edge has exactly two colour realizations.
+The symmetric statement holds on a $y$-edge, using the distinct abscissae
+and the key $cx$ in $K_Y$.  Because the union graph is a matching, these
+edge constraints use disjoint colour variables; because repeated cells are
+excluded, no edge is simultaneously an $x$- and a $y$-edge.  The colours on
+the $k-2m$ singleton labels are free.  Fixing one of the $2^m$ joint
+resolutions, we may choose independently between its two compatible colour
+pairs on each edge and then colour the singleton labels freely.  Thus that
+one resolution has $2^m2^{k-2m}=2^{k-m}$ realizing colour words.  As the
+joint resolution varies, these $2^m$ disjoint classes partition all $2^k$
+colour words.  Since the fixed resolution has jitter probability $2^{-m}$,
+its contribution to $B_z=2^kq_z$ is also $2^{k-m}$, and hence
+$A_z=B_z$ for every good $z$.
 
 Disagreement can therefore occur only when an axis contains three chosen
 labels, one label is incident to an $x$-edge and a $y$-edge with different
@@ -571,10 +618,13 @@ Taking $n=k!$ and $M=2^k$, then summing over the bad-tuple union bound,
 proves \eqref{eq:jitter-transfer}.
 \end{proof}
 
-For the complete $a\times b$ rectangle the independently jittered
-$x$- and $y$-orders are independent uniform orders, so $J_F$ is exactly
-uniform.  With $A=ab$ and $\eta=b/a$, Lemma~\ref{lem:jitter} therefore
-gives
+For the complete $a\times b$ rectangle, summing over all ordered cell tuples
+is equivalent to choosing the labelled $x$-coordinates independently and
+uniformly from $[a]$, and the labelled $y$-coordinates independently and
+uniformly from $[b]$.  Randomly refining ties therefore makes each global
+order uniform; independence of the coordinate choices and refinements makes
+the two orders independent.  Hence $J_F$ is exactly uniform.  With $A=ab$
+and $\eta=b/a$, Lemma~\ref{lem:jitter} therefore gives
 \begin{equation}
  \delta_{\Pi([a]\times[b]),k}
  \leq \frac{2^k}{k!}A^{k-1}K_{k,\eta},
@@ -593,7 +643,11 @@ two partial-row points belongs to a family of size at most
  \leq\frac{2^{k-1}}{(k-2)!}E^{k-1}.
 \end{equation}
 
-Consider a subset with exactly one partial-row point.  For $k\geq3$, a
+Consider a subset with exactly one partial-row point.  In this count a
+\emph{coordinate collision} means equality of original $x$- or $y$-coordinates
+among selected signed points.  The two opposite-colour points over one cell are
+distinct labelled points, but selecting both creates a collision on each axis;
+selecting the same labelled point twice is never allowed.  For $k\geq3$, a
 labelled $(k-1)$-tuple with a repeated coordinate realizes one of
 $J_k=(k-1)(k-2)$ elementary equality events.  For a fixed event there
 are at most $bA^{k-2}$ core cell assignments, since $a\leq b$.
@@ -614,8 +668,17 @@ subsets of this kind.  The partial row has a new $x$-coordinate, so
 there is no analogous shared-$x$ case.
 
 It remains to analyze subsets with exactly one partial-row point and no
-coordinate collision.  This is the only boundary class not bounded by
-$O_k(E^{k-2})$; it has $O_k(E^{k-1})$ members.
+coordinate collision.  Their exact number is
+\[
+ 2^k r (k-1)!\binom a{k-1}\binom{b-1}{k-1}.
+\]
+Indeed, choose the signed partial point, the distinct core abscissae, the
+core ordinates other than its ordinate, their bijection, and the $2^{k-1}$
+core colours.  Thus a crude cardinality bound is insufficient: when
+$r\asymp a\asymp b\asymp E^{1/2}$, this class has
+$\Theta_k(E^{k-1/2})$ members.  The next lemma uses the bounded rank
+discrepancy of the mechanical row to show that its \emph{centred profile},
+rather than its size, is only $O_k(E^{k-1})$.
 
 For $k\geq2$, define $m_k=1$ when $k=2$ and $m_k=2$ when $k\geq3$.
 
@@ -721,8 +784,13 @@ and
 \]
 Here $a\leq b\leq a+2$.  The theorem's bound follows by elementary
 normalization.  Replace $\beta_k$ by $1$, and put
-$\eta=\rho+\rho^{-1}$.  After multiplying \eqref{eq:C-rho} by
-$k!/k^3$, all terms other than the clean term sum to
+$\eta=\rho+\rho^{-1}$.  The bad-class and reserved terms become
+\[
+ \frac{2J_k+3(k-1)+1}{k^2}
+ =2-\frac3k+\frac2{k^2}.
+\]
+Thus, after multiplying \eqref{eq:C-rho} by $k!/k^3$, all terms other
+than the clean term sum to
 \[
  \frac{\eta(k-1)(k-2)}{3k^2}
  +\frac{(k-1)(2k-3)}{k^2}
@@ -967,54 +1035,56 @@ negative suffix with increasing ordinates.  If the middle ordinate is
 largest, no cut works; otherwise exactly two cuts work.  This gives the
 $T_x$ row, and inversion gives the two $y$-rows.
 
-It remains to verify the mixed row.  Let $e$ be an adjacent position edge
-and $f$ an adjacent value edge.  If $e$ is incident with position $i$,
-let $h_e(i)$ denote its summand in $H_i$; define $v_f(i)$ analogously
-from $V_i$.  Away from a common endpoint, the two equalities force signs
-on disjoint selected points and leave the baseline normalized weight one.
-The orientation convention can be read directly from the two paths.  For
-$e=(u,u+1)$ on the position path, a descent activates its left endpoint
-with $h_e(u)=1$, while an ascent activates its right endpoint with
-$h_e(u+1)=-1$.  For $f=(s,s+1)$ on the value path, pull its endpoints back
-to positions $\rho(s)$ and $\rho(s+1)$: the later position is active, with value
-$1$ if it contains $s$ and value $-1$ if it contains $s+1$.  All other
-endpoint values are zero.  Thus a nonzero product $h_e(i)v_f(i)$ says
-precisely that the two active oriented endpoints coincide at the selected
-point $i$; this is the only place where the two sign constraints interact.
-At a common endpoint there are only two binary sign constraints.  The
-$x$-equality requires the sign encoded by $h_e(i)$, whereas the ordinate
-orientation convention makes the $y$-equality require the sign opposite
-to the literal sign of $v_f(i)$; zero means that the corresponding edge is not
-incident with $i$.  Exhausting the nine possible orientation pairs gives
-the correction $-h_e(i)v_f(i)$ to the baseline:
+It remains to verify the mixed row.  Let $e=(u,u+1)$ be an adjacent
+position edge and let $f=(s,s+1)$ be an adjacent value edge, pulled back to
+positions $\rho(s),\rho(s+1)$.  Write their active-endpoint functions as
 \[
-\begin{array}{c|rrr}
- -h_ev_f&v_f=-1&v_f=0&v_f=1\\ \hline
- h_e=-1&-1&0&1\\
- h_e=0 &0&0&0\\
- h_e=1 &1&0&-1
+ h_e(i)={\bf1}_{\{i=u,\,\tau(u)>\tau(u+1)\}}
+        -{\bf1}_{\{i=u+1,\,\tau(u)<\tau(u+1)\}},
+\]
+\[
+ v_f(i)={\bf1}_{\{i=\rho(s),\,\rho(s)>\rho(s+1)\}}
+        -{\bf1}_{\{i=\rho(s+1),\,\rho(s+1)>\rho(s)\}}.
+\]
+First suppose that $e$ and the pulled-back
+$f$ have the same two endpoints.  The two selected labels then lie over one
+cell, so distinctness forces their colours to be opposite.  Comparing the two
+key orders shows that the $+$ point comes first in $X$ and second in $Y$.
+Consequently the induced pair is necessarily a descent: the normalized weight
+is one for the descent and zero for the ascent.  In the descent the two active
+endpoints below are different, so $\sum_i h_e(i)v_f(i)=0$; in the ascent they
+coincide with product one.  Thus the desired weight
+$1-\sum_i h_e(i)v_f(i)$ already holds in this repeated-cell case.
+
+Assume now that the two equality edges do not have the same pair of endpoints.
+Each equality imposes exactly one colour constraint.  If
+$\tau(u)>\tau(u+1)$, the two points on $e$ appear in the required $X$-order
+exactly when the left endpoint has colour $+$; if
+$\tau(u)<\tau(u+1)$, exactly when the right endpoint has colour $-$.  Thus the
+active endpoint of $e$ and its forced colour are encoded by the unique nonzero
+value $h_e(i)\in\{1,-1\}$.  For $f$, the active endpoint is the later of
+$\rho(s),\rho(s+1)$, and its forced colour is $-v_f(i)$.  These assertions
+follow immediately by comparing the tied keys $-cy$ and $cx$, respectively.
+
+If the two active endpoints are different, the constraints concern two
+colours, so there are $2^{k-2}$ compatible words and the normalized weight is
+one.  If they coincide at $i$, there are only two possibilities:
+\[
+\begin{array}{c|c|c}
+ \text{relation}&\text{two constraints}&
+ \text{normalized compatible-word count}\\ \hline
+ h_e(i)=-v_f(i)&\text{agree}&2\\
+ h_e(i)= v_f(i)&\text{conflict}&0.
 \end{array}
 \]
-For example, when $h_e=v_f=1$, the two forced equalities require
-incompatible colour resolutions and remove the baseline solution; when
-$h_e=1,v_f=-1$, the resolutions agree and add one.  Reversing either local orientation changes the sign of the correction, and
-a zero orientation leaves it zero.  Thus disjoint edges have
-weight one.  A pair with common endpoints has
-normalized weight
+Both cases are $1-h_e(i)v_f(i)$.  Because each edge has only one active
+endpoint, summing over all common endpoints gives the normalized weight
 \[
- 1-\sum_i h_e(i)v_f(i).
+ 1-\sum_i h_e(i)v_f(i)
 \]
-As a concrete instance, take $\tau=4213$.  On the position edge
-$e=(1,2)$ one has a descent, so its active endpoint is position $1$ and
-$h_e(1)=1$.  The adjacent value edge $f=(3,4)$ pulls back to positions
-$4$ and $1$; its later endpoint is position $4$, so it is inactive at
-position $1$ and $v_f(1)=0$.  This edge pair therefore retains its baseline
-weight.  By contrast, whenever both active endpoints coincide, the signs in
-the $3\times3$ table decide the unique correction.  This is the local
-orientation rule encoded globally by $\sum_iH_iV_i$.
-In particular, identical edges have
-weight zero for an ascent and one for a descent.  Summing over all
-$(k-1)^2$ edge pairs gives
+for every noncoincident pair $(e,f)$.  Together with the repeated-cell
+calculation above, this proves the formula for every edge pair.  Summing over
+all $(k-1)^2$ pairs gives
 \[
  (k-1)^2-
  \sum_i\left(\sum_{e\ni i}h_e(i)\right)
@@ -1156,26 +1226,58 @@ concatenating
 The six strings are disjoint and cover $[6m-1]$: reading residues modulo
 $6$ accounts for every value, with the four displayed terminal entries
 $2,1,6m-2,6m-1$ filling the omitted endpoints of their residue strings.
-Thus $A_m$ is a permutation of size $6m-1$.  Each displayed block is
-monotone, and the comparisons at the five joins leave ascents into descents
-only at positions $2m$ and $4m$; these are precisely the peaks of $A_m$.
-Applying the same residue check to the positions of consecutive values shows
-that the peaks of $A_m^{-1}$ occur exactly at
-$6,12,\ldots,6(m-1)$, so $X=2$ and $Y=m-1$.  Directly from the definitions of
-$H_i$ and $V_i$,
+Their position intervals and directions are
 \[
- H_iV_i=-1
- \quad\Longleftrightarrow\quad
- i\in\bigcup_{t=1}^4\{tm+1,tm+2,\ldots,(t+1)m-1\},
+\begin{array}{c|cccccc}
+\text{positions}&[1,m]&[m+1,2m]&[2m+1,3m]&[3m+1,4m]
+ &[4m+1,5m]&[5m+1,6m-1]\\ \hline
+\text{direction}&\searrow&\nearrow&\searrow&\nearrow&\searrow&\nearrow .
+\end{array}
 \]
-and $H_iV_i=0$ at every other position.  These are four disjoint intervals
-of length $m-1$, whence $S=-4(m-1)$.
+The joins from the first, third, and fifth blocks to the next are ascents,
+whereas the other two joins are descents.  Hence the only ascent--descent
+joins, and therefore the only peaks of $A_m$, are at positions $2m$ and $4m$.
+For completeness, the inverse positions are
+\[
+\begin{array}{c|c|c}
+\text{value}&\rho(\text{value})&\text{range}\\ \hline
+6t&5m+t&1\le t<m\\
+6t+1&3m+t&1\le t<m\\
+6t+2&m+t&1\le t<m\\
+6t+3&m-t&0\le t<m\\
+6t+4&3m-1-t&0\le t<m-1\\
+6t+5&5m-1-t&0\le t<m-1
+\end{array}
+\]
+with the four omitted endpoints
+$\rho(1)=5m$, $\rho(2)=3m$, $\rho(6m-2)=2m$, and
+$\rho(6m-1)=4m$.  Comparing each consecutive-value triple in this ledger
+shows that the peaks of $A_m^{-1}$ are exactly the values
+$6,12,\ldots,6(m-1)$, so $X=2$, $Y=m-1$.
+
+The same block and residue comparisons give the complete nonzero-product
+ledger
+\[
+\begin{array}{c|c|c}
+\text{position interval}&H_i&V_i\\ \hline
+{[m+1,2m-1]}&-1&1\\
+{[2m+1,3m-1]}&1&-1\\
+{[3m+1,4m-1]}&-1&1\\
+{[4m+1,5m-1]}&1&-1,
+\end{array}
+\]
+and $H_iV_i=0$ outside these four intervals.  They are disjoint and each has
+length $m-1$, so $S=-4(m-1)$.
 For $q\in\{0,\ldots,5\}$, append the
 increasing terminal block $6m,6m+1,\ldots,6m+q-1$ (empty when $q=0$)
 and call the resulting permutation $A_{m,q}$.  It has size
 $k=6m-1+q$.  The terminal block creates no peak in the permutation or its
-inverse, while each of its $q$ positions has $H_i=V_i=-1$ and hence adds
-$1$ to $S$.  Thus, among $X,Y,S$, only $S$ changes, to
+inverse.  The old terminal position keeps $H=-1$ because its former
+out-of-range successor is replaced by a larger one, and the old maximum keeps
+$V=-1$ because every new value occurs later in inverse order.  All other old
+$H_i,V_i$ are unchanged, while each of the $q$ new positions has
+$H_i=V_i=-1$ and hence adds $1$ to $S$.  Thus, among $X,Y,S$, only $S$
+changes, to
 $S=-4(m-1)+q$, so $-S=4m-4-q$.  Substitution in the displayed
 formula for $g_k$ gives
 \[
@@ -1319,24 +1421,41 @@ Consequently, along $N_m=2m\lfloor\alpha m\rfloor$,
 \]
 Equation \eqref{eq:k4-aspect} follows directly from
 \eqref{eq:rectangular-leading}: after multiplication by $3$, the eight
-distinct values of $h_{4,\tau}$ are
+distinct values of $h_{4,\tau}$, with all $24$ patterns accounted for, are
 \[
- \begin{gathered}
-  2/\theta-9+2\theta,\quad
-  -(1/\theta+1+\theta),\quad
-  -(1/\theta-3+\theta),\\
-  (1-2\theta)(2/\theta-1),\quad
-  (1-1/\theta)(2\theta+1),\quad
-  -(\theta-1)(1+2/\theta),\\
-  -1/\theta+3+2\theta,\quad
-  2/\theta+3-\theta.
- \end{gathered}
+\begin{array}{c|c|l}
+ 3h_{4,\tau}(\theta)&\#&\tau\\ \hline
+ 2/\theta-9+2\theta&1&1234\\
+ -(1/\theta+1+\theta)&3&1243,1324,1432\\
+ -(1/\theta-3+\theta)&9&
+ \begin{gathered}1342,1423,2143,2413,2431,\\
+                 3142,3412,4132,4231\end{gathered}\\
+ (1-2\theta)(2/\theta-1)&3&2134,3214,4321\\
+ (1-1/\theta)(2\theta+1)&3&2314,2341,3421\\
+ -(\theta-1)(1+2/\theta)&3&3124,4123,4312\\
+ -1/\theta+3+2\theta&1&3241\\
+ 2/\theta+3-\theta&1&4213
+\end{array}
 \]
 Taking absolute values, the maxima on the three intervals are attained
 respectively by the last, first, and penultimate displayed expressions.
 
-For $k=4$, evaluating the finite colour counts gives six polynomial
-classes (some coincide at small $m$):
+For $k=4$, the finite colour sum in \eqref{eq:exact-rectangle} can be
+audited before expansion by grouping terms by block lengths.  With
+$c_j=\binom mj$, the two eventual extremal patterns give
+\[
+\begin{aligned}
+ \#_{1234}={}&4c_1c_4+12c_2c_3+24c_2c_4
+ +24c_3^2+48c_3c_4+16c_4^2,\\
+ \#_{4213}={}&c_1c_2+3c_1c_3+2c_1c_4+6c_2^2
+ +30c_2c_3+20c_2c_4\\
+ &\qquad+36c_3^2+48c_3c_4+16c_4^2.
+\end{aligned}
+\]
+These are direct collections of the composition terms in
+\eqref{eq:exact-rectangle}; no asymptotic truncation is used.  Expanding these
+identities, and applying the same finite substitution to the remaining
+patterns, gives six polynomial classes (some coincide at small $m$):
 \[
 \begin{array}{c|c|l}
 \displaystyle
@@ -1385,7 +1504,17 @@ is the same finite permutation as $\mathrm{ES}^{\pm}(m)$ in
 $N=2m^2$ and the centred $\ell_\infty$ profile statistic of
 \cite[Notation~5.1]{BLL}.
 
-Equation~\eqref{eq:k4-exact} therefore gives, for that same permutation,
+There is also a direct leading-order audit independent of the polynomial table.
+For $1234$, the local data are $T_x=T_y=2$ and
+$\sum_iH_iV_i=3$, so \eqref{eq:g-local} gives
+$g_4(1234)=-5/3$ and \eqref{eq:lambda-local} gives
+$\lambda_{4,1234}=-5/36$.  Proposition~\ref{prop:square-extrema} says that
+this is the largest absolute leading coefficient at $k=4$; for comparison,
+$g_4(4213)=4/3$ gives $\lambda_{4,4213}=1/9$.  Thus the leading square-grid
+discrepancy is $5m^6/36$, and $m^6=N^3/8$ converts it to $5N^3/288$.
+
+Equation~\eqref{eq:k4-exact} supplies the exact finite formula and hence, for
+that same permutation,
 \[
  \delta_{\mathrm{ES}^{\pm}(m),4}
  =\frac5{36}m^6+O(m^4)
@@ -1397,7 +1526,11 @@ extremal increasing pattern has $\#_{1234}=1040$.  The term
 $(2/9)m^6$ printed in \cite[Theorem~8]{BLL} corresponds instead to
 $(1/36)N^3$.  Thus the exact count for the published construction has
 leading coefficient $5/36$ against grid side, or $5/288$ against
-permutation size, in place of the printed $2/9$.
+permutation size, in place of the printed $2/9$.  This changes the displayed
+constant, not the $O(N^3)$ order of that construction.  The comparison is
+bibliographic rather than a premise of our results: Theorem~\ref{thm:exact-rectangle},
+Lemma~\ref{lem:defect-two}, and \eqref{eq:k4-exact} derive the coefficient
+within this paper, so none of our bounds uses the printed $2/9$.
 \end{remark}
 The displayed values show $\Lambda_k>0$ for $k=2,3$ by direct inspection;
 for every $k\geq4$, positivity of $\Lambda_k$ also follows from the
@@ -1433,6 +1566,17 @@ not error relative to the uniform density $1/k!$.
 
 \noindent\textbf{Competing interests.} The authors declare no financial or
 non-financial conflicts of interest.
+
+\noindent\textbf{Data availability.} No datasets were generated or analyzed.
+Computations used during development were auxiliary finite checks; no result
+depends on computational enumeration.
+
+\noindent\textbf{Use of generative AI.} During preparation of this manuscript,
+OpenAI's GPT-5.6 model was used to assist with literature searches, exploring
+proof formulations, checking intermediate arguments and auxiliary
+computations, and improving the LaTeX presentation and English exposition.
+The authors verified the cited sources, mathematical arguments, computations,
+and final text and take full responsibility for the content.
 
 \begin{thebibliography}{99}
 \small

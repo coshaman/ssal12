@@ -16,7 +16,7 @@ cd writing/combinatorica
 ./package.sh
 ```
 
-The clean paper is a focused 26-page article proving the all-size fixed-pattern discrepancy theorem, exact complete-rectangle profiles, square-aspect optimality for every `k >= 5`, the exceptional four-point aspect optimum, and an aspect-optimized all-size four-profile limsup bound. The former growing-pattern factorial ledgers, perturbation calculus, packet transport, and square-obstruction program are not claims of this submission.
+The clean paper is a focused 29-page article proving the all-size fixed-pattern discrepancy theorem, exact complete-rectangle profiles, square-aspect optimality for every `k >= 5`, the exceptional four-point aspect optimum, and an aspect-optimized all-size four-profile limsup bound. The former growing-pattern factorial ledgers, perturbation calculus, packet transport, and square-obstruction program are not claims of this submission.
 
 ## Active validation package
 
