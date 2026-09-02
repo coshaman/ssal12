@@ -1,0 +1,55 @@
+# Active validation package
+
+This directory is the sole active computational validation package for
+`writing/combinatorica/main.tex` and `sharp_four.tex`.
+
+The tests exercise only claims retained by the current 26-page submission:
+
+- the all-size near-square construction and independent geometric realization;
+- balanced partial-row prefix counts and the clean boundary formula;
+- exact proof-class partitioning, defect-zero/one uniformity, the complete-row
+  leading subclasses produced by density replacement, and the complete
+  partial-row composition identity used in the repaired boundary proof;
+- exact complete-rectangle profiles and square leading coefficients;
+- the local defect-two formula and mixed-statistic expectation;
+- square-aspect minimality for sampled reciprocal aspects through order nine and
+  the strict four-point nonsquare exception;
+- the two normalized inequalities yielding the global `14/3` coefficient;
+- an import-independent signed-grid verifier with adversarial mutations.
+
+These finite checks are regression and falsification evidence.  The manuscript's
+proofs do not depend on them.
+
+Retired factorial, transport, perturbation, fixed-offset, obstruction, and
+reproduction-driver artifacts are preserved under
+`archive/2026-09-02-pre-clean-submission/`; they are not active validation paths.
+
+## Run
+
+From this directory:
+
+```bash
+./run.sh
+```
+
+or from the repository root:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
+```
+
+## Package
+
+```bash
+./package.sh
+```
+
+This writes only current validation deliverables to `release/`:
+
+- `validation-source.zip`;
+- `TEST_RESULTS.txt`;
+- `CHECKSUMS.sha256`.
+
+The package script reruns the suite from the live tree and from a fresh extraction
+of the ZIP, compares normalized outputs, tests ZIP integrity, and removes its
+disposable worktree on success.

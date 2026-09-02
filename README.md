@@ -1,22 +1,42 @@
-# Canonical permutation-profile paper
+# Near-balanced permutation profiles
 
-**Active submission source (2026-08-31):** `revision/manuscript.tex`
+## Active writing package
 
-This repository is the sole active scientific successor of the overlapping
-`ssal10-high`, `ssal12`, and `ssal13-temp1` permutation-profile manuscripts.
-The consolidated paper is titled:
+The sole writable submission source is:
 
-> *Every-Order Near-Balanced Permutations: Exact Profiles, Transport, and
-> Growing Pattern Length*
+`writing/combinatorica/main.tex`
 
-Build and verify from the repository root with an absolute output path outside
-the repository:
+Target: **Combinatorica**.
+
+Build and package:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -I -B revision/reproduce.py \
-  --out /absolute/path/to/new/output
+cd writing/combinatorica
+./build.sh
+./package.sh
 ```
 
-`ssal10-high` and `ssal13-temp1` are provenance/verification sources only and
-are retired as standalone submissions. See `CONSOLIDATION_PROVENANCE.md` for
-the exact absorption and exclusion map.
+The clean paper is a focused 26-page article proving the all-size fixed-pattern discrepancy theorem, exact complete-rectangle profiles, square-aspect optimality for every `k >= 5`, the exceptional four-point aspect optimum, and an aspect-optimized all-size four-profile limsup bound. The former growing-pattern factorial ledgers, perturbation calculus, packet transport, and square-obstruction program are not claims of this submission.
+
+## Active validation package
+
+The sole active computational validation path is `validation/`.  It contains
+only checks for claims retained by the focused submission.
+
+```bash
+./validation/run.sh
+./validation/package.sh
+```
+
+Current validation deliverables are written to `validation/release/`.
+
+## Frozen recovery archive
+
+All superseded writing and validation artifacts are preserved under
+`archive/2026-09-02-pre-clean-submission/`, with an original-path manifest and
+SHA-256 checksums.  The archive is provenance/recovery material only and is not
+an active writing, validation, build, or packaging path.
+
+## Submission authority
+
+No upload, public release, license acceptance, or submission is authorized by repository preparation. See `writing/combinatorica/AUTHOR_CONFIRMATION_REQUIRED.md`.
