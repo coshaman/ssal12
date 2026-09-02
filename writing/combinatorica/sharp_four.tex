@@ -175,13 +175,37 @@ Since $A_0=A_b=0$, summation by parts gives
 \]
 The weight has total variation $O_k(b^{q-1})$, so the error is
 $O_{k,C}(b^{q-1})$.  For two indicators, write
-$\mathbf1_R=r/b+g$ and expand.  The two one-$g$ terms have the preceding
-bound.  In the two-$g$ term, fix the later selected ordinate.  Over the
-resulting interval every partial sum of $g$ is bounded by $2C$, while the
-remaining completion weight has degree at most $q-2$ and total variation
-$O_k(b^{q-2})$.  Lemma~\ref{lem:bounded-prefix-abel} bounds the inner sum
-by $O_{k,C}(b^{q-2})$; summing the fixed ordinate proves
-\eqref{eq:density-replacement}.
+$Q=\{j,\ell\}$ with $j<\ell$ and expand
+$\mathbf1_R=r/b+g$.  The two one-$g$ terms have the preceding
+bound.  For the two-$g$ term fix $v=y_\ell$.  Its inner sum over
+$u=y_j<v$ has weight
+\[
+ U_v(u)=\binom{u-1}{j-1}
+        \binom{v-u-1}{\ell-j-1}
+        \binom{b-v}{q-\ell},
+\]
+with the convention that inadmissible binomial coefficients vanish.
+Because
+\[
+ \sum_{u=s+1}^{t}g(u)=A_t-A_s,
+\]
+every interval sum of $g$ has absolute value at most $2C$.  The nonzero
+support of $U_v$ is the integer interval
+$\{j,\ldots,v-(\ell-j)\}$.  For fixed $v$, the weight $U_v$ has degree
+at most $q-2$, supremum $O_k(b^{q-2})$, and total variation
+$O_k(b^{q-2})$ on this support.  Abel summation there retains one endpoint
+term; bounding that term by $2C\lVert U_v\rVert_\infty$ and the increment
+sum by $2C\operatorname{Var}(U_v)$ gives
+\[
+ \left|\sum_{u<v}g(u)U_v(u)\right|
+ \leq 2C\bigl(\lVert U_v\rVert_\infty+
+                   \operatorname{Var}(U_v)\bigr)
+ =O_{k,C}(b^{q-2})
+\]
+uniformly in $v$.  Since $|g(v)|\le1$, summing over the at most $b$
+choices of $v$ gives $O_{k,C}(b^{q-1})$ for the two-$g$ term.  This
+proves \eqref{eq:density-replacement} for $|Q|=2$ and completes the
+claim for every $|Q|\le2$.
 
 There are two leading composition types.  If $(p,q)=(k-1,k)$, then
 $\beta=1^k$, $\alpha$ has one part of size two, and
@@ -202,10 +226,12 @@ For either type the replacement error in one composition is
 \[
  O_{k,C}(a^{p-1}b^{q-1})=O_{k,C}(b^{2k-3}),
 \]
-and there are only finitely many compositions at fixed $k$.  Thus every
-single-collision boundary main term contributes exactly its share of the
-uniform target, while all replacement errors are $o(N^{k-1})$.  The
-complete core contributes the first term of
+and there are only finitely many compositions at fixed $k$.  In each
+leading class, density replacement multiplies a complete-row profile vector
+by a scalar that is independent of $\tau$.  Since that complete-row vector
+is uniform, the main term has zero centred part; it changes only the common
+profile average.  All nonuniform replacement errors are
+$o(N^{k-1})$.  The complete core contributes the first term of
 \eqref{eq:boundary-leading} by \eqref{eq:rectangular-leading}, completing
 the proof.
 \end{proof}
@@ -335,14 +361,17 @@ $0\le j\le L$,
  =\frac EB-\alpha j+O\!\left(\frac{L^2}{B}\right).
 \]
 The continued fraction of the quadratic irrational $\alpha$ has bounded
-partial quotients, so every $L$ consecutive points of the rotation by
-$\alpha$ have maximum gap $O(1/L)$.  To verify this, choose convergent
-denominators $q_n\le L<q_{n+1}$.  Bounded partial quotients give
-$q_n\gg L$.  The standard convergent partition of the first $q_n$ orbit
-points has gaps at most
-$\|q_{n-1}\alpha\|+\|q_n\alpha\|<2/q_n$.  Any $L$ consecutive orbit
-points contain a translated block of $q_n$ such points, so their maximum gap
-is $O(1/L)$.  More explicitly, translation does not change these gaps, and
+partial quotients, say $a_n\le A$.  Choose convergent denominators
+$q_n\le L<q_{n+1}$.  Since
+$q_{n+1}=a_{n+1}q_n+q_{n-1}\le(A+1)q_n$, we have
+$q_n\ge L/(A+1)$.  The standard convergent partition of the first $q_n$
+orbit points has gaps at most
+$\|q_{n-1}\alpha\|+\|q_n\alpha\|<2/q_n$; this is the usual elementary
+rotation-gap consequence of the two adjacent convergents.  Any $L$
+consecutive orbit points contain a translated block of $q_n$ such points,
+so their maximum gap is at most $2(A+1)/L$.  This rotation-gap bound is the
+only Diophantine input.  More explicitly, translation does not change these
+gaps, and
 perturbing each orbit point by at most
 $\varepsilon=O(L^2/B)$ enlarges every circular gap by at most $2\varepsilon$.
 The target point $\alpha$ therefore lies within

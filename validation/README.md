@@ -36,7 +36,14 @@ or from the repository root:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.bll_coefficient_audit
 ```
+
+The first command runs the full suite.  The second emits the exact finite
+table supporting the manuscript's comparison with the square coefficient
+printed in Beniamini--Lavee--Linial; it directly enumerates the complete
+profiles for every grid side from two through seven and compares them with the
+exact formula.
 
 ## Package
 
@@ -48,8 +55,11 @@ This writes only current validation deliverables to `release/`:
 
 - `validation-source.zip`;
 - `TEST_RESULTS.txt`;
+- `BLL_COEFFICIENT_AUDIT.txt`;
 - `CHECKSUMS.sha256`.
 
-The package script reruns the suite from the live tree and from a fresh extraction
-of the ZIP, compares normalized outputs, tests ZIP integrity, and removes its
-disposable worktree on success.
+The package script reruns both commands from the live tree and from a fresh
+extraction of the ZIP, compares their normalized or exact outputs, tests ZIP
+integrity, and removes its disposable worktree on success. Source timestamps
+are preserved and ZIP metadata is stripped, so repeated runs from unchanged
+source are byte-identical.

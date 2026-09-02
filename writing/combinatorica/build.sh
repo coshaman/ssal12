@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -z "${SOURCE_DATE_EPOCH:-}" ]; then
+  SOURCE_DATE_EPOCH=$(git -C "$ROOT" log -1 --format=%ct -- main.tex sharp_four.tex 2>/dev/null || true)
+  if [ -z "$SOURCE_DATE_EPOCH" ]; then
+    SOURCE_DATE_EPOCH=$(python3 - "$ROOT/main.tex" "$ROOT/sharp_four.tex" <<'PY'
+import os
+import sys
+print(int(max(os.path.getmtime(path) for path in sys.argv[1:])))
+PY
+    )
+  fi
+fi
+export SOURCE_DATE_EPOCH FORCE_SOURCE_DATE=1
 TMP_BASE=${SSAL12_TMP_ROOT:-${TMPDIR:-${HOME:?}/tmp/tasks}}
 mkdir -p "$TMP_BASE"
 BUILD=$(mktemp -d "$TMP_BASE/ssal12-writing-build.XXXXXX")

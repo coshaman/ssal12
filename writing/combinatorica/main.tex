@@ -185,9 +185,9 @@ $k=4$, the unique exception among pattern lengths at least four, the best
 rectangle aspect is $3-\sqrt5$ or its reciprocal and has normalized leading
 constant $(1+\sqrt5)/192$.  A separate family $(\Sigma_N)$ transfers this
 four-point rectangle constant to every permutation size.  The exact square
-profile also corrects the coefficient printed in \cite[Theorem~8]{BLL};
-Remark~\ref{rem:bll-correction} identifies the constructions and
-normalizations explicitly.
+profile also resolves the coefficient discrepancy with
+\cite[Theorem~8]{BLL}; Remark~\ref{rem:bll-correction} identifies the
+construction and normalization and gives finite cross-checks.
 
 \paragraph{Scope and organization.}
 The four-point result is an upper bound for the extremal quantity
@@ -1370,11 +1370,11 @@ uniquely extremal for $m\geq4$.  Consequently,
 \end{cases}
 \end{equation}
 In particular the leading coefficient is $\Lambda_4=5/36$.
-\begin{remark}[correction of the published square coefficient]
+\begin{remark}[comparison with the published square coefficient]
 \label{rem:bll-correction}
-There is no change of construction, tie convention, or normalization in the
-following comparison.  In \cite[Definition~5.3]{BLL}, $P(\theta)$ is the
-grid $[n]\times[m]$ after rotation by $\theta$, and
+To rule out a normalization ambiguity, we compare the constructions directly.
+In \cite[Definition~5.3]{BLL}, $P(\theta)$ is the grid
+$[n]\times[m]$ after rotation by $\theta$, and
 \cite[Definition~5.6]{BLL} defines
 $\mathrm{ES}^{\pm}(n,m)=P(\varepsilon)\cup P(-\varepsilon)$.
 After the square specialization $n=m$, the small-angle coordinate orders
@@ -1391,12 +1391,13 @@ Equation~\eqref{eq:k4-exact} therefore gives, for that same permutation,
  =\frac5{36}m^6+O(m^4)
  =\frac5{288}N^3+O(N^2).
 \]
-For example, at $m=4$ it gives $\#_{1234}=1040$ and discrepancy
-$1375/3$.  By contrast, the printed term $(2/9)m^6$ in
-\cite[Theorem~8]{BLL} corresponds to $(1/36)N^3$, not to the corrected
-$(5/288)N^3$.  Since the constructions, size parameter, and discrepancy
-statistic coincide, this is not a conversion between conventions: the exact
-formula above corrects the printed leading coefficient.
+As finite cross-checks, its exact discrepancies at $m=2,3,4$ are
+$61/12$, $141/2$, and $1375/3$, respectively; at $m=4$ the uniquely
+extremal increasing pattern has $\#_{1234}=1040$.  The term
+$(2/9)m^6$ printed in \cite[Theorem~8]{BLL} corresponds instead to
+$(1/36)N^3$.  Thus the exact count for the published construction has
+leading coefficient $5/36$ against grid side, or $5/288$ against
+permutation size, in place of the printed $2/9$.
 \end{remark}
 The displayed values show $\Lambda_k>0$ for $k=2,3$ by direct inspection;
 for every $k\geq4$, positivity of $\Lambda_k$ also follows from the

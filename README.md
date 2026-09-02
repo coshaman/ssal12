@@ -25,10 +25,16 @@ only checks for claims retained by the focused submission.
 
 ```bash
 ./validation/run.sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.bll_coefficient_audit
 ./validation/package.sh
 ```
 
-Current validation deliverables are written to `validation/release/`.
+The middle command is the dedicated finite audit for the published square
+coefficient comparison.  Current validation deliverables are written to
+`validation/release/`.
+
+With unchanged source, repeated writing and validation package runs produce
+byte-identical PDFs, ZIP archives, and text reports.
 
 ## Frozen recovery archive
 

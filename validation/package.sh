@@ -8,6 +8,7 @@ TMP_ROOT=$(mktemp -d "$TMP_BASE/ssal12-validation-package.XXXXXX")
 RELEASE="$VALIDATION_ROOT/release"
 FILES=(
   __init__.py
+  bll_coefficient_audit.py
   construction.py
   independent.py
   oracle.py
@@ -26,9 +27,13 @@ mkdir -p "$TMP_ROOT/source/validation" "$TMP_ROOT/fresh" "$RELEASE"
   cd "$REPO_ROOT"
   PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
 ) >"$TMP_ROOT/live-tests.txt" 2>&1
+(
+  cd "$REPO_ROOT"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.bll_coefficient_audit
+) >"$TMP_ROOT/live-bll-audit.txt" 2>&1
 
 for file in "${FILES[@]}"; do
-  cp "$VALIDATION_ROOT/$file" "$TMP_ROOT/source/validation/$file"
+  cp -p "$VALIDATION_ROOT/$file" "$TMP_ROOT/source/validation/$file"
 done
 (
   cd "$TMP_ROOT/source"
@@ -39,6 +44,10 @@ unzip -q "$RELEASE/validation-source.zip" -d "$TMP_ROOT/fresh"
   cd "$TMP_ROOT/fresh"
   PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
 ) >"$TMP_ROOT/fresh-tests.txt" 2>&1
+(
+  cd "$TMP_ROOT/fresh"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.bll_coefficient_audit
+) >"$TMP_ROOT/fresh-bll-audit.txt" 2>&1
 
 python3 - "$TMP_ROOT/live-tests.txt" "$TMP_ROOT/live-normalized.txt" <<'PY'
 import re
@@ -71,16 +80,18 @@ normalized = re.sub(r"Ran ([0-9]+) tests? in [0-9.]+s", r"Ran \1 tests", source)
 Path(sys.argv[2]).write_text(normalized, encoding="utf-8")
 PY
 cmp "$TMP_ROOT/live-normalized.txt" "$TMP_ROOT/fresh-normalized.txt"
+cmp "$TMP_ROOT/live-bll-audit.txt" "$TMP_ROOT/fresh-bll-audit.txt"
 {
   echo 'Validation command:'
   echo 'PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v'
   echo
   cat "$TMP_ROOT/fresh-normalized.txt"
 } >"$RELEASE/TEST_RESULTS.txt"
+cp "$TMP_ROOT/fresh-bll-audit.txt" "$RELEASE/BLL_COEFFICIENT_AUDIT.txt"
 (
   cd "$RELEASE"
   unzip -t validation-source.zip >/dev/null
-  sha256sum validation-source.zip TEST_RESULTS.txt >CHECKSUMS.sha256
+  sha256sum validation-source.zip TEST_RESULTS.txt BLL_COEFFICIENT_AUDIT.txt >CHECKSUMS.sha256
   sha256sum -c CHECKSUMS.sha256 >/dev/null
 )
 tests=$(python3 -c 'import re,sys; text=open(sys.argv[1],encoding="utf-8").read(); print(re.search(r"Ran ([0-9]+) tests",text).group(1))' "$RELEASE/TEST_RESULTS.txt")

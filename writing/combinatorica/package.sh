@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -z "${SOURCE_DATE_EPOCH:-}" ]; then
+  SOURCE_DATE_EPOCH=$(git -C "$ROOT" log -1 --format=%ct -- main.tex sharp_four.tex 2>/dev/null || true)
+  if [ -z "$SOURCE_DATE_EPOCH" ]; then
+    SOURCE_DATE_EPOCH=$(python3 - "$ROOT/main.tex" "$ROOT/sharp_four.tex" <<'PY'
+import os
+import sys
+print(int(max(os.path.getmtime(path) for path in sys.argv[1:])))
+PY
+    )
+  fi
+fi
+export SOURCE_DATE_EPOCH FORCE_SOURCE_DATE=1
 TMP_BASE=${SSAL12_TMP_ROOT:-${TMPDIR:-${HOME:?}/tmp/tasks}}
 mkdir -p "$TMP_BASE"
 VERIFY_ROOT=$(mktemp -d "$TMP_BASE/ssal12-writing-package.XXXXXX")
@@ -8,10 +20,10 @@ RELEASE="$ROOT/release"
 "$ROOT/build.sh"
 rm -rf "$RELEASE"
 mkdir -p "$RELEASE" "$VERIFY_ROOT/source"
-cp "$ROOT/main.tex" "$ROOT/sharp_four.tex" "$ROOT/SOURCE_README.txt" "$VERIFY_ROOT/source/"
+cp -p "$ROOT/main.tex" "$ROOT/sharp_four.tex" "$ROOT/SOURCE_README.txt" "$VERIFY_ROOT/source/"
 (
   cd "$VERIFY_ROOT/source"
-  zip -q "$RELEASE/submission-source.zip" main.tex sharp_four.tex SOURCE_README.txt
+  zip -q -X "$RELEASE/submission-source.zip" main.tex sharp_four.tex SOURCE_README.txt
 )
 mkdir -p "$VERIFY_ROOT/fresh"
 unzip -q "$RELEASE/submission-source.zip" -d "$VERIFY_ROOT/fresh"
