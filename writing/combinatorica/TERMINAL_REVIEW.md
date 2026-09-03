@@ -6,11 +6,11 @@ Target venue: Combinatorica
 ## Active immutable manuscript
 
 - PDF: `writing/combinatorica/main.pdf`
-- SHA-256: `27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`
+- SHA-256: `b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`
 - length: 29 pages
 - page geometry: US Letter, 612 x 792 points
-- source base commit: `0b615764d73f04d16bae0ccabca439fe766b7812`
-- prefreeze package tree: `79045425c7fda077e84e6c0d02f3d90473c40ea1`
+- source base commit: `7ab1a15ca75f95f736f4419108dd201e53d04dec`
+- prefreeze package tree: `99e91cddf0e001d0f340b15508c248ef50de19ed`
 - `main.tex` blob: `780024d0a505677b6c49c2c6553d9e6eadbffc30`
 - `sharp_four.tex` blob: `cb44af58cf38a7ee0a4d5cc0b6ddbaf7af358150`
 - `validation/test_validation.py` blob: `fcb76d84d40e1f5f8686c3a468b46c60d94aaf66`
@@ -96,9 +96,9 @@ material and genuinely lossless.
 
 Release hashes:
 
-- `manuscript.pdf`: `27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`
+- `manuscript.pdf`: `b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`
 - `submission-source.zip`: `491146bd26c5a1445cdbd6fef1dc3f28a698e5f5bbf18f3dbd4c1deed86cd8d5`
-- writing `CHECKSUMS.sha256`: `4efa67b4496a078b2c4dc550b29a77f368f49048dae9db9bbc48ece4b03e3dde`
+- writing `CHECKSUMS.sha256`: `9159991bc1ad2a400fd7edcb11509b732224b500ee800a5c66a55705b4092a2e`
 - `validation-source.zip`: `e20ddbd7500c238c461fd2e1b7c61fcb58bbc96e39db038aa8cf17ccf42752e1`
 - `TEST_RESULTS.txt`: `7f0626d67cd59b1905b05ff6a5256a6a75e869326643320c792f3690166ebca0`
 - `BLL_COEFFICIENT_AUDIT.txt`: `6b1ff6faeeda1829940aaa7b3e590ef7e7ba68d7af0c4c2701b2ba48601020db`
@@ -118,10 +118,14 @@ printed `2/9`.  The finding was therefore not supportable and was not counted
 as a gate pass; a fresh full editorial gate was commissioned on the active
 artifact.
 
-## Same-artifact terminal gates
+## Prior pre-commit same-source terminal gates
 
-All three roles independently received only the active PDF and their complete-
-paper contract, and were required to verify the hash and page count.
+The three roles independently received only the pre-commit 29-page PDF with
+SHA-256
+`27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84` and
+their complete-paper contract, and were required to verify the hash and page
+count.  These verdicts remain useful same-source evidence, but they are not
+terminal votes for the current rebuilt PDF hash.
 
 - hostile mathematical gate: **strong accept**, **no revision**, confidence
   `0.97`, complete-paper coverage, gate passed; no findings.  Bounded spot
@@ -149,6 +153,28 @@ The expansion gate closed each potentially material frontier:
 - the fixed-aspect and four-point claims are correctly qualified and do not
   overstate global optimality.
 
+## Current-hash full-gate refresh
+
+After the source package was committed, the deterministic PDF build acquired a
+new provenance epoch while the manuscript TeX blobs remained unchanged.  The
+resulting current 29-page PDF has SHA-256
+`b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`.
+The older votes above were therefore quarantined by byte identity and the full
+paper gates were rerun on this exact hash:
+
+- hostile technical gate: **strong accept**, **no revision**, high confidence;
+  the reviewer read the complete PDF and found the construction, cancellation,
+  boundary completion, exact-profile formulas, aspect analysis, and all-size
+  four-point extension internally coherent;
+- Combinatorica editorial/production gate: **accept**, no required revision,
+  confidence `0.88`; the only suggestions were optional author communication
+  about the published BLL coefficient and an optional algorithmic synopsis;
+- structural/tightness expansion gate: **accept**, no required revision,
+  confidence `0.90`; further sharp constants, converse bounds, and larger fixed
+  patterns were classified as future research rather than missing claims.
+
+No manuscript edit followed these current-hash reviews.
+
 ## Remaining uncertainty and external authority
 
 The searches found no direct competing all-size log-free permutation-profile
@@ -163,8 +189,8 @@ third-party communication was performed or authorized by this work.
 ## Bounded conclusion
 
 For the exact 29-page PDF with SHA-256
-`27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`, the
-completed same-artifact gates found no supportable major or minor manuscript
+`b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`, the
+completed current-hash gates found no supportable major or minor manuscript
 revision.  The author-side manuscript and reproducibility package are ready to
 proceed to exact-candidate author confirmation and portal preparation.  This is
 a bounded conclusion about the inspected artifact and evidence, not a guarantee

@@ -109,6 +109,20 @@ exact profile formula for grid sides two through seven.
 
 The submission source archive recompiles independently. The released PDF has 29 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
 
+## Current-hash terminal refresh
+
+The post-commit deterministic rebuild has SHA-256
+`b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`
+and 29 pages.  Fresh complete-paper technical, editorial/production, and
+structural/tightness reviewers inspected that exact artifact.  They returned,
+respectively, `strong_accept/no_revision` (high confidence),
+`accept/no_required_revision` (`0.88`), and
+`accept/no_required_revision` (`0.90`).  The optional suggestions—author
+communication about the BLL coefficient, an algorithmic synopsis, sharper
+constants, and larger-pattern extensions—do not repair an identified defect and
+are dispositioned as external author action or future work.  No manuscript edit
+followed these reviews.
+
 ## External gate
 
 The author block, pre-revision mathematical content,
