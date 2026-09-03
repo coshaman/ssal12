@@ -187,6 +187,29 @@ family improves Cooper's corresponding upper bound by a logarithmic factor.
 A fresh zero-tolerance review of this final wording returned
 `strong_accept/no_revision` with confidence `0.96` and no mandatory findings.
 
+## 2026-09-03 terminal re-review after final refinements
+
+The terminal editorial audit first identified two local notation defects: the
+symbol `alpha` had been reused both for the Sós parameter and the optimal
+four-point aspect, and the `A_m` inverse-position ledger used an undeclared
+`rho`.  The paper now writes the optimal aspect as
+`kappa=3-sqrt(5)` and writes `A_m^(-1)` directly throughout that ledger.
+Fresh build and visual inspection confirmed both repairs without changing the
+29-page extent.
+
+A fresh isolated Combinatorica editorial/auditability referee then returned
+`strong_accept/no_revision` with confidence `0.95`, no major findings, and no
+minor findings.  It expressly confirmed the title and abstract, claim
+hierarchy, notation, source/PDF synchronization, finite ledgers, Section 8
+architecture, bibliography, declarations, typography, and compliance with the
+30-page limit.
+
+A qualitatively distinct hostile mathematical delta referee then returned
+`strong_accept/no_revision` with confidence `0.98`, again with no major or
+minor findings.  It verified the uniform relative density consequence, the
+even/odd cancellation in Corollary 6.2, and the semantic correctness of the
+`kappa` and `A_m^(-1)` notation repairs.  No manuscript revision remains.
+
 ## Remaining external gate
 
 All author-side facts needed in the manuscript are now confirmed: the displayed

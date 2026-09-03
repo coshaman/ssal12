@@ -8,7 +8,7 @@ remains unchanged.
 
 Put
 \[
- \alpha=3-\sqrt5,
+ \kappa=3-\sqrt5,
  \qquad C_* =\frac{1+\sqrt5}{192}.
 \]
 The proof has three steps.  First, bounded prefix discrepancy turns a
@@ -351,7 +351,7 @@ case.
 \end{proof}
 
 The following exact values use successive rational
-approximants $r/b$ to $\alpha$ and the midpoint selector; they illustrate the
+approximants $r/b$ to $\kappa$ and the midpoint selector; they illustrate the
 finite quadrature term that the lemma sends to zero:
 \[
 \renewcommand{\arraystretch}{1.08}
@@ -402,58 +402,58 @@ $C_A=2(A+1)$.
 \end{proof}
 
 We now specify the aspect at every cell count.  Given an integer
-$E\ge50$, let $B$ be the nearest integer to $\sqrt{E/\alpha}$ and let
+$E\ge50$, let $B$ be the nearest integer to $\sqrt{E/\kappa}$ and let
 $L=\lfloor B^{1/3}\rfloor$.  Among $b=B,B+1,\ldots,B+L$, choose the
 smallest $b$ attaining the minimum of
 \[
- \left|\frac{E-b\lfloor E/b\rfloor}{b}-\alpha\right|.
+ \left|\frac{E-b\lfloor E/b\rfloor}{b}-\kappa\right|.
 \]
 Set $a=\lfloor E/b\rfloor$ and $r=E-ab$.  This deterministic search gives
 \begin{equation}\label{eq:dimension-search}
- \frac ab=\alpha+O(B^{-2/3}),
+ \frac ab=\kappa+O(B^{-2/3}),
  \qquad
- \frac rb=\alpha+O(B^{-1/3}).
+ \frac rb=\kappa+O(B^{-1/3}).
 \end{equation}
 Here is a complete proof, including the passage from a circular rotation to
 the ordinary remainder $r/b$.  Nearest-integer choice gives
-$E/B^2=\alpha+O(B^{-1})$.  Uniformly for $0\le j\le L$, Taylor's formula gives
+$E/B^2=\kappa+O(B^{-1})$.  Uniformly for $0\le j\le L$, Taylor's formula gives
 \[
  \frac{E}{B+j}
  =\frac EB-\frac{E}{B^2}j+O\!\left(\frac{j^2}{B}\right)
- =\frac EB-\alpha j+O\!\left(\frac{L^2}{B}\right).
+ =\frac EB-\kappa j+O\!\left(\frac{L^2}{B}\right).
 \]
-The number $\alpha=3-\sqrt5$ is a quadratic irrational, so its continued-fraction
+The number $\kappa=3-\sqrt5$ is a quadratic irrational, so its continued-fraction
 partial quotients are bounded.  Apply Lemma~\ref{lem:rotation-window} with
-$\xi=\alpha$ and $x=E/B$.  There is a witness $0\le j_0\le L$ for which
+$\xi=\kappa$ and $x=E/B$.  There is a witness $0\le j_0\le L$ for which
 \[
  d_{\mathbb R/\mathbb Z}\!\left(
- \left\{\frac{E}{B+j_0}\right\},\alpha\right)
+ \left\{\frac{E}{B+j_0}\right\},\kappa\right)
  =O\!\left(L^{-1}+L^2/B\right)=O(B^{-1/3});
 \]
 here the Taylor estimate transfers the lemma's bound from
-$\{E/B-\alpha j_0\}$ to the displayed fractional part.  Put
+$\{E/B-\kappa j_0\}$ to the displayed fractional part.  Put
 \[
  b_0=B+j_0,\qquad a_0=\lfloor E/b_0\rfloor,
  \qquad r_0=E-a_0b_0.
 \]
-Because $\alpha$ is fixed in the interior of $(0,1)$ and the error tends to
+Because $\kappa$ is fixed in the interior of $(0,1)$ and the error tends to
 zero, the circular bound is the ordinary estimate
-$|r_0/b_0-\alpha|=O(B^{-1/3})$.  By the defining minimality of the selected
+$|r_0/b_0-\kappa|=O(B^{-1/3})$.  By the defining minimality of the selected
 $b$, one has
 \[
- \left|\frac rb-\alpha\right|
- \le \left|\frac{r_0}{b_0}-\alpha\right|=O(B^{-1/3}),
+ \left|\frac rb-\kappa\right|
+ \le \left|\frac{r_0}{b_0}-\kappa\right|=O(B^{-1/3}),
 \]
 which proves the second estimate in \eqref{eq:dimension-search}.  Finally put
 $j_*=b-B$, so $0\le j_*\le L$.  Then
 \[
  \frac ab=\frac{E-r}{b^2}
  =\frac{E}{B^2}\left(1+\frac{j_*}{B}\right)^{-2}-\frac r{b^2}
- =\alpha+O(L/B)+O(B^{-1}),
+ =\kappa+O(L/B)+O(B^{-1}),
 \]
 which is the first estimate $O(B^{-2/3})$.  The constants are independent of
 $E$.  In particular, since the selected remainder satisfies
-$r/b\to\alpha\in(0,1)$, one has $0<r<b$ for all sufficiently large $E$.
+$r/b\to\kappa\in(0,1)$, one has $0<r<b$ for all sufficiently large $E$.
 
 For $1\le N<100$, set $\Sigma_N=\Pi_N$.  For $N=2E\ge100$ with
 $0<r<b$, define $\Sigma_N$ from the signed cell set
@@ -494,7 +494,7 @@ Consequently,
  \leq\frac{1+\sqrt5}{192}.
 \]
 For even sizes the normalized profile vector converges to the complete
-aspect-$\alpha$ vector.  For odd sizes its limiting discrepancy is
+aspect-$\kappa$ vector.  For odd sizes its limiting discrepancy is
 \[
  D_*:=\frac{5+12\sqrt5}{2304}
       =\frac{1+\sqrt5}{192}-\frac7{2304}<C_*.
@@ -508,7 +508,7 @@ Lemma~\ref{lem:midpoint-quadrature} give, for every
 $\tau\in\Ssym_4$,
 \[
  \frac{\#_\tau(\Sigma_{2E})-\binom{2E}{4}/24}{(2E)^3}
- \longrightarrow \frac{h_{4,\tau}(\alpha)}{96}.
+ \longrightarrow \frac{h_{4,\tau}(\kappa)}{96}.
 \]
 Equation~\eqref{eq:k4-aspect} says that the maximum absolute entry is
 $C_*$.
@@ -557,7 +557,7 @@ Substitution into the eight explicit classes following
 \[
  \max_{\tau\in\Ssym_4}
  \left|
- \frac{h_{4,\tau}(\alpha)}{96}
+ \frac{h_{4,\tau}(\kappa)}{96}
  +\frac{2\delta-1}{36}{\bf1}_{t=1}
  +\frac{1-2\delta}{36}{\bf1}_{t=4}
  +\frac{v^{t-1}(1-v)^{4-t}}
@@ -590,7 +590,7 @@ values inside the absolute value are
 \]
 For instance, the worked pattern $4213$ has
 $t=3$, $T_x=2$, $T_y=1$, and $\sum_iH_iV_i=0$.  Hence
-$h_{4,4213}(\alpha)/96=(1+\sqrt5)/192$; the shifted-row correction
+$h_{4,4213}(\kappa)/96=(1+\sqrt5)/192$; the shifted-row correction
 vanishes for $t=3$, while the unpaired-point correction is
 $1/256-1/144=-7/2304$.  Their sum is the final entry in the array,
 $5/2304+\sqrt5/192=D_*$.

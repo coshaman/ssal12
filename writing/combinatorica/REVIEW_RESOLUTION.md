@@ -1,12 +1,12 @@
 # Resolution of manuscript-only referee issues
 
-Date: 2026-09-02 KST.
+Date: 2026-09-03 KST.
 
 This is a claim-level disposition record, not a substitute for the manuscript proofs or the validation report.
 
 ## Current scope
 
-The active submission is a focused 29-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
+The active submission is a focused 29-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. The final statement also records the explicit fixed-pattern limsup coefficient `C_1(k)`, absolute density balance for `k=o(N^(1/3))`, and relative density balance for `k! k^3=o(N)`. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
 
 The superseded factorial, packet-transport, perturbation, square-obstruction, fixed-offset, and near-top programs remain outside the active paper. No abstract, theorem, conclusion, or availability statement depends on them.
 
@@ -39,6 +39,21 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
    `D(sigma_N)=O_alpha(log N)`. The resulting
    `O_(k,alpha)(N^(k-1) log N)` benchmark is therefore independently
    reconstructible from the cited literature without hidden uniformity claims.
+
+10. **The retained coefficient and growing-pattern consequences are stated at
+    their exact strength.** Corollary 6.2 takes the limit of the explicit
+    coefficient `C_rho(k)` as the near-square aspect tends to one, obtaining
+    `limsup_N delta_(Pi_N,k)/N^(k-1) <= C_1(k)` for each fixed `k`. Theorem 1.1
+    now also records the immediate relative consequence of its absolute density
+    estimate when `k! k^3=o(N)`. The proof notes that this regime satisfies the
+    estimate's size hypothesis eventually, and the scope and conclusion delimit
+    rather than contradict the new consequence.
+
+11. **The terminal notation audit is closed.** Section 8's optimal-aspect
+    constant is now `kappa=3-sqrt(5)`, distinct from both the Sós parameter in
+    the introduction and the composition variable `alpha` in the boundary
+    proof. The `A_m` inverse-position ledger now writes `A_m^(-1)` directly
+    instead of using an undeclared `rho`.
 
 ## Verification boundary
 
