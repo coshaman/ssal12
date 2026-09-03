@@ -1,248 +1,171 @@
-# Terminal review record
+# Terminal same-artifact review record
 
-Date: 2026-09-02 KST.
-Target: Combinatorica.
-Canonical source: `main.tex` with `sharp_four.tex`.
+Date: 2026-09-03 KST
+Target venue: Combinatorica
 
-## Current submission facts
+## Active immutable manuscript
 
-- Title: **Near-Balanced Permutations at Every Size**.
-- Final PDF: 30 US-letter pages, 11-point text, one-inch margins.
-- Submission source ZIP contains exactly `main.tex`, `sharp_four.tex`, and
-  `SOURCE_README.txt` and compiles independently.
-- The validation source ZIP uses only the Python standard library; a fresh
-  extraction runs 27 tests successfully. Its dedicated BLL audit uses a
-  formula-free geometric enumerator for grid sides two through seven and
-  matches the exact profile formula in every case. A relocated run under a
-  different `HOME` also repackages the suite and audit successfully.
-- Checksums for the writing release, validation release, and frozen archive
-  verify. Repeating each package command from unchanged source produces
-  byte-identical PDFs, ZIP archives, and text reports.
+- PDF: `writing/combinatorica/main.pdf`
+- SHA-256: `27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`
+- length: 29 pages
+- page geometry: US Letter, 612 x 792 points
+- source base commit: `0b615764d73f04d16bae0ccabca439fe766b7812`
+- prefreeze package tree: `79045425c7fda077e84e6c0d02f3d90473c40ea1`
+- `main.tex` blob: `780024d0a505677b6c49c2c6553d9e6eadbffc30`
+- `sharp_four.tex` blob: `cb44af58cf38a7ee0a4d5cc0b6ddbaf7af358150`
+- `validation/test_validation.py` blob: `fcb76d84d40e1f5f8686c3a468b46c60d94aaf66`
 
-## Mathematical re-review
+The blind initial audit inspected the preceding 30-page PDF before this project’s
+favorable review ledgers were read.  The initial PDF SHA-256 was
+`5795ca90b91f7f61d2b8b3f795421ebf3ce935545987536b97ca60dc37042b6c`.
+No manuscript edit has been made after the active candidate above was frozen.
+A future manuscript edit or PDF hash change invalidates every terminal verdict
+below.
 
-The repaired manuscript received the following independent read-only findings.
+## Changes made before the active freeze
 
-- **Proof-repair audit: PASS (confidence 0.90).**  Lemma 4.2 now gives the exact
-  ordered-tuple decompositions, enumerates every bad collision type, proves the
-  centered mass inequality, and retains the correct `2^k/k!` factor.
-  Proposition 8.2 now sums all admissible colours before applying core
-  uniformity; its partial-composition formula, one- and two-indicator density
-  replacements, and error orders were checked line by line.
-- **Full mathematical regression: no substantive blocker (confidence
-  0.88--0.95 across the top-level and specialist checks).**  The main theorem,
-  exact profiles, defect-two formula, aspect results, mechanical-selector
-  limit, dimension search, and odd completion survived symbolic and finite
-  checks.  One technical reviewer used the label **Accept** rather than Strong
-  Accept because that assignment intentionally excluded novelty and editorial
-  scoring; it identified no mathematical repair.
-- **BLL correction audit: PASS.**  The final Springer article, DOI
-  `10.1007/s00493-024-00127-x`, uses the same signed rotated-grid construction,
-  size parameter, and centered discrepancy statistic.  Direct enumeration and
-  the manuscript's exact table support `5/36 m^6 + O(m^4)` and disprove the
-  printed `2/9 m^6 + O(m^5)` coefficient for this construction.  The manuscript
-  now presents this as a direct construction-and-normalization comparison,
-  distinguishes the `m`- and `N=2m^2`-normalizations algebraically, and records
-  finite exact values at `m=2,3,4`.
-- **Integrated generalist/novelty review: Strong Accept (confidence about
-  0.80).**  It found no P0/P1 correctness issue and no directly competing
-  all-size log-free construction.
-- **Editorial and visual review: Strong Accept (confidence 0.91).**  The revised
-  title, primary/secondary contribution hierarchy, construction schematic,
-  collision example, and streamlined scope language resolved the prior
-  accessibility objections.  Full-page rendering found no clipping,
-  overlap, malformed float, or page-limit issue.
+The complete manuscript was read line by line.  Supported revisions:
 
-## Final risk-hardening re-review
+- tightened and reorganized the quasirandom-permutation literature paragraph;
+- separated the primary all-size contribution from the exact-profile and
+  four-point consequences;
+- stated conservatively that the main theorem, together with the
+  Beniamini--Lavee--Linial lower bound, closes their fixed-pattern exponent
+  question and removes the logarithm from Cooper’s all-size estimate;
+- removed repeated explanations of the collision mechanism, exact rectangle
+  formula, cancellation layer, and aspect dependence;
+- deleted a three-row rational-approximant illustration explicitly described as
+  unused in the proof;
+- compressed the conclusion and declarations without deleting a proof step,
+  displayed theorem formula, substantive theorem assertion, exact extremal
+  table, finite BLL check, or reference; and
+- strengthened Proposition 7.3 with the immediate quantitative consequence
+  already present in its proof:
+  `7/6 <= liminf max(g_k)/k <= limsup max(g_k)/k <= 5/3`.
 
-- A fresh hostile mathematical audit gave **Accept** (confidence `0.88`) with
-  no blocker or required edit. It identified only two places where another
-  line could help a cautious reader: the endpoint term in the two-indicator
-  Abel step and the constant in the continued-fraction rotation-gap estimate.
-  The final source now states the support interval, retained endpoint bound,
-  total-variation bound, recurrence
-  `q_(n+1) <= (A+1)q_n`, and resulting `2(A+1)/L` gap explicitly.
-- A qualitatively separate journal/editorial audit judged the manuscript
-  itself **Strong Accept**. It temporarily scored the frozen artifact Accept
-  because it caught an older validation ZIP whose audit still said `not run`
-  for `m=5,6,7`. That was a concrete release-synchronization finding, not a
-  paper defect. The release was regenerated; ZIP/live-source equality,
-  checksums, and formula-free direct profile matches for every `2 <= m <= 7`
-  now pass.
-- A bounded post-fix worker completed those mechanical checks but was
-  interrupted before returning a final score, so it is not counted as a vote.
-  The same checks were rerun directly against the final release, including
-  Ghostscript PDF rendering and repeated byte-identical package builds.
+The last item was found by the first structural-expansion terminal pass.  It
+uses the displayed `A_(m,q)` witness formula for the lower endpoint and
+`T_x+T_y <= 2(k-2)`, `S >= -(k-1)` for the upper endpoint.  Because it was a
+manuscript edit, every verdict on the prior 29-page PDF with SHA-256
+`54640f7c7ae11a44f7881710ee4ae2fa8b04b003114156d5513bc8738b4d1997`
+was discarded and all complete-paper gates were restarted.
 
-## Artifact issue found and repaired
+## Length and scope decision
 
-The first artifact pass correctly withheld approval for three release-hygiene
-problems: a host-local author-metadata path, host-local temporary paths in the
-packaged validation script, and stale `25 pages` / `25 tests` statements in this
-record.  They were repaired as follows.
+The current Combinatorica instructions impose a 30-page ceiling including
+front matter, references, figures, and tables, with at least 11-point type,
+US-Letter paper, and one-inch margins.  The active candidate is 29 pages and
+uses the prescribed geometry.  A representative sample of 25 recent published
+Combinatorica articles had median 29 pages, mean 26.52, interquartile range
+20--32, and range 8--41; this is context, not a target substituted for the
+official ceiling.
 
-- The release document no longer exposes a local filesystem path.
-- Build and package scripts derive a unique temporary directory from
-  `SSAL12_TMP_ROOT`, `TMPDIR`, or `$HOME/tmp/tasks`; no host-absolute path is
-  embedded in either release.
-- This record now reports 29 pages and 27 tests.
-- The previously untracked consolidation is recorded in version control rather
-  than depending on the working tree.
+The one-page reduction from 30 to 29 came from redundant prose and the unused
+illustration, not typography or proof deletion.  Sections 7--8 remain roughly
+17 pages because they contain distinct, load-bearing results: the exact
+composition/colour-word formula, the defect-two local ledger, square extrema,
+fixed-aspect optimization, the exact four-point square profile and BLL
+comparison, shifted mechanical selectors, boundary quadrature, bounded-type
+rotation, deterministic dimension selection, and even/odd all-size limits.
+Deleting or relocating these arguments would weaken self-containedness and
+proof auditability.  No further compression identified in the audit was both
+material and genuinely lossless.
 
-The finite tests support, but do not replace, the manuscript proofs.  In
-particular, the partial-row test checks the exact composition identity for a
-nontrivial incomplete row, while the asymptotic density replacement is proved
-in the manuscript by two explicit Abel-summation steps and bounded prefix
-discrepancy.  The separate coefficient audit compares complete direct
-enumeration with the exact square-profile formula through grid side seven.
+## Prefreeze verification
 
-## Final manuscript-only acceptance hardening
+- `build.sh`: `BUILD_OK pages=29`; no overfull boxes, duplicate labels,
+  unresolved references, or unresolved citations.
+- Live standard-library validation: 28 tests passed.
+- Fresh validation-source extraction: the same 28 tests passed.
+- New targeted regression: exact `A_(m,q)` witness statistics, displayed
+  formula, positivity, and upper bracket for `2 <= m <= 20`, `0 <= q <= 5`.
+- Dedicated BLL audit: passed live and from the fresh archive; direct geometric
+  profiles match the exact formula for side lengths two through seven.
+- The submission source archive compiles independently to a 29-page US-Letter
+  PDF.
+- Writing packaging was run twice with identical hashes; validation packaging
+  was run twice with identical hashes.
+- Release and working manuscript PDFs are byte-identical.
+- Every font is embedded, Ghostscript parses the release PDF, and no raster or
+  embedded-file dependency is present.
+- All 29 release pages were rendered and inspected; pages 16--18 were also
+  inspected individually after the Proposition 7.3 strengthening.  No clipping,
+  overlap, malformed equation/table, bad page break, bibliography truncation,
+  or incomplete final page was found.
+- `git diff --check` passed.
 
-A fresh referee-style read found one true expositional error and several
-compressed proof transitions.  The active 29-page source now:
+Release hashes:
 
-- gives the exact cardinality
-  `2^k r (k-1)! binom(a,k-1) binom(b-1,k-1)` of the clean partial-row
-  class and distinguishes its possible `Theta_k(E^(k-1/2))` size from its
-  `O_k(E^(k-1))` centred profile;
-- separates repeated labelled points, repeated cells, and one-axis
-  collisions, and treats the repeated-cell mixed defect-two case before the
-  independent forced-colour argument;
-- displays the complete `A_m` interval ledger and the endpoint behavior under
-  the appended block;
-- makes boundary-leading colour aggregation explicit, retaining the full
-  admissible-colour sum before invoking uniformity;
-- replaces the odd inserted-point heuristic by the exact complete-core count
-  `2^3 binom(a,3) binom(ell,t-1) binom(b-ell,4-t) + O(b^5)` and states the
-  finite-pattern uniformity needed to pass the maximum through the limit; and
-- supplies direct composition ledgers and a local-statistic audit for the two
-  extremal four-patterns before converting the BLL coefficient from grid side
-  to permutation size;
-- maps every one of the 24 four-patterns into the eight aspect classes used in
-  the extremal comparison; and
-- places a complete four-row degree-and-centering audit at the start of the
-  boundary-leading reduction, explicitly separating clean, defect-one, and
-  lower-order composition strata.
+- `manuscript.pdf`: `27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`
+- `submission-source.zip`: `491146bd26c5a1445cdbd6fef1dc3f28a698e5f5bbf18f3dbd4c1deed86cd8d5`
+- writing `CHECKSUMS.sha256`: `4efa67b4496a078b2c4dc550b29a77f368f49048dae9db9bbc48ece4b03e3dde`
+- `validation-source.zip`: `e20ddbd7500c238c461fd2e1b7c61fcb58bbc96e39db038aa8cf17ccf42752e1`
+- `TEST_RESULTS.txt`: `7f0626d67cd59b1905b05ff6a5256a6a75e869326643320c792f3690166ebca0`
+- `BLL_COEFFICIENT_AUDIT.txt`: `6b1ff6faeeda1829940aaa7b3e590ef7e7ba68d7af0c4c2701b2ba48601020db`
+- validation `CHECKSUMS.sha256`: `50e24d1b4e2aff976d6ab6aa6e551c8d8b7e3d8b969d97d6e95ab1adabdd701f`
 
-The rebuilt article remains within the 30-page venue limit.  All 27 tests, the
-formula-free BLL audit, fresh source-archive compilation, release checksums, and
-visual inspection of the modified pages pass.
+## Disposition of a prior false-positive review
 
-## Final closure review
+One complete editorial read of the invalidated predecessor alleged that the
+clean-boundary coefficient lost a factor `2^(k-1)` between equations (9) and
+(10).  The objection compared an `E^(k-1)` coefficient with an `N^(k-1)`
+coefficient.  The proof explicitly has `N=2E`, so
 
-A final paper-only Combinatorica closure review returned
-`strong_accept/no_revision`.  It confirmed that Remark 7.5 now identifies the
-common construction and statistic, performs both grid-side and permutation-size
-normalizations, states that the correction changes the displayed constant but
-not the `O(N^3)` order, and supplies finite cross-checks.  It also confirmed that
-the complete 24-pattern aspect table is present and that the 29-page manuscript
-satisfies the official 30-page limit.  No mandatory revision remained.
+`2^k m_k E^(k-1) / N^(k-1) = 2 m_k`.
 
-## Additional paper-only auditability hardening
+For `k=3`, this changes the normalized clean term from the alleged `8/9` to the
+printed `2/9`.  The finding was therefore not supportable and was not counted
+as a gate pass; a fresh full editorial gate was commissioned on the active
+artifact.
 
-A later hostile read did not produce a counterexample but identified two places
-where a referee still had to reconstruct a short bijection.  The active source
-now removes that burden.  Lemma 4.2 enumerates the four colour pairs on an
-$x$-edge, proves the two-to-one realization count for either resolution, invokes
-the symmetric $y$-edge statement, and explains explicitly why the matching and
-repeated-cell hypotheses make all edge constraints independent.  It further
-separates one fixed joint resolution from the full colour set: each resolution
-has $2^{k-m}$ realizing words, the $2^m$ resolution classes partition all $2^k$
-words, and multiplication of its jitter probability $2^{-m}$ by the
-normalization $2^k$ gives the same mass.  In Proposition 8.2, the
-defect-one density-replaced term is now factored as a scalar
-$\gamma_{\alpha,\beta}$ times a complete-row profile
-$U_{\alpha,\beta}(\tau)$; Lemma 4.1 makes the latter independent of $\tau$, so
-its centred contribution vanishes transparently.  The article remains 29 pages,
-and clean and fresh-archive builds retain embedded fonts, US-letter format, and
-no unresolved references, duplicate labels, or overfull boxes.  A hostile
-closure reread of the corrected normalization returned
-`strong_accept/no_revision`, explicitly confirming that the $2^m$ classes
-partition all $2^k$ words and that no multiplicity or normalization ambiguity
-remains.
+## Same-artifact terminal gates
 
-## Post-closure literature auditability
+All three roles independently received only the active PDF and their complete-
+paper contract, and were required to verify the hash and page count.
 
-A skeptical delta referee asked that the previous all-size benchmark expose all
-quantifiers, normalizations, and implicit-constant dependencies rather than
-leaving them inside the cited proofs.  The introduction now states Cooper's
-uniform comparison for every $k$, $N$, and $\pi\in\mathfrak S_N$, defines the
-unnormalized interval discrepancy $D(\pi)$, fixes
-$\alpha=(\sqrt5-1)/2$, defines the all-size S\'os family by ranking fractional
-parts, and writes the resulting constant dependence as $O_{k,\alpha}$.
+- hostile mathematical gate: **strong accept**, **no revision**, confidence
+  `0.97`, complete-paper coverage, gate passed; no findings.  Bounded spot
+  checks independently confirmed the collision formulas, defect-two extrema,
+  `A_{m,q}` ledger, square profiles, and odd limiting maximum.
+- Combinatorica editorial/production gate: **strong accept**, **no revision**,
+  confidence `0.94`, complete-paper coverage, gate passed.  It judged Sections
+  7--8 to earn their roughly 17 pages and found further compression likely to
+  weaken auditability rather than improve focus.
+- structural-strengthening/tightness/priority gate: **strong accept**, **no
+  revision**, confidence `0.92`, complete-paper coverage, gate passed; no findings.
 
-A fresh isolated zero-tolerance review of that final text returned
-`strong_accept/no_revision` with confidence `0.93` and no mandatory findings.
-It specifically confirmed the discrepancy normalization, quantifier and
-constant uniformity, tie-free S\'os definition, and the logical use of Cooper's
-cited results.  The final page-2 layout remains clean and the article remains
-29 pages.
+The expansion gate closed each potentially material frontier:
 
-A delayed wording review then asked that the comparison distinguish an explicit
-family from an explicit constant and avoid suggesting that Cooper's logarithm
-is intrinsic.  The final primary-contribution paragraph now states the exact
-domain $N\ge k\ge4$, repeats the finite-size inequality for $(\Pi_N)$, scopes
-both asymptotics to fixed $k$ and fixed $\alpha$, and says only that the new
-family improves Cooper's corresponding upper bound by a logarithmic factor.
-A fresh zero-tolerance review of this final wording returned
-`strong_accept/no_revision` with confidence `0.96` and no mandatory findings.
+- a universal constant below `14/3` does not follow because the independent
+  boundary union bound approaches that value;
+- sharpening the `7/6`--`5/3` square-profile bracket requires a new structural
+  relation between a permutation and its inverse;
+- the paper already states the available growing-pattern regimes, including
+  relative balance under `k! k^3=o(N)`;
+- fixed-aspect all-size completion for `k>=5` would require new control of the
+  odd-padding interior-rank vector;
+- six terminology-diverse searches plus primary-source checks found no
+  competing all-size log-free profile-discrepancy or exact signed-grid result;
+- the fixed-aspect and four-point claims are correctly qualified and do not
+  overstate global optimality.
 
-## 2026-09-03 terminal re-review after final refinements
+## Remaining uncertainty and external authority
 
-The terminal editorial audit first identified two local notation defects: the
-symbol `alpha` had been reused both for the Sós parameter and the optimal
-four-point aspect, and the `A_m` inverse-position ledger used an undeclared
-`rho`.  The paper now writes the optimal aspect as
-`kappa=3-sqrt(5)`, writes `A_m^(-1)` directly throughout that ledger, and
-calls `6,12,...,6(m-1)` its peak positions rather than its “values.”
-Fresh build and visual inspection confirmed these repairs; at that stage the
-article remained 29 pages.
+The searches found no direct competing all-size log-free permutation-profile
+construction or exact signed-rectangle/aspect result, but finite literature
+search cannot certify universal priority.  The BLL coefficient comparison is
+independently checked but has not been externally confirmed by those authors.
+Combinatorica significance and acceptance remain editorial judgments.  All
+four authors must approve this exact revised PDF and final cover letter before
+submission.  No upload, submission, public release, license acceptance, or
+third-party communication was performed or authorized by this work.
 
-A fresh isolated Combinatorica editorial/auditability referee then returned
-`strong_accept/no_revision` with confidence `0.95`, no major findings, and no
-minor findings.  It expressly confirmed the title and abstract, claim
-hierarchy, notation, source/PDF synchronization, finite ledgers, Section 8
-architecture, bibliography, declarations, typography, and compliance with the
-30-page limit.
+## Bounded conclusion
 
-A qualitatively distinct hostile mathematical delta referee then returned
-`strong_accept/no_revision` with confidence `0.98`, again with no major or
-minor findings.  It verified the uniform relative density consequence, the
-even/odd cancellation in the fixed-pattern coefficient corollary, and the
-semantic correctness of the
-`kappa` and `A_m^(-1)` notation repairs.  No manuscript revision remains.
-
-## Delayed-expansion closure
-
-A delayed pre-revision technical audit exposed one further quantitative
-consequence latent in the exact finite coefficient.  Corollary 6.2 now gives
-the uniform prefactor
-`14/3+O(1/k+k^2/N)` for `k->infinity` and `k=o(N^(1/2))`; the paper also
-makes the standardization example, unpaired color-zero keys, nonintegral
-ordinate, and full 24-pattern coverage explicit.
-
-A fresh hostile technical referee returned `strong_accept/no_revision` with
-confidence `0.97`, no major findings, and no minor findings.  It rederived the
-even/odd transfer, aspect expansion, exact `14/3` coefficient, and binomial
-normalization.  A separate severe Combinatorica editorial referee returned
-`strong_accept/no_revision` with confidence `0.98`, again with no major or
-minor findings.  It confirmed that the result earns its page cost, that the
-new auditability sentences are useful rather than clutter, and that the
-synchronized 30-page artifact remains publication-ready.
-
-A final delayed minor finding concerned the word “values” in the inverse-peak
-sentence.  After replacing it by “peak positions,” a fresh hostile delta
-referee returned `strong_accept/no_revision` with confidence `0.99`, no major
-findings, and no minor findings.  It checked the inverse ledger, the $m=2$
-edge case, and the deductions $X=2$ and $Y=m-1$ directly in the rebuilt PDF.
-
-## Remaining external gate
-
-All author-side facts needed in the manuscript are now confirmed: the displayed
-author block, current-manuscript approval, originality and non-simultaneous
-submission, the BLL comparison, no funding, no acknowledgments, and no
-financial or non-financial conflicts. The declarations are printed in the
-manuscript and recorded in `AUTHOR_CONFIRMATION_REQUIRED.md`.
-
-External submission was expressly **not authorized yet**. Do not upload, publish,
-accept a license, or contact third parties until that authority is given.
+For the exact 29-page PDF with SHA-256
+`27e60040442ee19436603f5534d0acffabb50f79716c818fe241f1c9e8aa0d84`, the
+completed same-artifact gates found no supportable major or minor manuscript
+revision.  The author-side manuscript and reproducibility package are ready to
+proceed to exact-candidate author confirmation and portal preparation.  This is
+a bounded conclusion about the inspected artifact and evidence, not a guarantee
+of priority, editorial selection, peer-review outcome, or journal acceptance.

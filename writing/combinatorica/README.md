@@ -11,10 +11,11 @@ Target: **Combinatorica**.
 
 The journal's official Instructions to Authors dated 2024-06-27 provide no custom LaTeX class. They require a vanilla manuscript of at most 30 pages in 11-point LaTeX on US letter paper with one-inch margins. `main.tex` starts from that official format contract rather than from an inherited project template.
 
-Official sources checked 2026-09-01:
+Official sources checked 2026-09-03:
 
 - https://link.springer.com/journal/493/submission-guidelines
 - https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/95445_1085900_493_CCA_Instructions_to_authors_20240627.pdf
+- https://combinatorica.hu/#submit
 
 ## Canonical files
 
@@ -37,7 +38,7 @@ is a writing source.
 ./build.sh
 ```
 
-The resulting PDF is `main.pdf`. A successful build must have 30 or fewer pages and no unresolved references or citations.
+The resulting PDF is `main.pdf`. The current candidate has 29 pages. A successful build must have 30 or fewer pages and no unresolved references or citations.
 
 ## Freeze a submission package
 

@@ -6,9 +6,29 @@ This is a claim-level disposition record, not a substitute for the manuscript pr
 
 ## Current scope
 
-The active submission is a focused 30-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. The final statement also records the explicit fixed-pattern limsup coefficient `C_1(k)`, the quantitative growing-pattern prefactor `14/3+O(1/k+k^2/N)` for `k=o(N^(1/2))`, absolute density balance for `k=o(N^(1/3))`, and relative density balance for `k! k^3=o(N)`. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
+The active submission is a focused 29-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. The final statement also records the explicit fixed-pattern limsup coefficient `C_1(k)`, the quantitative growing-pattern prefactor `14/3+O(1/k+k^2/N)` for `k=o(N^(1/2))`, absolute density balance for `k=o(N^(1/3))`, and relative density balance for `k! k^3=o(N)`. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
 
 The superseded factorial, packet-transport, perturbation, square-obstruction, fixed-offset, and near-top programs remain outside the active paper. No abstract, theorem, conclusion, or availability statement depends on them.
+
+## 2026-09-03 complete-paper compression audit
+
+A blind read of all 30 pages preceded consultation of this ledger.  It found no
+demonstrated mathematical defect.  The supported edits merged repeated
+literature and contribution summaries, removed two sentences that merely
+restated displayed consequences, compressed the conclusion and declarations,
+and deleted one illustrative three-row rational-approximant table whose text
+explicitly said that it was not used in the proof.  No displayed theorem
+formula, substantive theorem assertion, proof step, definition, exact extremal
+table, finite BLL cross-check, or reference was removed.  The rebuilt paper is
+29 pages, leaving one page of
+revision slack.
+
+Sections 7--8 still occupy roughly 17 pages because they carry the exact
+composition formula, defect-two classification, all-pattern aspect
+optimization, shifted-boundary asymptotics, deterministic dimension search,
+and odd-order limit.  Removing either section, or compressing the composition,
+Abel-summation, Diophantine, and 24-pattern ledgers further, would weaken the
+stated structural theorems or their paper-only auditability.
 
 ## Resolved technical blockers
 
@@ -67,24 +87,34 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
     nonintegral, and states that the final pattern-table multiplicities cover all
     24 four-point patterns.
 
+13. **The square-profile growth rate now records the constants already present
+    in its proof.**  For the witnesses `A_(m,q)`, the displayed formula gives
+    `g_k(A_(m,q))=7k/6+O(1)`.  Conversely, `T_x+T_y<=2(k-2)` and
+    `S>=-(k-1)` give `g_k(tau)<=(5k-1)/3`.  Proposition 7.3 therefore records
+    the immediate bracket `7/6 <= liminf max(g_k)/k <= limsup max(g_k)/k <=
+    5/3`, replacing a bare order-of-growth statement without claiming that
+    either endpoint is sharp.
+
 ## Verification boundary
 
-The manuscript proofs are self-contained. The standard-library validation suite supplies regression evidence only. It has 27 passing tests, including two checks targeted at the repaired Proposition 8.2 argument:
+The manuscript proofs are self-contained. The standard-library validation suite supplies regression evidence only. It has 28 passing tests, including two checks targeted at the repaired Proposition 8.2 argument and one targeted at the quantitative Proposition 7.3 bracket:
 
-- uniformity of the distinguished largest-row defect-one subclasses; and
-- exact equality between direct partial-row profiles and the complete composition/colour-word formula.
+- uniformity of the distinguished largest-row defect-one subclasses;
+- exact equality between direct partial-row profiles and the complete composition/colour-word formula; and
+- exact witness statistics and the upper bracket for `A_(m,q)` over `2<=m<=20` and `0<=q<=5`.
 
 The packaged `BLL_COEFFICIENT_AUDIT.txt` is reproduced identically from the live
 tree and a fresh source-ZIP extraction; direct enumeration agrees with the
 exact profile formula for grid sides two through seven.
 
-The submission source archive recompiles independently. The released PDF has 30 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
+The submission source archive recompiles independently. The released PDF has 29 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
 
 ## External gate
 
-The author block, current manuscript, originality/non-simultaneous-submission
-status, BLL coefficient comparison, no-funding/no-acknowledgment statements,
-and conflict declaration are confirmed. External submission remains expressly
-unauthorized; no upload, third-party communication, public release, or license
-acceptance may occur until separate authority is given. See
-`AUTHOR_CONFIRMATION_REQUIRED.md`.
+The author block, pre-revision mathematical content,
+originality/non-simultaneous-submission status, BLL coefficient comparison,
+no-funding/no-acknowledgment statements, and conflict declaration are
+confirmed.  Approval by all authors of the exact revised candidate remains a
+submission gate. External submission remains expressly unauthorized; no
+upload, third-party communication, public release, or license acceptance may
+occur until separate authority is given. See `AUTHOR_CONFIRMATION_REQUIRED.md`.

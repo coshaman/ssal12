@@ -1,10 +1,12 @@
 # Venue requirements: Combinatorica
 
-Checked: 2026-09-02 KST.
+Checked: 2026-09-03 KST.
 
 Authoritative journal page: https://link.springer.com/journal/493/submission-guidelines
 
 Authoritative instructions PDF: https://media.springer.com/full/springer-instructions-for-authors-assets/pdf/95445_1085900_493_CCA_Instructions_to_authors_20240627.pdf
+
+Current society submission page: https://combinatorica.hu/#submit
 
 Authoritative aims and scope: https://link.springer.com/journal/493/aims-and-scope
 
@@ -35,6 +37,16 @@ probability/computing-centered alternatives fit the paper less directly.
 - MSC codes and author affiliations/e-mails included.
 
 ## Published-paper convention check
+
+A separate current length sample used the first 25 articles listed under
+"Published: 2026" on the journal's society page and inspected the publisher
+PDFs, not landing-page estimates.  Production page counts were
+`41,31,39,19,37,24,26,31,25,30,12,25,16,20,33,29,31,8,32,34,31,32,21,16,20`:
+median 29, mean 26.52, interquartile range 20--32, and range 8--41.  These are
+publisher-layout pages and therefore not a substitute for the 30-page
+submission rule.  They do show that the present 29-page, author-formatted
+candidate is ordinary in reading burden while retaining one page of revision
+slack.
 
 Fourteen complete, published Combinatorica PDFs were inspected on 2026-09-02,
 not merely their web landing pages.  The sample spans 2025--2026 articles of
@@ -87,9 +99,9 @@ an explicit corresponding author, abstract, keywords, MSC, double-Arabic theorem
 numbering, and numbered references.  Equal-contribution notes are retained because
 they are confirmed article-specific metadata even though none of the 14 sampled
 papers needed such a note.  Authenticated ORCIDs belong in EditFlow metadata, not
-selectively in the PDF.  The prior generic `Data availability` paragraph was
-removed: no dataset exists, the journal instructions do not require the paragraph,
-the direct predecessor omits it, and 10 of the 14 sampled papers omit it.
+selectively in the PDF.  The concise `Data availability` sentence is retained to state explicitly that
+no dataset exists and that the auxiliary finite computations are not premises
+of the proofs; it makes no artifact-availability claim.
 
 ## Submission-system facts
 

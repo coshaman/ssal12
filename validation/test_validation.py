@@ -336,6 +336,45 @@ class LeadingTermTests(unittest.TestCase):
                 self.assertEqual(sum(leading.values(), Fraction(0)), 0)
                 self.assertEqual(square_leading_discrepancy(k), coefficient)
 
+    def test_square_growth_witness_and_upper_bracket(self) -> None:
+        def witness(m: int, q: int) -> tuple[int, ...]:
+            values = [6 * m - 3 - 6 * j for j in range(m)]
+            values += [8 + 6 * j for j in range(m - 1)] + [6 * m - 2]
+            values += [6 * m - 8 - 6 * j for j in range(m - 1)] + [2]
+            values += [7 + 6 * j for j in range(m - 1)] + [6 * m - 1]
+            values += [6 * m - 7 - 6 * j for j in range(m - 1)] + [1]
+            values += [6 + 6 * j for j in range(m - 1)]
+            values += list(range(6 * m, 6 * m + q))
+            return tuple(value - 1 for value in values)
+
+        for m in range(2, 21):
+            for q in range(6):
+                pattern = witness(m, q)
+                k = 6 * m - 1 + q
+                with self.subTest(m=m, q=q):
+                    self.assertEqual(sorted(pattern), list(range(k)))
+                    t_x, t_y, peaks_x, peaks_y, interaction = _local_statistics(pattern)
+                    self.assertEqual(
+                        (t_x, t_y, peaks_x, peaks_y, interaction),
+                        (k - 4, k - m - 1, 2, m - 1, -4 * (m - 1) + q),
+                    )
+                    g_value = (
+                        t_x
+                        + t_y
+                        + Fraction(11 - 4 * k, 3)
+                        - Fraction(k, k - 1) * interaction
+                    )
+                    expected = (
+                        Fraction(k + 1, 3)
+                        + m
+                        - 2
+                        + Fraction(q, 3)
+                        + Fraction(k * (4 * m - 4 - q), k - 1)
+                    )
+                    self.assertEqual(g_value, expected)
+                    self.assertGreater(g_value, Fraction(k + 1, 3))
+                    self.assertLessEqual(g_value, Fraction(5 * k - 1, 3))
+
     def test_local_defect_two_formula_matches_composition_formula(self) -> None:
         for k in range(2, 7):
             with self.subTest(k=k):

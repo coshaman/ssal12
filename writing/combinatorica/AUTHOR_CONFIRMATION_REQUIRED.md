@@ -1,11 +1,17 @@
 # Author confirmations and remaining submission authority
 
-The technical package is complete. The following facts were confirmed in the
-project session on 2026-09-02 KST; no placeholder attestation is used.
+The following facts were confirmed in the project session on 2026-09-02 KST
+for the pre-revision candidate; no placeholder attestation is used.  The
+2026-09-03 pass tightened exposition and added to Proposition 7.3 the
+quantitative asymptotic bracket, with its direct witness-and-support derivation;
+it did not change the primary all-size theorem or any pre-existing proof
+conclusion.  All authors must approve the exact revised PDF and cover letter
+before submission.
 
-## Confirmed for the current manuscript
+## Confirmed project facts
 
-- All four authors approve the current manuscript.
+- All four authors approved the pre-revision mathematical content; approval of
+  the exact revised candidate remains a submission gate.
 - The displayed author block, affiliations, e-mails, equal-contribution pairs,
   and Jihoon Kim's corresponding-author designation are approved exactly as
   printed.
@@ -42,6 +48,9 @@ followed by Geonwoo Kim and Woojun Jeong as an equal second tier.
 was expressly withheld for now. Repository preparation and manuscript approval
 do not authorize an upload, public release, license acceptance, or communication
 on another author's behalf.
+
+Before any submission, record all four authors' approval of the exact candidate
+PDF and the final cover letter.
 
 ## Optional or portal-dependent items
 

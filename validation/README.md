@@ -11,7 +11,8 @@ The tests exercise only claims retained by the current 29-page submission:
   leading subclasses produced by density replacement, and the complete
   partial-row composition identity used in the repaired boundary proof;
 - exact complete-rectangle profiles and square leading coefficients;
-- the local defect-two formula and mixed-statistic expectation;
+- the local defect-two formula, mixed-statistic expectation, and the exact
+  `A_(m,q)` witness ledger behind the quantitative `7/6`--`5/3` bracket;
 - square-aspect minimality for sampled reciprocal aspects through order nine and
   the strict four-point nonsquare exception;
 - the two normalized inequalities yielding the global `14/3` coefficient;
