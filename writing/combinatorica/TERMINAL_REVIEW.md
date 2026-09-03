@@ -7,7 +7,7 @@ Canonical source: `main.tex` with `sharp_four.tex`.
 ## Current submission facts
 
 - Title: **Near-Balanced Permutations at Every Size**.
-- Final PDF: 29 US-letter pages, 11-point text, one-inch margins.
+- Final PDF: 30 US-letter pages, 11-point text, one-inch margins.
 - Submission source ZIP contains exactly `main.tex`, `sharp_four.tex`, and
   `SOURCE_README.txt` and compiles independently.
 - The validation source ZIP uses only the Python standard library; a fresh
@@ -207,8 +207,27 @@ architecture, bibliography, declarations, typography, and compliance with the
 A qualitatively distinct hostile mathematical delta referee then returned
 `strong_accept/no_revision` with confidence `0.98`, again with no major or
 minor findings.  It verified the uniform relative density consequence, the
-even/odd cancellation in Corollary 6.2, and the semantic correctness of the
+even/odd cancellation in the fixed-pattern coefficient corollary, and the
+semantic correctness of the
 `kappa` and `A_m^(-1)` notation repairs.  No manuscript revision remains.
+
+## Delayed-expansion closure
+
+A delayed pre-revision technical audit exposed one further quantitative
+consequence latent in the exact finite coefficient.  Corollary 6.2 now gives
+the uniform prefactor
+`14/3+O(1/k+k^2/N)` for `k->infinity` and `k=o(N^(1/2))`; the paper also
+makes the standardization example, unpaired color-zero keys, nonintegral
+ordinate, and full 24-pattern coverage explicit.
+
+A fresh hostile technical referee returned `strong_accept/no_revision` with
+confidence `0.97`, no major findings, and no minor findings.  It rederived the
+even/odd transfer, aspect expansion, exact `14/3` coefficient, and binomial
+normalization.  A separate severe Combinatorica editorial referee returned
+`strong_accept/no_revision` with confidence `0.98`, again with no major or
+minor findings.  It confirmed that the result earns its page cost, that the
+new auditability sentences are useful rather than clutter, and that the
+synchronized 30-page artifact remains publication-ready.
 
 ## Remaining external gate
 

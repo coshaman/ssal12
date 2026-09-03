@@ -6,7 +6,7 @@ This is a claim-level disposition record, not a substitute for the manuscript pr
 
 ## Current scope
 
-The active submission is a focused 29-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. The final statement also records the explicit fixed-pattern limsup coefficient `C_1(k)`, absolute density balance for `k=o(N^(1/3))`, and relative density balance for `k! k^3=o(N)`. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
+The active submission is a focused 30-page article. Its primary result is one explicit, pattern-length-independent permutation family attaining `O_k(N^(k-1))` profile discrepancy at every integer size. The final statement also records the explicit fixed-pattern limsup coefficient `C_1(k)`, the quantitative growing-pattern prefactor `14/3+O(1/k+k^2/N)` for `k=o(N^(1/2))`, absolute density balance for `k=o(N^(1/3))`, and relative density balance for `k! k^3=o(N)`. Exact complete-rectangle profiles, fixed-aspect optimization, and the exceptional four-pattern completion are structural consequences of the same signed-grid mechanism.
 
 The superseded factorial, packet-transport, perturbation, square-obstruction, fixed-offset, and near-top programs remain outside the active paper. No abstract, theorem, conclusion, or availability statement depends on them.
 
@@ -41,7 +41,7 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
    reconstructible from the cited literature without hidden uniformity claims.
 
 10. **The retained coefficient and growing-pattern consequences are stated at
-    their exact strength.** Corollary 6.2 takes the limit of the explicit
+    their exact strength.** Corollary 6.3 takes the limit of the explicit
     coefficient `C_rho(k)` as the near-square aspect tends to one, obtaining
     `limsup_N delta_(Pi_N,k)/N^(k-1) <= C_1(k)` for each fixed `k`. Theorem 1.1
     now also records the immediate relative consequence of its absolute density
@@ -55,6 +55,17 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
     proof. The `A_m` inverse-position ledger now writes `A_m^(-1)` directly
     instead of using an undeclared `rho`.
 
+12. **The delayed expansion audit has been exhausted.**  The exact normalized
+    finite coefficient now yields a separate uniform growing-pattern corollary:
+    for `k -> infinity` and `k=o(N^(1/2))`, the density-error prefactor is
+    `14/3+O(1/k+k^2/N)`, improving the earlier coarse `7` to
+    `14/3+o(1)` throughout that regime and identifying `k=o(N^(1/3))` as
+    the subregime in which the absolute density error tends to zero.  The paper
+    also gives a concrete standardization example, explicitly extends the
+    odd-size key formulas to the unpaired color `0`, proves that its ordinate is
+    nonintegral, and states that the final pattern-table multiplicities cover all
+    24 four-point patterns.
+
 ## Verification boundary
 
 The manuscript proofs are self-contained. The standard-library validation suite supplies regression evidence only. It has 27 passing tests, including two checks targeted at the repaired Proposition 8.2 argument:
@@ -66,7 +77,7 @@ The packaged `BLL_COEFFICIENT_AUDIT.txt` is reproduced identically from the live
 tree and a fresh source-ZIP extraction; direct enumeration agrees with the
 exact profile formula for grid sides two through seven.
 
-The submission source archive recompiles independently. The released PDF has 29 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
+The submission source archive recompiles independently. The released PDF has 30 US-letter pages, 11-point source, one-inch margins, embedded fonts, no unresolved references or citations, no duplicate labels, and no overfull boxes. The submission-source ZIP and release checksums were regenerated from the current writing source and are byte-identical on repeated runs from unchanged source.
 
 ## External gate
 

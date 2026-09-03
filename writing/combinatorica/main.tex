@@ -93,6 +93,7 @@ records their relative order.  If $\pi\in\Ssym_N$ and
 $i_1<\cdots<i_k$, the induced pattern is
 $\operatorname{st}(\pi(i_1),\ldots,\pi(i_k))$.  Write $\#_\tau(\pi)$
 for the number of $k$-subsets of positions inducing $\tau\in\Ssym_k$.
+For example, $\operatorname{st}(4,1,3)=312$.
 The $k$-profile of $\pi$ is the vector of these $k!$ counts.  We study
 \[
  \delta_{\pi,k}=
@@ -895,6 +896,36 @@ Dividing the refined discrepancy bound gives
 The condition $k!k^3=o(N)$ implies $N\ge2k^2+1$ eventually; multiplying
 \eqref{eq:growing-k-absolute} by $k!$ then gives the relative assertion.
 
+\begin{corollary}[growing-pattern coefficient]\label{cor:growing-coefficient}
+If $k=k(N)\to\infty$ and $k=o(N^{1/2})$, then, uniformly over
+$\tau\in\Ssym_k$,
+\[
+ \left|\frac{\#_\tau(\Pi_N)}{\binom Nk}-\frac1{k!}\right|
+ \leq\left(\frac{14}{3}
+ +O\!\left(\frac1k+\frac{k^2}{N}\right)\right)\frac{k^3}{N},
+\]
+where the implied constant is absolute.  Thus the prefactor $7$ in
+\eqref{eq:growing-k-absolute} improves to $14/3+o(1)$ throughout this regime;
+in its balancing subregime $k=o(N^{1/3})$, the density error tends to zero.
+\end{corollary}
+
+\begin{proof}
+Put $M=2\lfloor N/2\rfloor$ and $E=M/2$.  The hypothesis gives
+$k\le2ab$ eventually, so the even estimate and its odd completion give
+$\delta_{\Pi_N,k}\le C_{\rho_E}(k)N^{k-1}$.  By \eqref{eq:shape},
+$ab\asymp N$ and
+\[
+ \rho_E+\rho_E^{-1}-2=\frac{(b-a)^2}{ab}=O(N^{-1}),
+ \qquad
+ \frac{k!C_{\rho_E}(k)}{k^3}
+ =\frac{14}{3}+O\!\left(\frac1k+\frac1N\right),
+\]
+the second estimate following from the exact normalized expression after
+\eqref{eq:C-rho}.  Finally,
+$\binom Nk=(N^k/k!)(1+O(k^2/N))$ uniformly for $k=o(N^{1/2})$.
+Division proves the claim.
+\end{proof}
+
 \begin{corollary}[explicit fixed-pattern coefficient]\label{cor:fixed-coefficient}
 For every fixed $k\ge2$,
 \[
@@ -1571,10 +1602,12 @@ nonuniform collision layer, verifies the square normalization directly,
 and identifies the local statistics controlling the leading vector.  It also
 shows that the square is aspect-optimal for every $k\geq5$, whereas $k=4$
 has a strict nonsquare improvement.  The shifted completion carries that
-four-point coefficient to every integer size.  Extending relative balance
-beyond $k!k^3=o(N)$ and finding sharp all-size leading constants for
-$k\geq5$ remain open; the broader $k=o(N^{1/3})$ regime controls absolute
-profile-density error.
+four-point coefficient to every integer size.  The explicit finite coefficient
+also gives the growing-pattern prefactor $14/3+o(1)$ when
+$k\to\infty$ and $k=o(N^{1/2})$; its subregime $k=o(N^{1/3})$ gives
+absolute profile-density balance.  Extending relative balance beyond
+$k!k^3=o(N)$ and finding sharp all-size leading constants for $k\geq5$
+remain open.
 
 \section*{Declarations}
 
