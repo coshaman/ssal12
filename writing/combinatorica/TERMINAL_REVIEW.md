@@ -193,9 +193,10 @@ The terminal editorial audit first identified two local notation defects: the
 symbol `alpha` had been reused both for the Sós parameter and the optimal
 four-point aspect, and the `A_m` inverse-position ledger used an undeclared
 `rho`.  The paper now writes the optimal aspect as
-`kappa=3-sqrt(5)` and writes `A_m^(-1)` directly throughout that ledger.
-Fresh build and visual inspection confirmed both repairs without changing the
-29-page extent.
+`kappa=3-sqrt(5)`, writes `A_m^(-1)` directly throughout that ledger, and
+calls `6,12,...,6(m-1)` its peak positions rather than its “values.”
+Fresh build and visual inspection confirmed these repairs; at that stage the
+article remained 29 pages.
 
 A fresh isolated Combinatorica editorial/auditability referee then returned
 `strong_accept/no_revision` with confidence `0.95`, no major findings, and no
@@ -228,6 +229,12 @@ normalization.  A separate severe Combinatorica editorial referee returned
 minor findings.  It confirmed that the result earns its page cost, that the
 new auditability sentences are useful rather than clutter, and that the
 synchronized 30-page artifact remains publication-ready.
+
+A final delayed minor finding concerned the word “values” in the inverse-peak
+sentence.  After replacing it by “peak positions,” a fresh hostile delta
+referee returned `strong_accept/no_revision` with confidence `0.99`, no major
+findings, and no minor findings.  It checked the inverse ledger, the $m=2$
+edge case, and the deductions $X=2$ and $Y=m-1$ directly in the rebuilt PDF.
 
 ## Remaining external gate
 

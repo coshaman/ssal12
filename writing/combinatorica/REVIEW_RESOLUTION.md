@@ -53,7 +53,8 @@ The superseded factorial, packet-transport, perturbation, square-obstruction, fi
     constant is now `kappa=3-sqrt(5)`, distinct from both the Sós parameter in
     the introduction and the composition variable `alpha` in the boundary
     proof. The `A_m` inverse-position ledger now writes `A_m^(-1)` directly
-    instead of using an undeclared `rho`.
+    instead of using an undeclared `rho`, and identifies `6,12,...,6(m-1)`
+    explicitly as peak positions rather than ambiguously as “values.”
 
 12. **The delayed expansion audit has been exhausted.**  The exact normalized
     finite coefficient now yields a separate uniform growing-pattern corollary:
