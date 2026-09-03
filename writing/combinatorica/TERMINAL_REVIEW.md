@@ -195,3 +195,50 @@ revision.  The author-side manuscript and reproducibility package are ready to
 proceed to exact-candidate author confirmation and portal preparation.  This is
 a bounded conclusion about the inspected artifact and evidence, not a guarantee
 of priority, editorial selection, peer-review outcome, or journal acceptance.
+
+## Superseding final refresh after the 2026-09-03 hostile paper-only review
+
+A new direct hostile read raised two auditability points rather than a proof
+error.  Both were repaired before the final freeze:
+
+- the Data availability declaration now distinguishes auxiliary finite checks
+  from proof dependence; and
+- the finite four-pattern ledger writes repeated binomial factors as
+  `c_3c_3`, `c_4c_4`, and `c_2c_2`, eliminating the possible visual or
+  text-extraction ambiguity between a subscript and an exponent.
+
+The second repair followed an editorial report on predecessor PDF
+`7213392e03bc59fa796bd3db5fe6746eb304e0d087088e4fa68f8189c07ad078` that
+misread the correctly typeset factors `c_3^2`, `c_4^2`, and `c_2^2` as reversed
+powers.  The underlying identities and six-class expansion were already
+correct; the notation was changed because the ambiguity was cheap to remove.
+Every review of that predecessor hash is quarantined.
+
+The superseding candidate is the 29-page PDF with SHA-256
+`eb5468339c6a1f4392d3903a92018cc63e6b70f4aacbd24532e37b6776acd1b1`.
+Its manuscript source blob is
+`9e8ed9b09e626a4145a2d2ef3e90991e986b4d45`.  Fresh source packaging produced
+`submission-source.zip` SHA-256
+`c1d933638df146d1a9456b45b7e41b48bfdcc554fe3da9ee3487991000e683ac`;
+a second unchanged run reproduced every writing and validation release byte for
+byte.  The active validation package passed all 28 tests, and the dedicated
+published-coefficient audit again returned `BLL_COEFFICIENT_AUDIT_OK`.
+
+Three fresh complete-paper roles inspected only the superseding PDF:
+
+- hostile technical: **strong accept**, **no revision**, confidence `0.84`;
+  no major or minor finding;
+- Combinatorica editorial/auditability: **strong accept**, **no revision**,
+  confidence `0.91`; no major or minor finding, with the repeated-factor ledger
+  explicitly judged visually unambiguous;
+- structural-strengthening/tightness expansion: **pass**, no material change
+  required, confidence `0.84`; the remaining low-order exact optima and sharper
+  all-size constants for larger fixed patterns were classified as future work,
+  not missing support for a current claim.
+
+No manuscript edit followed these three reviews.  Thus the bounded final
+conclusion is that the completed gates found no supportable major or minor
+revision in exact artifact
+`eb5468339c6a1f4392d3903a92018cc63e6b70f4aacbd24532e37b6776acd1b1`.
+Priority and editorial acceptance remain external judgments, and all four
+authors must approve this exact PDF before submission.
