@@ -1,4 +1,4 @@
-\section{An aspect-optimal completion for four-point patterns}\label{sec:sharp-four}
+\section{A two-sheet aspect-optimal completion for four-point patterns}\label{sec:sharp-four}
 
 The optimal aspect in \eqref{eq:k4-aspect} a priori gives an upper bound
 only on a sparse sequence of complete rectangles.  We now show that the same
@@ -387,9 +387,15 @@ $C_A=2(A+1)$.
 \end{proof}
 
 We now specify the aspect at every cell count.  Given an integer
-$E\ge50$, let $B$ be the nearest integer to $\sqrt{E/\kappa}$ and let
-$L=\lfloor B^{1/3}\rfloor$.  Among $b=B,B+1,\ldots,B+L$, choose the
-smallest $b$ attaining the minimum of
+$E\ge50$, put
+\[
+ B_0=\sqrt{E/\kappa},
+ \qquad B=\left\lfloor B_0+\frac12\right\rfloor,
+ \qquad L=\lfloor B^{1/3}\rfloor.
+\]
+Thus $B$ is the nearest integer to $\sqrt{E/\kappa}$ (not to
+$E/\kappa$); the square root is essential.  Among
+$b=B,B+1,\ldots,B+L$, choose the smallest $b$ attaining the minimum of
 \[
  \left|\frac{E-b\lfloor E/b\rfloor}{b}-\kappa\right|.
 \]
@@ -407,8 +413,8 @@ $E/B^2=\kappa+O(B^{-1})$.  Uniformly for $0\le j\le L$, Taylor's formula gives
  =\frac EB-\frac{E}{B^2}j+O\!\left(\frac{j^2}{B}\right)
  =\frac EB-\kappa j+O\!\left(\frac{L^2}{B}\right).
 \]
-The number $\kappa=3-\sqrt5$ is a quadratic irrational, so its continued-fraction
-partial quotients are bounded.  Apply Lemma~\ref{lem:rotation-window} with
+Indeed $\kappa=[0;1,3,\overline{4}]$ (equivalently $[0;1,3,4,4,\ldots]$), so
+its continued-fraction partial quotients are bounded.  Apply Lemma~\ref{lem:rotation-window} with
 $\xi=\kappa$ and $x=E/B$.  There is a witness $0\le j_0\le L$ for which
 \[
  d_{\mathbb R/\mathbb Z}\!\left(
@@ -577,11 +583,13 @@ values inside the absolute value are
 \]
 The displayed pattern multiplicities sum to $24$, so the table covers all of
 $\Ssym_4$.
-For instance, the worked pattern $4213$ has
-$t=3$, $T_x=2$, $T_y=1$, and $\sum_iH_iV_i=0$.  Hence
-$h_{4,4213}(\kappa)/96=(1+\sqrt5)/192$; the shifted-row correction
-vanishes for $t=3$, while the unpaired-point correction is
-$1/256-1/144=-7/2304$.  Their sum is the final entry in the array,
+For the maximizing pattern $4213$, one has
+$t=3$, $T_x=2$, $T_y=1$, and $\sum_iH_iV_i=0$, so
+\[
+ h_{4,4213}(\kappa)/96=(1+\sqrt5)/192.
+\]
+The shifted-row correction vanishes for $t=3$, while the unpaired-point correction
+is $1/256-1/144=-7/2304$.  Their sum is the final entry in the array,
 $5/2304+\sqrt5/192=D_*$.
 Exact comparison in $\mathbb Q(\sqrt5)$ shows that the second-largest
 absolute value is the $1243$ entry and

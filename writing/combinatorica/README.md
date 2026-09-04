@@ -38,7 +38,7 @@ is a writing source.
 ./build.sh
 ```
 
-The resulting PDF is `main.pdf`. The current candidate has 29 pages. A successful build must have 30 or fewer pages and no unresolved references or citations.
+The resulting PDF is `main.pdf`. The current candidate has 30 pages. A successful build must have 30 or fewer pages and no unresolved references or citations.
 
 ## Freeze a submission package
 

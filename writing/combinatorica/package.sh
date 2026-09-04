@@ -1,17 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-if [ -z "${SOURCE_DATE_EPOCH:-}" ]; then
-  SOURCE_DATE_EPOCH=$(git -C "$ROOT" log -1 --format=%ct -- main.tex sharp_four.tex 2>/dev/null || true)
-  if [ -z "$SOURCE_DATE_EPOCH" ]; then
-    SOURCE_DATE_EPOCH=$(python3 - "$ROOT/main.tex" "$ROOT/sharp_four.tex" <<'PY'
-import os
-import sys
-print(int(max(os.path.getmtime(path) for path in sys.argv[1:])))
-PY
-    )
-  fi
-fi
+export TZ=UTC
+SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1788307200}
 export SOURCE_DATE_EPOCH FORCE_SOURCE_DATE=1
 TMP_BASE=${SSAL12_TMP_ROOT:-${TMPDIR:-${HOME:?}/tmp/tasks}}
 mkdir -p "$TMP_BASE"
@@ -21,10 +12,21 @@ RELEASE="$ROOT/release"
 rm -rf "$RELEASE"
 mkdir -p "$RELEASE" "$VERIFY_ROOT/source"
 cp -p "$ROOT/main.tex" "$ROOT/sharp_four.tex" "$ROOT/SOURCE_README.txt" "$VERIFY_ROOT/source/"
-(
-  cd "$VERIFY_ROOT/source"
-  zip -q -X "$RELEASE/submission-source.zip" main.tex sharp_four.tex SOURCE_README.txt
-)
+python3 - "$VERIFY_ROOT/source" "$RELEASE/submission-source.zip" <<'PY'
+from pathlib import Path
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+source = Path(sys.argv[1])
+archive = Path(sys.argv[2])
+with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as handle:
+    for name in ("main.tex", "sharp_four.tex", "SOURCE_README.txt"):
+        info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        info.compress_type = ZIP_DEFLATED
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        handle.writestr(info, (source / name).read_bytes())
+PY
 mkdir -p "$VERIFY_ROOT/fresh"
 unzip -q "$RELEASE/submission-source.zip" -d "$VERIFY_ROOT/fresh"
 (

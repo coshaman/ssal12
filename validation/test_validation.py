@@ -39,6 +39,21 @@ from validation.profiles import (
     tie_colour_count,
     vandermonde_sums,
 )
+from validation.sharp_four import (
+    C_STAR,
+    D_STAR,
+    QuadraticFive,
+    boundary_quadrature,
+    even_limiting_four_vector,
+    grouped_odd_table,
+    maximum_absolute,
+    odd_limiting_four_vector,
+    sharp_dimensions,
+    sharp_permutation,
+    sharp_point_orders,
+    shifted_partial_columns,
+    shifted_prefix_errors,
+)
 
 
 def comb0(n: int, k: int) -> int:
@@ -463,6 +478,8 @@ class IndependentSignedGridTests(unittest.TestCase):
         self.assertEqual(len(points), 50)
         self.assertEqual(sorted(values), list(range(1, 51)))
         profiles = enumerate_profiles(5, 5)
+        self.assertEqual(set(profiles[0]), set(permutations(range(1, 6))))
+        self.assertEqual(set(profiles[1]), set(permutations(range(1, 6))))
         self.assertEqual(set(profiles[0].values()), {32})
         self.assertEqual(set(profiles[1].values()), {640})
 
@@ -473,7 +490,8 @@ class IndependentSignedGridTests(unittest.TestCase):
             with self.subTest(name=name):
                 profiles = enumerate_profiles(4, 4, **cast(Any, config))
                 values = list(profiles[1].values())
-                self.assertTrue(not values or len(set(values)) != 1)
+                self.assertTrue(values)
+                self.assertNotEqual(len(set(values)), 1)
 
     def test_total_discrepancy_is_bounded_by_bad_subsets(self) -> None:
         side, k = 3, 4
@@ -492,11 +510,125 @@ class IndependentSignedGridTests(unittest.TestCase):
         for side, k in ((2, 2), (2, 3), (2, 4), (3, 2), (3, 3)):
             with self.subTest(side=side, k=k):
                 profiles = enumerate_profiles(side, k)
+                expected = set(permutations(range(1, k + 1)))
                 for defect in (0, 1):
                     values = list(profiles[defect].values())
-                    if values:
-                        self.assertEqual(len(set(values)), 1)
+                    if not values:
+                        continue
+                    self.assertEqual(set(profiles[defect]), expected)
+                    self.assertEqual(len(profiles[defect]), factorial(k))
+                    self.assertEqual(len(set(values)), 1)
 
+
+class SharpFourCompletionTests(unittest.TestCase):
+    def test_shifted_selectors_have_exact_size_and_prefix_bound(self) -> None:
+        for columns in range(2, 51):
+            for remainder in range(1, columns):
+                for delta in (Fraction(1, 2), Fraction(3, 10)):
+                    with self.subTest(columns=columns, remainder=remainder, delta=delta):
+                        selected = shifted_partial_columns(columns, remainder, delta)
+                        self.assertEqual(len(selected), remainder)
+                        self.assertEqual(len(set(selected)), remainder)
+                        self.assertTrue(all(1 <= y <= columns for y in selected))
+                        self.assertLessEqual(
+                            max(map(abs, shifted_prefix_errors(columns, remainder, delta))),
+                            2,
+                        )
+
+    def test_boundary_quadrature_matches_manuscript_example(self) -> None:
+        self.assertEqual(
+            boundary_quadrature(4, 3, 5, 2, Fraction(1, 2)),
+            Fraction(1, 125),
+        )
+
+    def test_dimension_search_and_all_size_sigma_are_executable(self) -> None:
+        for cells in (50, 100, 1_000, 10_000, 100_000):
+            dimensions = sharp_dimensions(cells)
+            self.assertEqual(
+                dimensions.rows * dimensions.columns + dimensions.remainder,
+                cells,
+            )
+            self.assertTrue(
+                dimensions.search_start
+                <= dimensions.columns
+                <= dimensions.search_start + dimensions.search_length
+            )
+            self.assertTrue(0 <= dimensions.remainder < dimensions.columns)
+        for order in range(1, 151):
+            with self.subTest(order=order):
+                self.assertEqual(sorted(sharp_permutation(order)), list(range(order)))
+
+    def test_odd_unpaired_point_has_the_required_geometric_location(self) -> None:
+        for order in range(101, 152, 2):
+            points, ranks, dimensions = sharp_point_orders(order)
+            assert dimensions is not None
+            if dimensions.remainder == 0:
+                continue
+            unpaired = points[-1]
+            self.assertEqual(unpaired.colour, 0)
+            self.assertEqual(unpaired.x, dimensions.rows + 2)
+            self.assertEqual(
+                unpaired.y,
+                Fraction(dimensions.columns, 4) + Fraction(1, 3),
+            )
+            self.assertEqual(ranks[unpaired], sum(point.y < unpaired.y for point in points))
+
+    def test_actual_even_and_odd_sigma_profiles_are_near_balanced(self) -> None:
+        patterns = all_patterns(4)
+        for order in (100, 101):
+            permutation_values = sharp_permutation(order)
+            counts = Counter(
+                standardise([permutation_values[index] for index in indices])
+                for indices in combinations(range(order), 4)
+            )
+            self.assertEqual(set(counts), set(patterns))
+            self.assertEqual(sum(counts.values()), comb(order, 4))
+            target = Fraction(comb(order, 4), factorial(4))
+            discrepancy = max(
+                abs(Fraction(counts[pattern]) - target) for pattern in patterns
+            )
+            self.assertLess(discrepancy, Fraction(17, 1000) * order**3)
+
+    def test_even_optimal_aspect_constant_is_exact(self) -> None:
+        maximum, patterns = maximum_absolute(even_limiting_four_vector())
+        self.assertEqual(maximum, C_STAR)
+        self.assertEqual(
+            {tuple(value + 1 for value in pattern) for pattern in patterns},
+            {(1, 2, 3, 4), (4, 2, 1, 3)},
+        )
+
+    def test_odd_limiting_table_and_constant_are_exact(self) -> None:
+        maximum, patterns = maximum_absolute(odd_limiting_four_vector())
+        self.assertEqual(maximum, D_STAR)
+        self.assertEqual(
+            {tuple(value + 1 for value in pattern) for pattern in patterns},
+            {(4, 2, 1, 3)},
+        )
+        expected_groups = {
+            QuadraticFive(Fraction(-5, 256), Fraction(1, 384)): ("1243",),
+            QuadraticFive(Fraction(-7, 11520), Fraction(-1, 192)): ("1234",),
+            QuadraticFive(Fraction(3, 1280), Fraction(-1, 192)): ("4321",),
+            QuadraticFive(Fraction(97, 11520), Fraction(-1, 128)): ("2341", "3421"),
+            QuadraticFive(Fraction(-137, 11520), Fraction(1, 384)): ("1324",),
+            QuadraticFive(Fraction(-3, 256), Fraction(1, 384)): ("1432",),
+            QuadraticFive(Fraction(-103, 11520), Fraction(1, 384)): ("2431", "4231"),
+            QuadraticFive(Fraction(-3, 256), Fraction(1, 192)): ("4123",),
+            QuadraticFive(Fraction(-13, 2304), Fraction(1, 384)): ("1423", "2143", "2413"),
+            QuadraticFive(Fraction(17, 1280), Fraction(-1, 192)): ("2134", "3214"),
+            QuadraticFive(Fraction(223, 11520), Fraction(-1, 128)): ("2314",),
+            QuadraticFive(Fraction(257, 11520), Fraction(-1, 128)): ("3241",),
+            QuadraticFive(Fraction(-47, 11520), Fraction(1, 192)): ("3124",),
+            QuadraticFive(Fraction(-1, 256), Fraction(1, 192)): ("4312",),
+            QuadraticFive(Fraction(5, 2304), Fraction(1, 384)): (
+                "1342", "3142", "3412", "4132"
+            ),
+            QuadraticFive(Fraction(5, 2304), Fraction(1, 192)): ("4213",),
+        }
+        observed_groups = {
+            value: tuple("".join(str(entry + 1) for entry in pattern) for pattern in patterns)
+            for value, patterns in grouped_odd_table().items()
+        }
+        self.assertEqual(observed_groups, expected_groups)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,18 @@
 # Terminal same-artifact review record
 
-Date: 2026-09-03 KST
+Date: 2026-09-04 KST
 Target venue: Combinatorica
 
-## Active immutable manuscript
+> Current frozen manuscript (2026-09-04): `writing/combinatorica/main.pdf`,
+> 30 pages, SHA-256
+> `68e7c9c977b736f96a2f924d54d1fb61f1b7437382f2c6bc2becf7f9aa4df42c`.
+> Fresh complete-paper technical, editorial, and structural gates on this
+> hash all returned `strong_accept` / `no_revision`. Older ledgers below
+> remain historical and do not certify this hash.
 
-- PDF: `writing/combinatorica/main.pdf`
+## Historical immutable manuscript (superseded)
+
+- PDF: `writing/combinatorica/main.pdf` at the 2026-09-03 freeze
 - SHA-256: `b8a4bf5c3b0c5bb28dd4b4f1e96d75142be2194575f930737d1ebf96dbc6cf38`
 - length: 29 pages
 - page geometry: US Letter, 612 x 792 points
@@ -242,3 +249,30 @@ revision in exact artifact
 `eb5468339c6a1f4392d3903a92018cc63e6b70f4aacbd24532e37b6776acd1b1`.
 Priority and editorial acceptance remain external judgments, and all four
 authors must approve this exact PDF before submission.
+
+## Current 30-page freeze (2026-09-04)
+
+The active Combinatorica candidate is the 30-page PDF with SHA-256
+`68e7c9c977b736f96a2f924d54d1fb61f1b7437382f2c6bc2becf7f9aa4df42c`.
+Every earlier hash in this file is quarantined. Three fresh complete-paper
+roles inspected only this PDF (not a delta):
+
+- hostile technical: **strong accept**, **no revision**, confidence `0.81`;
+  no required findings;
+- Combinatorica editorial/auditability: **strong accept**, **no revision**,
+  confidence `0.87`; no required findings;
+- structural-strengthening/tightness expansion: **strong accept**, **no
+  revision**, confidence `0.86`; remaining sharper constants and optional
+  generalizations were classified as future work.
+
+Live validation on this freeze: 35 tests `OK`; `./validation/package.sh`
+returned `VALIDATION_PACKAGE_OK tests=35`. Paper binding
+`validation/PAPER_ARTIFACT.sha256` matches the frozen PDF and
+`writing/combinatorica/release/manuscript.pdf`.
+
+No manuscript edit followed these three reviews. The bounded conclusion is
+that the completed gates found no supportable major or minor revision in
+exact artifact
+`68e7c9c977b736f96a2f924d54d1fb61f1b7437382f2c6bc2becf7f9aa4df42c`.
+Priority and editorial acceptance remain external judgments. No upload or
+submission was performed.
