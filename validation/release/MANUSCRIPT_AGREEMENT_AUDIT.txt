@@ -1,0 +1,38 @@
+MANUSCRIPT_AGREEMENT_REPORT_V2
+main.tex sha256=6fcac3048b8f39989f91efe11cd5a54cbbeae7bc6a588c4524eb393ee51a50ea
+sharp_four.tex sha256=c99f3c8f4a26f629576e8d21b11e0699a3257f5e8d4709e0206c08e2c32e183d
+exact_lp_certificates.json sha256=50616ebefe39108d61d01d014466a88b0a0a7bbe241f0f2d7db14701722a7f16
+coverage=finite displayed-data agreement only
+coverage.D_matrix=sharp_four.tex displayed D; Newton/Bernstein recomputation
+coverage.C_matrix=sharp_four.tex displayed C; projected 24-point moments and AD identity
+coverage.ledger=sharp_four.tex displayed 24-pattern 288L ledger
+coverage.contrast=sharp_four.tex displayed four-pattern contrast
+coverage.square_table=main.tex displayed six-class k=4 exact square table
+coverage.square_independent=composition formula plus direct signed-grid enumeration for sides 2,3,4
+coverage.fixed_k_optima=sharp_four.tex eq:fixed-k-optima six-row (k,theta) q_k(theta) table plus parsed eq:k6-aspect-optimum aliases
+coverage.fixed_k_certificates=exact rational/Q(sqrt(3)) primal/dual checks for five square cases and (6,rho)
+D_matrix=OK scale=1/192
+C_matrix=OK projected_scale=1/32
+ledger=OK patterns=24 scale=288
+contrast=OK terms=4 value=1/36 l1=4
+square_table=OK rows=6 patterns=24 normalization=144/[m^2(m^2-1)]
+fixed_k_optima=OK rows=6 certificate_patterns=46944 (=46224+720)
+k6_aliases=OK rho=2-2/3*sqrt(3) q_star=37/20+1/12*sqrt(3)
+mutation_checks=
+  D_entry=DETECTED
+  C_entry=DETECTED
+  ledger_entry=DETECTED
+  contrast_coefficient=DETECTED
+  square_polynomial_coefficient=DETECTED
+  square_normalization=DETECTED
+  fixed_k_case=DETECTED
+  fixed_k_theta=DETECTED
+  fixed_k_q=DETECTED
+  fixed_k_normalization=DETECTED
+  k6_alias_surd_sign=DETECTED
+  k6_alias_surd_coefficient=DETECTED
+  k6_alias_unsupported_syntax=DETECTED
+  k6_alias_prefix=DETECTED
+scope=This is finite source-to-validation agreement, not universal proof verification.
+uncovered=General TeX, prose, proof steps, IFT proof verification, execution of the nonconstructive family, and claims outside the listed displays.
+MANUSCRIPT_AGREEMENT_OK

@@ -1,0 +1,544 @@
+\section{An optimal bounded-padding construction for four-point patterns}\label{sec:sharp-four}
+
+The best complete-rectangle constant in \eqref{eq:k4-aspect} is
+$(1+\sqrt5)/192$.  We improve it to $1/96$ at every integer size by combining
+a shifted partial row with a bounded number of additional points.  A
+four-pattern contrast proves optimality within this completion class; no
+optimal leading constant for arbitrary permutations is claimed.
+The resulting family $(\Sigma_N)$ is separate from the universal family
+$(\Pi_N)$ in Theorem~\ref{thm:main}.
+
+\subsection{The boundary leading vector}
+
+For a fixed $0<\delta<1$ and integers $0<r<b$, define the shifted
+mechanical set
+\[
+ R_\delta(b,r)=
+ \left\{\left\lfloor\frac{(j-\delta)b}{r}\right\rfloor+1:
+          1\le j\le r\right\}\subseteq[b].
+\]
+Its elements are distinct.  Moreover, for every $0\le z\le b$,
+\begin{equation}\label{eq:shifted-prefix}
+ \left|\,|R_\delta(b,r)\cap[z]|-\frac rbz\right|\le2.
+\end{equation}
+Indeed, if $y_j=\lfloor(j-\delta)b/r\rfloor+1$, then $y_j\le z$ is
+equivalent to $j<\delta+rz/b$, and counting integers in this half-open
+interval differs from $rz/b$ by at most two.  Thus every shifted selector
+satisfies the discrepancy hypothesis of Proposition~\ref{prop:boundary-leading}.
+The midpoint set $R_{1/2}(b,r)$ is the even-order selector below.
+
+We first record the boundary asymptotic needed to choose the selector.
+For $1\le t\le k$ write
+\[
+ f_{k,t}^{(b)}(y)=
+ \binom{y-1}{t-1}\binom{b-y}{k-t},
+\]
+and, for $R\subseteq[b]$ with $|R|=r$, put
+\begin{equation}\label{eq:q-boundary}
+ q_{k,t}(b,R)=\frac1{b^{k-1}}
+ \left(\sum_{y\in R}f_{k,t}^{(b)}(y)
+       -\frac rb\binom bk\right).
+\end{equation}
+This quantity isolates the only leading effect that remembers where the
+partial-row ordinates lie: it is the normalized error made by replacing the
+selector $R$ with constant density $r/b$ against the rank weight $f_{k,t}^{(b)}$.
+For example, when $(k,t,b,r)=(4,3,5,2)$, the midpoint selector is
+$R_{1/2}(5,2)=\{2,4\}$; the weighted sum is $3$, its density average is $2$,
+and hence $q_{4,3}=1/125$.  The proposition says that this explicit
+one-dimensional quadrature error is the entire pattern-dependent boundary
+term at scale $N^{k-1}$; every boundary term containing a coordinate
+collision becomes pattern-uniform after density replacement.
+
+\begin{lemma}[bounded-prefix Abel estimate]\label{lem:bounded-prefix-abel}
+Let $g$ be supported on an integer interval $I=[u,v]$, and suppose every
+initial sum on that interval satisfies
+\[
+ \left|\sum_{y=u}^z g(y)\right|\le D
+ \qquad (u\le z\le v).
+\]
+Then every weight $W:I\to\mathbb R$ satisfies
+\begin{equation}\label{eq:bounded-prefix-abel}
+ \left|\sum_{y=u}^v g(y)W(y)\right|
+ \le D\left(|W(v)|+
+       \sum_{y=u}^{v-1}|W(y+1)-W(y)|\right).
+\end{equation}
+If $\sum_I g=0$, the endpoint term $D|W(v)|$ may be omitted.  In
+particular, if $D=O(1)$, $W$ is a polynomial of degree at most $d$, and
+$\lVert W\rVert_\infty=O_d(b^d)$ on $I\subseteq[b]$, then the left side is
+$O_{d,D}(b^d)$, uniformly in the subinterval endpoints.  These hypotheses
+hold for the rank-completion weights below, whose binomial factors have
+arguments between $0$ and $b$.
+\end{lemma}
+
+\begin{proof}
+Put $G(z)=\sum_{y=u}^z g(y)$ and $G(u-1)=0$.  The exact identity
+\[
+ \sum_{y=u}^v g(y)W(y)
+ =G(v)W(v)+\sum_{y=u}^{v-1}G(y)\bigl(W(y)-W(y+1)\bigr)
+\]
+gives \eqref{eq:bounded-prefix-abel}.  If $G(v)=0$, its first term
+vanishes.  A fixed-degree polynomial on an integer interval has
+$O_d(1)$ monotonicity intervals, so a weight of size $O_d(b^d)$ has total
+variation $O_d(b^d)$ there.  For the rank-completion weights, each binomial
+factor of degree $j$ is bounded by $b^j/j!$, giving the required size bound.
+\end{proof}
+
+\begin{proposition}[boundary leading vector]\label{prop:boundary-leading}
+Fix $k\ge2$.  Suppose $a,b\to\infty$, $a/b\to\theta>0$, and
+$R\subseteq[b]$, $|R|=r$, satisfies
+\[
+ \sup_{0\le z\le b}
+ \left|\,|R\cap[z]|-\frac rbz\right|=O(1).
+\]
+For
+\[
+ F=([a]\times[b])\cup(\{a+1\}\times R),
+ \qquad N=2|F|,
+\]
+one has, uniformly over $\tau\in\Ssym_k$,
+\begin{equation}\label{eq:boundary-leading}
+ \frac{\#_\tau(\Pi(F))-\binom Nk/k!}{N^{k-1}}
+ =\frac{h_{k,\tau}(\theta)}{2k!(k-2)!}
+  +\frac{2}{(k-1)!}q_{k,\tau(k)}(b,R)+o(1).
+\end{equation}
+Thus the target in this proposition is always the uniform profile entry
+$\binom Nk/k!$ for each individual pattern $\tau$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be a fixed bound for the prefix discrepancy in the hypothesis.
+We use the exact composition--colour-word partition from
+Theorem~\ref{thm:exact-rectangle}.  For a composition
+$\alpha=(\alpha_1,\ldots,\alpha_p)$, let
+\[
+ I_\alpha=\{k-\alpha_p+1,\ldots,k\}
+\]
+be its last $X$-block.  If a term uses the partial row, that block has
+abscissa $a+1$.  For compositions $\alpha,\beta\vDash k$, put
+\[
+ Q_{\alpha,\beta,\tau}
+ =\{p_\beta(\tau(i)):i\in I_\alpha\}\subseteq[\ell(\beta)]
+\]
+and, for $Q\subseteq[q]$, define
+\[
+ S_Q(b,R)=\sum_{1\le y_1<\cdots<y_q\le b}
+               \prod_{j\in Q}{\bf1}_R(y_j).
+\]
+The contribution of $(\alpha,\beta)$ from subsets using the partial row
+is exactly
+\begin{equation}\label{eq:partial-composition}
+ \binom a{p-1}w_\tau(\alpha,\beta)
+ S_{Q_{\alpha,\beta,\tau}}(b,R),
+ \qquad p=\ell(\alpha),\quad q=\ell(\beta).
+\end{equation}
+Indeed, the other $p-1$ abscissae lie in $[a]$, and a distinct ordinate
+level must lie in $R$ precisely when it meets the last $X$-block.  This
+condition depends on the coordinate blocks, not on the admissible colour
+word, so the complete colour sum $w_\tau(\alpha,\beta)$ remains intact.
+This is the point at which summing the colours is essential.
+
+For reference, the complete degree-and-centering audit of the partial-row
+terms is
+\[
+\begin{array}{c|c|c}
+ (p,q)&\text{coordinate defect}&
+ \text{centred contribution after division by }N^{k-1}\\ \hline
+ (k,k)&\text{none}&
+ \dfrac{2}{(k-1)!}q_{k,\tau(k)}(b,R)+o(1)\\[3pt]
+ (k-1,k)&\text{one }X\text{-pair}&o(1)\\
+ (k,k-1)&\text{one }Y\text{-pair}&o(1)\\
+ p+q\le2k-2&\text{at least two}&o(1)
+\end{array}
+\]
+The next three paragraphs prove the four rows of this table.  In particular,
+the two defect-one rows vanish only after density replacement and the full
+admissible-colour sum; they are not being discarded termwise.
+
+The summand \eqref{eq:partial-composition} is
+$O_k(a^{p-1}b^q)$.  Hence all terms with $p+q\le2k-2$ are
+$O_k(b^{2k-3})=o(N^{k-1})$.  If $p=q=k$, then
+$w_\tau(1^k,1^k)=2^k$ and
+$Q=\{\tau(k)\}$, so the clean contribution is exactly
+\[
+ 2^k\binom a{k-1}
+ \sum_{y\in R}f_{k,\tau(k)}^{(b)}(y).
+\]
+Vandermonde's identity replaces the profile average of the last sum by
+$(r/b)\binom bk$; after division by $N^{k-1}$ its centred part is the
+second term of \eqref{eq:boundary-leading}.
+
+It remains to treat $p+q=2k-1$.  In these terms
+$|Q_{\alpha,\beta,\tau}|\le2$.  We claim that, uniformly for every fixed
+$Q\subseteq[q]$ with $|Q|\le2$,
+\begin{equation}\label{eq:density-replacement}
+ S_Q(b,R)=\left(\frac rb\right)^{|Q|}\binom bq
+          +O_{k,C}(b^{q-1}).
+\end{equation}
+For one indicator, put $A_z=|R\cap[z]|-rz/b$.  If its rank is $j$, the
+completion weight is
+\[
+ W_{q,j}(y)=\binom{y-1}{j-1}\binom{b-y}{q-j}.
+\]
+Since $A_0=A_b=0$, summation by parts gives
+\[
+ \sum_y\left({\bf1}_R(y)-\frac rb\right)W_{q,j}(y)
+ =-\sum_{z=1}^{b-1}A_z
+       \bigl(W_{q,j}(z+1)-W_{q,j}(z)\bigr).
+\]
+The weight has total variation $O_k(b^{q-1})$, so the error is
+$O_{k,C}(b^{q-1})$.  For two indicators, write
+$Q=\{j,\ell\}$ with $j<\ell$ and expand
+$\mathbf1_R=r/b+g$.  The two one-$g$ terms have the preceding
+bound.  For the two-$g$ term fix $v=y_\ell$.  Its inner sum over
+$u=y_j<v$ has weight
+\[
+ U_v(u)=\binom{u-1}{j-1}
+        \binom{v-u-1}{\ell-j-1}
+        \binom{b-v}{q-\ell},
+\]
+with the convention that inadmissible binomial coefficients vanish.
+Because
+\[
+ \sum_{u=s+1}^{t}g(u)=A_t-A_s,
+\]
+every interval sum of $g$ has absolute value at most $2C$.  The nonzero
+support of $U_v$ is the integer interval
+$\{j,\ldots,v-(\ell-j)\}$.  For fixed $v$, the weight $U_v$ has degree
+at most $q-2$, supremum $O_k(b^{q-2})$, and total variation
+$O_k(b^{q-2})$ on this support.  Abel summation there retains one endpoint
+term; bounding that term by $2C\lVert U_v\rVert_\infty$ and the increment
+sum by $2C\operatorname{Var}(U_v)$ gives
+\[
+ \left|\sum_{u<v}g(u)U_v(u)\right|
+ \leq 2C\bigl(\lVert U_v\rVert_\infty+
+                   \operatorname{Var}(U_v)\bigr)
+ =O_{k,C}(b^{q-2})
+\]
+uniformly in $v$.  Since $|g(v)|\le1$, summing over the at most $b$
+choices of $v$ gives $O_{k,C}(b^{q-1})$ for the two-$g$ term.  This
+proves \eqref{eq:density-replacement} for $|Q|=2$ and completes the
+claim for every $|Q|\le2$.
+
+There are two leading composition types.  If $(p,q)=(k-1,k)$, then
+$\beta=1^k$, $\alpha$ has one part of size two, and
+$|Q|=\alpha_p\in\{1,2\}$, independently of $\tau$.  After
+\eqref{eq:density-replacement}, its main term is
+$(r/b)^{\alpha_p}$ times the corresponding complete-row class with the
+largest abscissa fixed at $a+1$.  For each fixed original
+$x$-multiset and set of distinct ordinates, the first part of
+Lemma~\ref{lem:core-uniform} makes this vector pattern-uniform after summing
+all admissible colour words.  Equation~\eqref{eq:partial-composition} retains
+exactly that complete colour sum; no uniformity for an individual sign word is
+asserted.  The scalar $(r/b)^{\alpha_p}$ depends only on the composition.
+If $(p,q)=(k,k-1)$, then $\alpha=1^k$ and $|Q|=1$; the main term is
+$r/b$ times the corresponding class with distinct abscissae and one
+repeated ordinate, which is pattern-uniform by the symmetric part of
+that lemma.  Crucially, uniformity is invoked only after the full
+admissible colour sum in \eqref{eq:partial-composition}, never for a fixed
+sign word.
+
+Equivalently, let $U_{\alpha,\beta}(\tau)$ denote the complete-row profile
+entry with the same prescribed equality blocks and with the largest
+abscissa fixed.  In either defect-one type, Lemma~\ref{lem:core-uniform}
+gives
+\[
+ U_{\alpha,\beta}(\tau)=u_{\alpha,\beta}
+ \qquad(\tau\in\Ssym_k)
+\]
+for a number depending on the two compositions but not on the pattern.
+After \eqref{eq:density-replacement}, the partial-row main term is exactly
+$\gamma_{\alpha,\beta}U_{\alpha,\beta}(\tau)$, where
+$\gamma_{\alpha,\beta}=(r/b)^{\alpha_p}$ in the first type and $r/b$ in
+the second.  This displayed factorization makes its centred part identically
+zero; only the replacement error can contribute to discrepancy.
+
+For either type the replacement error in one composition is
+\[
+ O_{k,C}(a^{p-1}b^{q-1})=O_{k,C}(b^{2k-3}),
+\]
+and there are only finitely many compositions at fixed $k$.  In each
+leading class, density replacement multiplies a complete-row profile vector
+by a scalar that is independent of $\tau$.  Since that complete-row vector
+is uniform, the main term has zero centred part; it changes only the common
+profile average.  All nonuniform replacement errors are
+$o(N^{k-1})$.  The complete core contributes the first term of
+\eqref{eq:boundary-leading} by \eqref{eq:rectangular-leading}, completing
+the proof.
+\end{proof}
+
+\begin{lemma}[midpoint quadrature]\label{lem:midpoint-quadrature}
+Suppose $b,r\to\infty$ and $r/b\to\lambda\in(0,1)$ is irrational.
+For every fixed $k$ and $t$,
+\[
+ q_{k,t}\bigl(b,R_{1/2}(b,r)\bigr)\longrightarrow0.
+\]
+More generally, for fixed $0<\delta<1$,
+\[
+ q_{k,t}\bigl(b,R_\delta(b,r)\bigr)
+ \longrightarrow
+ \frac{\delta-\tfrac12}{(k-1)!}
+ \bigl({\bf1}_{t=1}-{\bf1}_{t=k}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ A_z=|R_\delta(b,r)\cap[z]|-\frac rbz
+ \qquad(0\le z\le b).
+\]
+Vandermonde's identity and discrete summation by parts give the exact
+formula
+\begin{equation}\label{eq:midpoint-abel}
+ q_{k,t}\bigl(b,R_\delta(b,r)\bigr)
+ =-\frac1{b^{k-1}}\sum_{z=1}^{b-1}
+ A_z\bigl(f_{k,t}^{(b)}(z+1)-f_{k,t}^{(b)}(z)\bigr).
+\end{equation}
+Write $\langle x\rangle=x-\lceil x\rceil+1$, so that it is the usual
+fractional part off the integers and equals $1$ at an integer.  The count in
+\eqref{eq:shifted-prefix} is exact in the form
+\[
+ A_z=\delta-\left\langle\delta+\frac{rz}{b}\right\rangle.
+\]
+The pairs
+\[
+ \left(\frac zb,
+       \left(\delta+\frac{rz}{b}\right)\!\!\pmod 1\right),
+ \qquad 1\le z<b,
+\]
+are equidistributed in $[0,1]^2$.  The upper fractional part in the formula
+for $A_z$ differs from the usual one at only $O(\gcd(r,b))=o(b)$ indices.
+Indeed, after reducing $r/b$, convergence to an irrational number forces
+the denominator $b/\gcd(r,b)$ to tend to infinity.  For fixed integers
+$m,n$ not both
+zero, Weyl's exponential sum is geometric with ratio
+$\exp(2\pi i(m+nr)/b)$.  Its normalized magnitude is at most
+$1/(b-1)$ unless $b\mid m+nr$.  If $n=0$, this divisibility is impossible
+once $b>|m|$.  If $n\ne0$ and it held along a subsequence, division by $b$
+would force $n\lambda$ to be an integer, contrary to the irrationality of
+$\lambda$.
+
+Put
+\[
+ g_{k,t}(x)=\frac{x^{t-1}(1-x)^{k-t}}
+ {(t-1)!(k-t)!}.
+\]
+Since $f_{k,t}^{(b)}$ is a polynomial of degree $k-1$ in $z$, uniformly for
+$0\le z<b$,
+\[
+ \frac{f_{k,t}^{(b)}(z+1)-f_{k,t}^{(b)}(z)}{b^{k-2}}
+ =g'_{k,t}(z/b)+O_k(1/b).
+\]
+After discarding the $o(b)$ exceptional indices above, the summand is a
+bounded Riemann-integrable test function of the equidistributed pair; its only
+discontinuity lies on a measure-zero boundary, and the $O_k(1/b)$ remainder
+contributes $o(1)$.  Thus \eqref{eq:midpoint-abel} gives
+\[
+ q_{k,t}\bigl(b,R_\delta(b,r)\bigr)
+ \longrightarrow
+ -\int_0^1\!\int_0^1(\delta-u)g'_{k,t}(x)\,du\,dx
+ =\left(\delta-\frac12\right)
+  \bigl(g_{k,t}(0)-g_{k,t}(1)\bigr).
+\]
+Finally, $g_{k,t}(0)={\bf1}_{t=1}/(k-1)!$ and
+$g_{k,t}(1)={\bf1}_{t=k}/(k-1)!$.  Taking $\delta=1/2$ gives the midpoint
+case.
+\end{proof}
+
+We first isolate the only Diophantine input.  For $u\in\mathbb R$, write
+$\{u\}=u-\lfloor u\rfloor$ and
+$\|u\|=\min_{m\in\mathbb Z}|u-m|$; on $\mathbb R/\mathbb Z$ put
+\[
+ d_{\mathbb R/\mathbb Z}(u,v)=\min_{m\in\mathbb Z}|u-v-m|.
+\]
+
+\subsection{Independent aspect and row-density targets}
+
+\begin{lemma}[dimension search]\label{lem:dimension-search}
+Fix $\theta>0$ and $\lambda\in(0,1)$.  For sufficiently large integers $E$,
+put $B=\lfloor\sqrt{E/\theta}\rfloor$ and $L=\lceil B^{2/3}\rceil$.
+Among $b=B,B+1,\ldots,B+L$, choose the smallest minimizer of
+$\operatorname{dist}(E/b,\mathbb Z+\lambda)$, and set
+$a=\lfloor E/b\rfloor$ and $r=E-ab$.  Then
+\begin{equation}\label{eq:dimension-search}
+ a/b\longrightarrow\theta,\qquad r/b\longrightarrow\lambda.
+\end{equation}
+In particular, $0<r<b$ for all sufficiently large $E$.
+\end{lemma}
+
+\begin{proof}
+Since $E/B^2=\theta+O_\theta(B^{-1})$ and $L=o(B)$, every candidate
+has $b/B\to1$ and $a/b\to\theta$.  It remains to approximate the target
+fractional part.
+
+If $\theta$ is irrational, fix $\varepsilon>0$.  Density of irrational
+rotations gives an $M$ for which $\{-\theta j:0\le j\le M\}$ is an
+$\varepsilon$-net modulo one.  For these finitely many $j$,
+\[
+ \frac{E}{B+j}=\frac EB-\theta j+O_{\theta,M}(B^{-1}).
+\]
+For large $B$ these candidates lie in the search interval and form, after
+translation by $E/B$, a $2\varepsilon$-net.  The minimum distance therefore
+tends to zero.
+
+If $\theta=u/v$ with positive integers $u,v$, restrict to $b_j=B+vj$,
+$0\le j\le J:=\lfloor2\sqrt B\rfloor$.  These candidates also lie in
+the search interval for large $B$.  Set $F_j=E/(B+vj)+uj$.
+Taylor expansion, uniformly in this range, gives
+\[
+ F_j=\frac EB+\frac{uvj^2}{B}+O_{u,v}(B^{-1/2}),\qquad
+ F_J-F_0\longrightarrow4uv.
+\]
+Moreover,
+\[
+ F_{j+1}-F_j
+ =u-\frac{vE}{(B+vj)(B+v(j+1))}=O_{u,v}(B^{-1/2}).
+\]
+The sequence thus crosses an interval of length greater than one with
+successive steps tending to zero.  Some $F_j$ approaches a point of
+$\mathbb Z+\lambda$.  Since $uj$ is integral, the same holds for $E/b_j$.
+In either case the chosen minimum tends to zero.  As $\lambda\in(0,1)$,
+this implies $r/b\to\lambda$ rather than a wraparound at an endpoint.
+\end{proof}
+
+\subsection{Bounded padding and its optimal constant}
+
+Write $B_s(v)=\binom3s v^s(1-v)^{3-s}$ for $0\le s\le3$.
+Suppose a sequence of signed grids with shifted rows $R_\delta(b,r)$ has
+$a/b\to\theta>0$ and $r/b\to\lambda\in(0,1)$, where $\lambda$ is
+irrational.  Fix $m$ and $v_1,\ldots,v_m\in(0,1)$, and add the points
+\begin{equation}\label{eq:padding-points}
+ p_j=\left(a+1+j,\ \lfloor v_jb\rfloor+\frac{j}{m+1},\ 0\right),
+ \qquad 1\le j\le m.
+\end{equation}
+Extend the same coordinate keys to sheet coordinate $0$.
+The new abscissae are distinct and larger than every old abscissa.
+The new ordinates are nonintegral and have distinct fractional parts, so
+both coordinate orders remain strict.  Let $N=2(ab+r)+m$ be the new order.
+
+\begin{lemma}[bounded-padding leading vector]\label{lem:padding-vector}
+The resulting permutation has, for $\tau\in\Ssym_4$ and $t=\tau(4)$,
+\begin{align}
+ \frac{\#_\tau-\binom N4/24}{N^3}&\longrightarrow
+ L_\tau:=\frac{h_{4,\tau}(\theta)}{96}+c_t,\label{eq:padding-vector}\\
+ c_t&=\frac{2\delta-1}{36}{\bf1}_{t=1}
+      +\frac{1-2\delta}{36}{\bf1}_{t=4}
+      +\frac1{36}\sum_{j=1}^m B_{t-1}(v_j)-\frac m{144}.
+ \nonumber
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $N_0=2(ab+r)$.  Proposition~\ref{prop:boundary-leading} and
+Lemma~\ref{lem:midpoint-quadrature} give the old centered leading vector
+$h_{4,\tau}(\theta)/96$ plus the two displayed row-shift terms.
+For copies using precisely one new point $p_j$, put $\ell_j=\lfloor v_jb\rfloor$.
+Copies also using a partial-row point or an old coordinate collision number
+$O_m(b^5)$: each such restriction leaves at most five free grid coordinates.
+For the remaining copies, choose three distinct core abscissae, then
+$t-1$ ordinates below $p_j$ and $4-t$ above it.  Deleting the last position
+and value $t$ from $\tau$ specifies exactly one bijection between the two
+ordered coordinate sets.  All eight sheet choices realize that pattern.
+Consequently their count is
+\[
+ 2^3\binom a3\binom{\ell_j}{t-1}\binom{b-\ell_j}{4-t}+O_m(b^5),
+\]
+which, divided by $N^3$, tends to $B_{t-1}(v_j)/36$.
+Copies using at least two new points are $O_m(N^2)=o(N^3)$.
+Finally,
+\[
+ \frac1{24}\left(\binom N4-\binom{N_0}4\right)
+ =\frac m{144}N^3+O_m(N^2).
+\]
+Since $N_0/N\to1$, summing proves \eqref{eq:padding-vector}.
+\end{proof}
+
+The required padding coordinates have a short algebraic description.
+For $m=3$ or $4$, take $v_1<\cdots<v_m$ to be the roots of, respectively,
+\begin{align*}
+ P_3(z)&=432z^3-648z^2+276z-31,\\
+ P_4(z)&=54000z^4-108000z^3+72750z^2-18875z+1458.
+\end{align*}
+All roots are real, distinct, and in $(0,1)$.  This follows by evaluating
+endpoint signs on the following disjoint rational intervals, one for each root:
+\[
+\begin{array}{c|l}
+ m&\text{isolating intervals}\\ \hline
+ 3&(17/100,18/100),\ (47/100,49/100),\ (84/100,85/100)\\
+ 4&(13/100,14/100),\ (38/100,39/100),\
+   (59/100,60/100),\ (88/100,89/100).
+\end{array}
+\]
+Let $S_s=\sum_jB_s(v_j)$.  Newton identities give the first three power
+sums as $(3/2,35/36,103/144)$ for $m=3$, and
+$(2,47/36,139/144)$ for $m=4$.  Hence, in both cases,
+\begin{equation}\label{eq:padding-moments}
+ (S_0,S_1,S_2,S_3)
+ =\frac m4(1,1,1,1)+\frac1{144}(-7,9,3,-5).
+\end{equation}
+Indeed, if $p_i=\sum_jv_j^i$, then
+$(S_0,S_1,S_2,S_3)=(m-3p_1+3p_2-p_3,\ 3p_1-6p_2+3p_3,\ 3p_2-3p_3,\ p_3)$.
+With the common row shift $\delta=109/288$, substitution into
+\eqref{eq:padding-vector} now gives, for either parity,
+\begin{equation}\label{eq:padding-shifts}
+ (c_1,c_2,c_3,c_4)=\frac1{1728}(-14,3,1,10).
+\end{equation}
+
+Define $\Sigma_N=\Pi_N$ for $N<101$.  For $N\ge101$, set $m=4$ when
+$N$ is even and $m=3$ when $N$ is odd, and apply
+Lemma~\ref{lem:dimension-search} to $E=(N-m)/2$, with
+\[
+ \theta=\frac32,\qquad \lambda=\kappa=3-\sqrt5.
+\]
+If $r=0$, again use $\Sigma_N=\Pi_N$; by the lemma this fallback occurs
+only finitely often.  Otherwise use the signed grid with row
+$R_{109/288}(b,r)$ and the $m$ points in \eqref{eq:padding-points}, with
+coordinates from $P_m$.  This defines one permutation at every integer size.
+
+\begin{theorem}[all-size four-point constant]\label{thm:sharp-four}
+The explicit family $(\Sigma_N)$ satisfies
+\[
+ \lim_{N\to\infty}\frac{\delta_{\Sigma_N,4}}{N^3}=\frac1{96}.
+\]
+Consequently,
+\[
+ \limsup_{N\to\infty}\frac{\delta_4(N)}{N^3}\le\frac1{96}.
+\]
+The constant $1/96$ is optimal among the fixed-aspect shifted-row and bounded
+rightmost-padding constructions of Lemma~\ref{lem:padding-vector}.
+\end{theorem}
+
+\begin{proof}
+The dimension-search and padding lemmas give the same limiting profile
+vector in both parities, namely
+$L_\tau=h_{4,\tau}(3/2)/96+c_{\tau(4)}$ with
+\eqref{eq:padding-shifts}.  The local formula
+\eqref{eq:rectangular-leading} gives the following complete finite comparison.
+Each core multiset contains the six patterns with the indicated terminal
+value, with bracketed superscripts denoting multiplicity:
+\[
+\begin{array}{c|c|r|c}
+ t&\{18h_{4,\tau}(3/2):\tau(4)=t\}&1728c_t&
+       [\min 1728L_\tau,\max 1728L_\tau]\\ \hline
+ 1&\{-4,5^{[2]},8^{[2]},32\}&-14&[-18,18]\\
+ 2&\{-19,-7,5^{[4]}\}&3&[-16,8]\\
+ 3&\{-19,-7,5^{[3]},17\}&1&[-18,18]\\
+ 4&\{-28,-19,-7,-4^{[2]},8\}&10&[-18,18].
+\end{array}
+\]
+Thus $\max_\tau|L_\tau|=18/1728=1/96$.  There are only 24 patterns, so
+the convergence is uniform and the asserted limit follows.
+
+For optimality, a four-pattern contrast eliminates every terminal-value
+correction $c_t$.  For every $\theta>0$ and every choice of $c_1,\ldots,c_4$,
+\[
+ L_{4213}+L_{3241}-L_{1243}-L_{4321}
+ =\frac1{96}\left(\frac1\theta+\frac43\right)
+   +\frac1{288}\left(8-\frac3\theta\right)=\frac1{24}.
+\]
+Here the pairs $(4213,1243)$ and $(3241,4321)$ have the same terminal
+values $3$ and $1$, respectively, and the two differences follow directly
+from the eight classes after \eqref{eq:k4-aspect}.
+It follows that $4\max_\tau|L_\tau|\ge1/24$, proving the lower bound for
+this entire completion class, irrespective of the fixed number of added points.
+\end{proof}

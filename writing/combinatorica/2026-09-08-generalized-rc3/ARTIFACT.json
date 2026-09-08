@@ -1,0 +1,13 @@
+{
+  "candidate": "2026-09-08-generalized-rc3",
+  "files": {
+    "SOURCE_README.txt": "1fc3f8b3d9a6f8ea994d718e1f6e2d55e85842faff206feb13ce2957cf90edef",
+    "main.pdf": "f0d25cda92124407ad624fbae0822f8f6415fee6283cb204b348ec022a7aafb6",
+    "main.tex": "b0566c41a6aa1f016927604bf2bb87b6520f169167ec34f91fe54713fea9afa8",
+    "sharp_four.tex": "1e00f0d5d0c11dc3f924f8d2e4ce2e7fb7ca36ca4ac9b0372b4e918b3d91111a",
+    "submission-source.zip": "eb0c169665a8ffddc8dfe2890915c494a15baba617f847a9e95d2006187e875b",
+    "validation-source.zip": "81a4f05b80f4eeca3cb21014193f1e7c407de6c12a9a210b2114c0079ef0221d"
+  },
+  "pages": 30,
+  "status": "frozen; final alternate-HOME replay finishing; full reviews pending"
+}

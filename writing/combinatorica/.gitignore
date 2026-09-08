@@ -1,5 +1,4 @@
-release/
-main.pdf
+# Final PDFs and release bundles are intentionally tracked.
 *.aux
 *.bbl
 *.blg

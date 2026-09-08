@@ -1,0 +1,60 @@
+{
+  "status": "exact signed witness plus positive neutral tensor verified",
+  "q": 36,
+  "signed_counts": [
+    [
+      6690894,
+      -20655999,
+      21267900,
+      -7302795
+    ],
+    [
+      -20643471,
+      63733068,
+      -65624337,
+      22534740
+    ],
+    [
+      21247380,
+      -65601009,
+      67551570,
+      -23197941
+    ],
+    [
+      -7294803,
+      22523940,
+      -23195133,
+      7965996
+    ]
+  ],
+  "neutral_simpson_multiplier": 8203043,
+  "even_padding_mass": 95680293552,
+  "odd_padding_mass": 95680293633,
+  "target_M": [
+    [
+      "5/32",
+      "1/8",
+      "-5/32",
+      "-1/8"
+    ],
+    [
+      "0",
+      "-1/32",
+      "1/16",
+      "-1/32"
+    ],
+    [
+      "-3/32",
+      "0",
+      "3/32",
+      "0"
+    ],
+    [
+      "-1/16",
+      "-3/32",
+      "0",
+      "5/32"
+    ]
+  ],
+  "caveat": "very large padding mass; seek compact witness before publication"
+}

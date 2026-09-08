@@ -19,7 +19,7 @@ if grep -Eiq 'undefined references|undefined citations|There were undefined' "$B
   echo 'unresolved references or citations' >&2
   exit 1
 fi
-if grep -Eiq 'Overfull \\[hv]box|multiply defined labels' "$BUILD/main.log"; then
+if grep -Eiq 'Overfull \\[hv]box|multiply defined labels|Package hyperref Warning: Difference' "$BUILD/main.log"; then
   echo 'layout overflow or duplicate labels detected' >&2
   exit 1
 fi

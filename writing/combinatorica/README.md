@@ -20,7 +20,7 @@ Official sources checked 2026-09-03:
 ## Canonical files
 
 - `main.tex` — complete manuscript and inline bibliography.
-- `sharp_four.tex` — the self-contained all-size four-pattern argument included by `main.tex`.
+- `sharp_four.tex` — bounded-insertion arguments included by `main.tex`: the explicit all-size four-pattern construction and the separate general fixed-k realization theorem.
 - `build.sh` — clean deterministic local build.
 - `package.sh` — creates and independently recompiles the submission-source archive.
 - `REVIEW_RESOLUTION.md` — disposition of the manuscript-only referee objections.

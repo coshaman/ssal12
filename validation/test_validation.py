@@ -6,6 +6,7 @@ from fractions import Fraction
 from itertools import combinations, permutations
 from math import comb, factorial, isqrt
 from typing import Any, cast
+from unittest.mock import patch
 
 from validation.construction import (
     balanced_partial_columns,
@@ -40,19 +41,65 @@ from validation.profiles import (
     vandermonde_sums,
 )
 from validation.sharp_four import (
-    C_STAR,
-    D_STAR,
-    QuadraticFive,
+    ASPECT,
+    CUBIC_POLYNOMIALS,
+    COMMON_ROOT_INTERVALS,
+    FOUR_PATTERN_CONTRAST_WEIGHTS,
+    D,
+    G2,
+    G2_POLYNOMIAL,
+    G3,
+    G3_POLYNOMIAL,
+    INTERIOR_CORRECTION_UNITS,
+    INTERIOR_TARGET_MOMENTS,
+    KAPPA,
+    PADDING_COUNTS,
+    PADDING_DELTA,
+    ROOT_ENDPOINT_SIGNS,
+    ROOT_ISOLATING_INTERVALS,
+    ROOT_DEVIATION,
+    ROW_SLOPE,
+    SharpDimensions,
+    THETA,
+    algebraic_floor,
     boundary_quadrature,
+    circular_distance,
+    dimension_search_base,
+    dimension_search_window,
+    even_padding_pairs,
     even_limiting_four_vector,
-    grouped_odd_table,
+    g2_bernstein_sums,
+    g_bernstein_sums,
+    grouped_limiting_table,
+    insertion_correction,
+    interior_limiting_four_vector,
+    interior_lower_bound,
     maximum_absolute,
+    newton_power_sums,
+    neutral_five_moment_matrix,
+    odd_padding_pairs,
     odd_limiting_four_vector,
+    padding_mass,
+    padding_pairs,
+    padding_point_at,
+    projected_neutral_moments,
+    projected_padding_moments,
+    projected_root_moments,
+    root_bernstein_matrix,
+    root_deviation_matrix,
+    root_group,
+    root_moment_matrix,
     sharp_dimensions,
+    sharp_family_spec,
     sharp_permutation,
     sharp_point_orders,
+    four_pattern_contrast,
     shifted_partial_columns,
     shifted_prefix_errors,
+    validate_padding_lists,
+    validate_root_certificates,
+    validate_moment_certificate,
+    IsolatedRoot,
 )
 
 
@@ -70,6 +117,53 @@ def expected_core_good_per_pattern(order: int, k: int) -> int:
 
 
 class EveryOrderConstructionTests(unittest.TestCase):
+    def test_nearby_grid_embedding_and_count_envelope(self) -> None:
+        for order in range(2, 129):
+            points, _, shape = point_orders(order)
+            assert shape is not None
+            a, b = shape.rows, shape.columns
+            upper = {(x, y, c) for x in range(1, a + 3)
+                     for y in range(1, b + 2) for c in (-1, 1)}
+            selected = {(p.x, p.y, p.colour or 1) for p in points}
+            core = {(x, y, c) for x in range(1, a + 1)
+                    for y in range(1, b + 1) for c in (-1, 1)}
+            self.assertTrue(core <= selected <= upper)
+            xs = [p for p in sorted(upper, key=lambda p: (p[0], -p[2]*p[1], p[2]))
+                  if p in selected]
+            ys = [p for p in sorted(upper, key=lambda p: (p[1], p[2]*p[0], p[2]))
+                  if p in selected]
+            ranks = {p: j for j, p in enumerate(ys)}
+            self.assertEqual(tuple(ranks[p] for p in xs), permutation(order))
+            if order <= 20:
+                for k in range(2, min(4, order) + 1):
+                    lower = 2**k * comb0(a, k) * comb0(b, k)
+                    upper_count = 2**k * comb(a + 2 + k - 1, k) * comb(b + 1 + k - 1, k)
+                    counts = direct_profile(order, k).values()
+                    self.assertTrue(all(lower <= count <= upper_count for count in counts))
+
+    def test_ceiling_rank_weight_has_one_sided_bound(self) -> None:
+        for b in range(2, 19):
+            for r in range(b):
+                selected = balanced_partial_columns(b, r)
+                for k in range(2, min(6, b) + 1):
+                    for t in range(1, k + 1):
+                        total = sum(comb0(y-1, t-1) * comb0(b-y, k-t)
+                                    for y in selected)
+                        error = Fraction(total) - Fraction(r, b) * comb(b, k)
+                        self.assertLessEqual(abs(error), comb(b-1, k-1))
+
+    def test_tie_colours_are_uniform_at_zero_and_negative_coordinates(self) -> None:
+        for axis_sign in (-1, 1):
+            for first in range(-2, 3):
+                for second in range(-2, 3):
+                    if first == second:
+                        continue
+                    keys = [((0, axis_sign * c * first, c),
+                             (0, axis_sign * d * second, d))
+                            for c in (-1, 1) for d in (-1, 1)]
+                    self.assertTrue(all(left != right for left, right in keys))
+                    self.assertEqual(sum(left < right for left, right in keys), 2)
+
     def test_independent_geometric_oracle_matches_small_orders(self) -> None:
         for order in range(1, 101):
             with self.subTest(order=order):
@@ -524,7 +618,7 @@ class SharpFourCompletionTests(unittest.TestCase):
     def test_shifted_selectors_have_exact_size_and_prefix_bound(self) -> None:
         for columns in range(2, 51):
             for remainder in range(1, columns):
-                for delta in (Fraction(1, 2), Fraction(3, 10)):
+                for delta in (Fraction(1, 2), Fraction(3, 10), PADDING_DELTA):
                     with self.subTest(columns=columns, remainder=remainder, delta=delta):
                         selected = shifted_partial_columns(columns, remainder, delta)
                         self.assertEqual(len(selected), remainder)
@@ -541,94 +635,281 @@ class SharpFourCompletionTests(unittest.TestCase):
             Fraction(1, 125),
         )
 
-    def test_dimension_search_and_all_size_sigma_are_executable(self) -> None:
-        for cells in (50, 100, 1_000, 10_000, 100_000):
+    def test_dimension_search_is_exact_and_uses_the_public_window(self) -> None:
+        for cells in (48, 49, 50, 100, 1_000, 10_000, 100_000):
+            base = dimension_search_base(cells)
+            window = dimension_search_window(base)
+            self.assertEqual(base, isqrt(cells))
+            self.assertLessEqual(base * base, cells)
+            self.assertGreater((base + 1) ** 2, cells)
+            self.assertTrue((window - 1) ** 3 < base * base <= window**3)
             dimensions = sharp_dimensions(cells)
             self.assertEqual(
                 dimensions.rows * dimensions.columns + dimensions.remainder,
                 cells,
             )
-            self.assertTrue(
-                dimensions.search_start
-                <= dimensions.columns
-                <= dimensions.search_start + dimensions.search_length
-            )
+            self.assertTrue(base <= dimensions.columns <= base + window)
+            self.assertEqual(dimensions.search_start, base)
+            self.assertEqual(dimensions.search_length, window)
             self.assertTrue(0 <= dimensions.remainder < dimensions.columns)
-        for order in range(1, 151):
-            with self.subTest(order=order):
-                self.assertEqual(sorted(sharp_permutation(order)), list(range(order)))
 
-    def test_odd_unpaired_point_has_the_required_geometric_location(self) -> None:
-        for order in range(101, 152, 2):
-            points, ranks, dimensions = sharp_point_orders(order)
-            assert dimensions is not None
-            if dimensions.remainder == 0:
-                continue
-            unpaired = points[-1]
-            self.assertEqual(unpaired.colour, 0)
-            self.assertEqual(unpaired.x, dimensions.rows + 2)
+            candidates = []
+            for columns in range(base, base + window + 1):
+                rows, remainder = divmod(cells, columns)
+                candidates.append((circular_distance(remainder, columns), columns))
+            expected_score, expected_columns = candidates[0]
+            for score, columns in candidates[1:]:
+                if score < expected_score or (score == expected_score and columns < expected_columns):
+                    expected_score, expected_columns = score, columns
             self.assertEqual(
-                unpaired.y,
-                Fraction(dimensions.columns, 4) + Fraction(1, 3),
+                (dimensions.row_distance, dimensions.columns),
+                (expected_score, expected_columns),
             )
-            self.assertEqual(ranks[unpaired], sum(point.y < unpaired.y for point in points))
 
-    def test_actual_even_and_odd_sigma_profiles_are_near_balanced(self) -> None:
-        patterns = all_patterns(4)
-        for order in (100, 101):
-            permutation_values = sharp_permutation(order)
-            counts = Counter(
-                standardise([permutation_values[index] for index in indices])
-                for indices in combinations(range(order), 4)
-            )
-            self.assertEqual(set(counts), set(patterns))
-            self.assertEqual(sum(counts.values()), comb(order, 4))
-            target = Fraction(comb(order, 4), factorial(4))
-            discrepancy = max(
-                abs(Fraction(counts[pattern]) - target) for pattern in patterns
-            )
-            self.assertLess(discrepancy, Fraction(17, 1000) * order**3)
-
-    def test_even_optimal_aspect_constant_is_exact(self) -> None:
-        maximum, patterns = maximum_absolute(even_limiting_four_vector())
-        self.assertEqual(maximum, C_STAR)
+    def test_root_certificates_and_exact_algebraic_floors(self) -> None:
+        validate_root_certificates()
         self.assertEqual(
-            {tuple(value + 1 for value in pattern) for pattern in patterns},
-            {(1, 2, 3, 4), (4, 2, 1, 3)},
-        )
-
-    def test_odd_limiting_table_and_constant_are_exact(self) -> None:
-        maximum, patterns = maximum_absolute(odd_limiting_four_vector())
-        self.assertEqual(maximum, D_STAR)
-        self.assertEqual(
-            {tuple(value + 1 for value in pattern) for pattern in patterns},
-            {(4, 2, 1, 3)},
-        )
-        expected_groups = {
-            QuadraticFive(Fraction(-5, 256), Fraction(1, 384)): ("1243",),
-            QuadraticFive(Fraction(-7, 11520), Fraction(-1, 192)): ("1234",),
-            QuadraticFive(Fraction(3, 1280), Fraction(-1, 192)): ("4321",),
-            QuadraticFive(Fraction(97, 11520), Fraction(-1, 128)): ("2341", "3421"),
-            QuadraticFive(Fraction(-137, 11520), Fraction(1, 384)): ("1324",),
-            QuadraticFive(Fraction(-3, 256), Fraction(1, 384)): ("1432",),
-            QuadraticFive(Fraction(-103, 11520), Fraction(1, 384)): ("2431", "4231"),
-            QuadraticFive(Fraction(-3, 256), Fraction(1, 192)): ("4123",),
-            QuadraticFive(Fraction(-13, 2304), Fraction(1, 384)): ("1423", "2143", "2413"),
-            QuadraticFive(Fraction(17, 1280), Fraction(-1, 192)): ("2134", "3214"),
-            QuadraticFive(Fraction(223, 11520), Fraction(-1, 128)): ("2314",),
-            QuadraticFive(Fraction(257, 11520), Fraction(-1, 128)): ("3241",),
-            QuadraticFive(Fraction(-47, 11520), Fraction(1, 192)): ("3124",),
-            QuadraticFive(Fraction(-1, 256), Fraction(1, 192)): ("4312",),
-            QuadraticFive(Fraction(5, 2304), Fraction(1, 384)): (
-                "1342", "3142", "3412", "4132"
+            CUBIC_POLYNOMIALS,
+            (
+                (82944, -117504, 45036, -4561),
+                (524288, -761856, 301632, -24951),
+                (65536, -104448, 48672, -6033),
+                (42467328, -65249280, 27547200, -2629399),
             ),
-            QuadraticFive(Fraction(5, 2304), Fraction(1, 192)): ("4213",),
+        )
+        expected_floors = ((1, 3, 7), (1, 4, 7), (1, 5, 7), (1, 4, 7))
+        for group in range(4):
+            roots = root_group(group)
+            self.assertEqual(len(roots), 3)
+            self.assertEqual(
+                tuple(root.endpoint_signs() for root in roots),
+                (ROOT_ENDPOINT_SIGNS[0], ROOT_ENDPOINT_SIGNS[1], ROOT_ENDPOINT_SIGNS[2]),
+            )
+            for root, common, interval in zip(
+                roots, COMMON_ROOT_INTERVALS, ROOT_ISOLATING_INTERVALS[group]
+            ):
+                self.assertTrue(common[0] < interval[0] < interval[1] < common[1])
+                self.assertEqual(root.floor_scaled(9), expected_floors[group][roots.index(root)])
+
+        # These are exact comparisons at rational cut points, including a
+        # root that is itself rational and lands exactly on a scaled integer.
+        rational_half = IsolatedRoot((2, -1), Fraction(0), Fraction(1))
+        rational_endpoint = IsolatedRoot((1, -1), Fraction(0), Fraction(1))
+        self.assertEqual(rational_half.floor_scaled(2), 1)
+        self.assertEqual(rational_half.floor_scaled(4), 2)
+        self.assertEqual(rational_endpoint.floor_scaled(1), 1)
+        self.assertEqual(tuple(algebraic_floor(value, 9) for value in G3), (1, 4, 7))
+        self.assertEqual(G2_POLYNOMIAL, (6, -6, 1))
+        self.assertEqual(G3_POLYNOMIAL, (8, -8, 1))
+
+    def test_newton_moments_match_the_recorded_D_and_C_over_32(self) -> None:
+        validate_moment_certificate()
+        self.assertEqual(newton_power_sums((2, -1), 3),
+                         (Fraction(1, 2), Fraction(1, 4), Fraction(1, 8)))
+        self.assertEqual(root_deviation_matrix(), D)
+        self.assertEqual(root_deviation_matrix(), ROOT_DEVIATION)
+        self.assertEqual(projected_root_moments(), INTERIOR_TARGET_MOMENTS)
+        self.assertEqual(projected_root_moments(), tuple(
+            tuple(Fraction(value, 32) for value in row)
+            for row in INTERIOR_CORRECTION_UNITS
+        ))
+        root_raw = root_moment_matrix()
+        self.assertEqual(sum((sum(row) for row in root_raw), Fraction(0)), 24)
+
+        self.assertEqual(g2_bernstein_sums(), (Fraction(1, 2),) * 4)
+        self.assertEqual(g_bernstein_sums(), (Fraction(3, 4),) * 4)
+        self.assertEqual(neutral_five_moment_matrix(), (
+            (Fraction(1, 2),) * 4,
+            (Fraction(0),) * 4,
+            (Fraction(0),) * 4,
+            (Fraction(3, 4),) * 4,
+        ))
+        self.assertEqual(projected_neutral_moments(),
+                         tuple((Fraction(0),) * 4 for _ in range(4)))
+        self.assertEqual(projected_padding_moments(0), INTERIOR_TARGET_MOMENTS)
+        self.assertEqual(projected_padding_moments(1), INTERIOR_TARGET_MOMENTS)
+
+    def test_padding_lists_are_small_ordered_and_explicit(self) -> None:
+        validate_padding_lists()
+        even = even_padding_pairs()
+        odd = odd_padding_pairs()
+        self.assertEqual(PADDING_COUNTS, {0: 24, 1: 29})
+        self.assertEqual(padding_mass(0), 24)
+        self.assertEqual(padding_mass(1), 29)
+        self.assertEqual(len(even), 24)
+        self.assertEqual(len(odd), 29)
+        self.assertEqual(odd[:24], even)
+        self.assertEqual(odd[24:],
+                         tuple((Fraction(0), value) for value in G2)
+                         + tuple((Fraction(1), value) for value in G3))
+        for index in range(0, 24, 2):
+            self.assertEqual(even[index], even[index + 1])
+        self.assertEqual(tuple(u for u, _ in even[::2]),
+                         tuple(Fraction(group, 3) for group in range(4) for _ in range(3)))
+
+    def test_sigma_uses_the_exact_fallback_and_actual_124_129_branches(self) -> None:
+        for order in range(1, 101):
+            self.assertEqual(sharp_permutation(order), permutation(order))
+
+        self.assertEqual((ASPECT, THETA), (Fraction(1), Fraction(1)))
+        self.assertEqual(ROW_SLOPE, KAPPA)
+        self.assertEqual(PADDING_DELTA, Fraction(1, 2))
+        for order, parity in ((124, 0), (129, 1)):
+            with self.subTest(order=order):
+                spec = sharp_family_spec(order)
+                self.assertFalse(spec.fallback)
+                self.assertEqual(spec.core_size, 100)
+                self.assertEqual(spec.padding_mass, PADDING_COUNTS[parity])
+                self.assertIsNotNone(spec.dimensions)
+                assert spec.dimensions is not None
+                self.assertEqual(
+                    (spec.dimensions.rows, spec.dimensions.columns, spec.dimensions.remainder),
+                    (5, 9, 5),
+                )
+                points, ranks, dimensions = sharp_point_orders(order)
+                self.assertEqual(dimensions, spec.dimensions)
+                self.assertEqual(len(points), order)
+                self.assertEqual(len(ranks), order)
+                self.assertEqual(sorted(ranks.values()), list(range(order)))
+                self.assertEqual(sorted(sharp_permutation(order)), list(range(order)))
+                self.assertEqual(
+                    {point for point in points if point.colour == 0},
+                    {padding_point_at(5, 9, parity, index)
+                     for index in range(1, PADDING_COUNTS[parity] + 1)},
+                )
+                for index, (u, v) in enumerate(padding_pairs(parity), 1):
+                    point = padding_point_at(5, 9, parity, index)
+                    self.assertEqual(
+                        point.x,
+                        Fraction(algebraic_floor(u, 5))
+                        + Fraction(index, PADDING_COUNTS[parity] + 1),
+                    )
+                    self.assertEqual(
+                        point.y,
+                        Fraction(algebraic_floor(v, 9))
+                        + Fraction(index, PADDING_COUNTS[parity] + 1),
+                    )
+
+    def test_cutoff_and_zero_remainder_both_use_the_exact_fallback(self) -> None:
+        for parity in (0, 1):
+            mass = PADDING_COUNTS[parity]
+            below = sharp_family_spec(mass + 98)
+            at_cutoff = sharp_family_spec(mass + 100)
+            self.assertTrue(below.fallback)
+            self.assertEqual(below.core_size, 98)
+            self.assertFalse(at_cutoff.fallback)
+            self.assertEqual(at_cutoff.core_size, 100)
+            self.assertIsNotNone(at_cutoff.dimensions)
+            assert at_cutoff.dimensions is not None
+            self.assertEqual(at_cutoff.dimensions.cells, 50)
+            self.assertNotEqual(at_cutoff.dimensions.remainder, 0)
+
+            # Exercise the second guard independently of the selected 50-cell
+            # branch.  The real search is left untouched outside this context.
+            zero_remainder = SharpDimensions(50, 5, 10, 0, 7, 4)
+            with patch(
+                "validation.sharp_four.sharp_dimensions",
+                return_value=zero_remainder,
+            ):
+                fallback = sharp_family_spec(mass + 100)
+                self.assertTrue(fallback.fallback)
+                self.assertEqual(fallback.dimensions, zero_remainder)
+                points, ranks, dimensions = sharp_point_orders(mass + 100)
+                self.assertEqual(dimensions, zero_remainder)
+                self.assertEqual(len(points), mass + 100)
+                self.assertEqual(sorted(ranks.values()), list(range(mass + 100)))
+                self.assertEqual(sharp_permutation(mass + 100), permutation(mass + 100))
+
+    def test_independent_small_insertion_count_matches_the_binomial_formula(self) -> None:
+        # Use one rational insertion and a 4-by-5 complete two-colour core.
+        # This deliberately does not call padding_point_at or any production
+        # moment routine; it checks the finite insertion count directly.
+        rows, columns = 4, 5
+        mass = 1
+        h, ell = 1, 2
+        core = [
+            (Fraction(x), Fraction(y), colour)
+            for x in range(1, rows + 1)
+            for y in range(1, columns + 1)
+            for colour in (-1, 1)
+        ]
+        insertion = (Fraction(h) + Fraction(1, 2), Fraction(ell) + Fraction(1, 2), 0)
+        points = core + [insertion]
+        x_order = sorted(points, key=lambda p: (p[0], -p[2] * p[1], p[2]))
+        y_order = sorted(points, key=lambda p: (p[1], p[2] * p[0], p[2]))
+        ranks = {point: index for index, point in enumerate(y_order)}
+        direct: Counter[tuple[int, ...]] = Counter()
+        for chosen in combinations(core, 3):
+            selected = chosen + (insertion,)
+            if len({point[0] for point in selected}) != 4:
+                continue
+            if len({point[1] for point in selected}) != 4:
+                continue
+            ordered = sorted(selected, key=lambda p: x_order.index(p))
+            direct[standardise(tuple(ranks[point] for point in ordered))] += 1
+
+        def choose(n: int, k: int) -> int:
+            return comb(n, k) if 0 <= k <= n else 0
+
+        formula: Counter[tuple[int, ...]] = Counter()
+        for pattern in all_patterns(4):
+            count = 0
+            for position in range(1, 5):
+                value_rank = pattern[position - 1] + 1
+                count += (
+                    8 * choose(h, position - 1) * choose(rows - h, 4 - position)
+                    * choose(ell, value_rank - 1) * choose(columns - ell, 4 - value_rank)
+                )
+            formula[pattern] = count
+        self.assertEqual(direct, formula)
+        self.assertEqual(sum(direct.values()), 1920)
+
+    def test_exact_24_pattern_ledger_and_parity_independence(self) -> None:
+        even = interior_limiting_four_vector(parity=0)
+        odd = interior_limiting_four_vector(parity=1)
+        self.assertEqual(even, odd)
+        expected = {
+            -2: {"1234", "1243", "1432", "3214", "3412", "3421", "4312", "4321"},
+            -1: {"3142", "4123"},
+            0: {"1324", "3124", "4132", "4231"},
+            1: {"2341", "2413"},
+            2: {"1342", "1423", "2134", "2143", "2314", "2431", "3241", "4213"},
         }
-        observed_groups = {
-            value: tuple("".join(str(entry + 1) for entry in pattern) for pattern in patterns)
-            for value, patterns in grouped_odd_table().items()
-        }
-        self.assertEqual(observed_groups, expected_groups)
+        observed: dict[int, set[str]] = {}
+        for pattern, value in even.items():
+            observed.setdefault(int(value * 288), set()).add(
+                "".join(str(entry + 1) for entry in pattern)
+            )
+        self.assertEqual(observed, expected)
+        groups = grouped_limiting_table()
+        self.assertEqual(sum(len(patterns) for patterns in groups.values()), 24)
+        self.assertIn(Fraction(1, 144), groups)
+
+    def test_four_pattern_contrast_and_limit_are_exact(self) -> None:
+        final = interior_limiting_four_vector()
+        maximum, patterns = maximum_absolute(final)
+        self.assertEqual(maximum, Fraction(1, 144))
+        self.assertEqual(len(patterns), 16)
+        self.assertEqual(four_pattern_contrast(final), Fraction(1, 36))
+        self.assertEqual(four_pattern_contrast(), Fraction(1, 36))
+        self.assertEqual(interior_lower_bound(), Fraction(1, 144))
+        self.assertEqual(sum(abs(value) for value in FOUR_PATTERN_CONTRAST_WEIGHTS.values()), 4)
+        for parity in (0, 1):
+            for pattern in all_patterns(4):
+                expected = Fraction(
+                    sum(INTERIOR_CORRECTION_UNITS[row][pattern[row]] for row in range(4)),
+                    1152,
+                )
+                self.assertEqual(insertion_correction(pattern, parity), expected)
+
+    def test_four_pattern_contrast_weights_balance_each_position_value_pair(self) -> None:
+        counts = {(row, column): 0 for row in range(4) for column in range(4)}
+        for name, weight in FOUR_PATTERN_CONTRAST_WEIGHTS.items():
+            pattern = tuple(int(value) - 1 for value in name)
+            for row, column in enumerate(pattern):
+                counts[(row, column)] += weight
+        self.assertEqual(set(counts.values()), {0})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,10 @@
+{
+  "state": "frozen whole-paper review candidate",
+  "pages": 30,
+  "files": {
+    "main.tex": "61ee97b289b8d50f3127bac8b6c4e7b1ed1ddaa16f9049bfd2defe4ce38a87ca",
+    "sharp_four.tex": "39ac4fd1809573228e18d32ad1d8eec537727c0e1ec70be9a373271b425ffd34",
+    "main.pdf": "a5d90f58025a37806a7317df15d3327b115e839ad4544f9d1fa3e702a7eda2bd",
+    "SOURCE_README.txt": "39d7369456dfdc9862d9240661231752d07d6d9673c3de5180be3f4dca2acce6"
+  }
+}

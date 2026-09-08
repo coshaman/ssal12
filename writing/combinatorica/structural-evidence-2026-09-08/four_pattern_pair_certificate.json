@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "scope": "Natural grouped H continuum pair direction and exact dual obstruction, not a finite-N asymptotic construction",
+  "patterns_independently_matched": 24,
+  "pair_chambers_checked": 15,
+  "four_pattern_dual": {
+    "1243": "-1/4",
+    "1423": "1/4",
+    "3241": "1/4",
+    "3421": "-1/4"
+  },
+  "core_contraction_all_aspects": "1/144",
+  "additive_annihilation": true,
+  "H_pair_contraction": "-sqrt(2)/8 + sqrt(3)/24 + 5/32",
+  "strictly_positive": true,
+  "seven_pair_contraction": "-1 + sqrt(3)/2",
+  "consequence": "For beta>=0 and any centered additive correction, max|core+beta*B+additive| >=1/144+beta*(15+4sqrt(3)-12sqrt(2))/96. Natural grouped H pair direction cannot improve the baseline.",
+  "source_sha256": {
+    "main.tex": "43bb2ca400c07cf09a04288091903eaf8ae27901170ea9c72d7c2f5791706111",
+    "sharp_four.tex": "b26abdd91cc9b1397de5755d6a2321771d36ea92dbb35831bdc88862b02a2892",
+    "main.pdf": "25a3f53638774edd6aa4f1df7362162bb567ade4a7b575f3f6d237606f90e197"
+  }
+}

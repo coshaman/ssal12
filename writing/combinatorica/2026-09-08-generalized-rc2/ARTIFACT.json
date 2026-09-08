@@ -1,0 +1,13 @@
+{
+  "candidate": "2026-09-08-generalized-rc2",
+  "files": {
+    "SOURCE_README.txt": "f84f9e094eb6ef93bdc1d05ce038e562adbe9f051fcf6d226e56025598d41398",
+    "main.pdf": "095cc3b35a28b10b7a8ef88f04a0117a7ca7e10e7a32d3ae703d88b1305dac13",
+    "main.tex": "1b8709bc8d1a64987c3cb14ec0d0003de68452d0c654781a86097389262dbb19",
+    "sharp_four.tex": "4e46eee55742fe078df1605faf69e950b9d42c0860b07e478f3cf4a3ffacff96",
+    "submission-source.zip": "cd4020374e3a57ca3947582c9cccab998508ae0e6c2ea78392467c195a97d3aa",
+    "validation-source.zip": "d02e8d43ef9fc9c701c0b92fe6e73ce362530783f865779171048b832e320918"
+  },
+  "pages": 30,
+  "status": "frozen; writing and live/fresh validation passed; full reviews pending"
+}

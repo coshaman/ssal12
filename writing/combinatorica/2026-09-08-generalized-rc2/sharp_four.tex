@@ -1,0 +1,868 @@
+\section{Bounded insertions and fixed-\texorpdfstring{$k$}{k} realization}\label{sec:sharp-four}
+The exact fixed-aspect core formula in the main text supplies a complete-core
+baseline; in particular $|h_{4,1243}(\theta)|/96\ge1/96$ for every
+$\theta>0$.  We construct an explicit second family $(\Sigma_N)$ with
+normalized four-pattern discrepancy tending to $1/144$, so the inserted
+family improves every fixed-aspect complete core.  A four-pattern contrast
+proves the matching lower bound in the $k=4$ completion class. We also prove
+that for each fixed $k\ge4$ and prescribed aspect $\theta>0$, the optimum
+in the bounded-prefix, bounded-insertion class is
+$q_k(\theta)/[2k!(k-2)!]$. This parameter-dependent existence theorem is
+separate from the explicit universal family $(\Pi_N)$ and makes no
+optimality claim over arbitrary permutations.
+
+\subsection{The boundary leading vector}
+
+For a fixed $0<\delta<1$ and integers $0<r<b$, define the shifted
+mechanical set
+\[
+ R_\delta(b,r)=
+ \left\{\left\lfloor\frac{(j-\delta)b}{r}\right\rfloor+1:
+          1\le j\le r\right\}\subseteq[b].
+\]
+Its elements are distinct.  Moreover, for every $0\le z\le b$,
+\begin{equation}\label{eq:shifted-prefix}
+ \left|\,|R_\delta(b,r)\cap[z]|-\frac rbz\right|\le2.
+\end{equation}
+Indeed, if $y_j=\lfloor(j-\delta)b/r\rfloor+1$, then $y_j\le z$ is
+equivalent to $j<\delta+rz/b$, and counting integers in this half-open
+interval differs from $rz/b$ by at most two.  Thus every shifted selector
+satisfies the discrepancy hypothesis of Proposition~\ref{prop:boundary-leading}.
+The midpoint set $R_{1/2}(b,r)$ is generally distinct from the ceiling
+selector $R_{b,r}$ used in Section~\ref{sec:construction}.
+
+We first record the boundary asymptotic needed to choose the selector.
+For $1\le t\le k$ write
+\[
+ f_{k,t}^{(b)}(y)=
+ \binom{y-1}{t-1}\binom{b-y}{k-t},
+\]
+and, for $R\subseteq[b]$ with $|R|=r$, put
+\begin{equation}\label{eq:q-boundary}
+ q_{k,t}(b,R)=\frac1{b^{k-1}}
+ \left(\sum_{y\in R}f_{k,t}^{(b)}(y)
+       -\frac rb\binom bk\right).
+\end{equation}
+This quantity isolates the only leading effect that remembers where the
+partial-row ordinates lie: it is the normalized error made by replacing the
+selector $R$ with constant density $r/b$ against the rank weight $f_{k,t}^{(b)}$.
+For example, when $(k,t,b,r)=(4,3,5,2)$, the midpoint selector is
+$R_{1/2}(5,2)=\{2,4\}$; the weighted sum is $3$, its density average is $2$,
+and hence $q_{4,3}=1/125$.  The proposition says that this explicit
+one-dimensional quadrature error is the entire pattern-dependent boundary
+term at scale $N^{k-1}$; every boundary term containing a coordinate
+collision becomes pattern-uniform after density replacement.
+
+\begin{lemma}[bounded-prefix Abel estimate]\label{lem:bounded-prefix-abel}
+Let $g$ be supported on an integer interval $I=[u,v]$, and suppose every
+initial sum on that interval satisfies
+\[
+ \left|\sum_{y=u}^z g(y)\right|\le D
+ \qquad (u\le z\le v).
+\]
+Then every weight $W:I\to\mathbb R$ satisfies
+\begin{equation}\label{eq:bounded-prefix-abel}
+ \left|\sum_{y=u}^v g(y)W(y)\right|
+ \le D\left(|W(v)|+
+       \sum_{y=u}^{v-1}|W(y+1)-W(y)|\right).
+\end{equation}
+If $\sum_I g=0$, the endpoint term $D|W(v)|$ may be omitted.  In
+particular, if $D=O(1)$, $W$ is a polynomial of degree at most $d$, and
+$\lVert W\rVert_\infty=O_d(b^d)$ on $I\subseteq[b]$, then the left side is
+$O_{d,D}(b^d)$, uniformly in the subinterval endpoints.  These hypotheses
+hold for the rank-completion weights below, whose binomial factors have
+arguments between $0$ and $b$.
+\end{lemma}
+
+\begin{proof}
+Put $G(z)=\sum_{y=u}^z g(y)$ and $G(u-1)=0$.  The exact identity
+\[
+ \sum_{y=u}^v g(y)W(y)
+ =G(v)W(v)+\sum_{y=u}^{v-1}G(y)\bigl(W(y)-W(y+1)\bigr)
+\]
+gives \eqref{eq:bounded-prefix-abel}.  If $G(v)=0$, its first term
+vanishes.  A fixed-degree polynomial on an integer interval has
+$O_d(1)$ monotonicity intervals, so a weight of size $O_d(b^d)$ has total
+variation $O_d(b^d)$ there.  For the rank-completion weights, each binomial
+factor of degree $j$ is bounded by $b^j/j!$, giving the required size bound.
+\end{proof}
+
+\begin{proposition}[boundary leading vector]\label{prop:boundary-leading}
+Fix $k\ge2$.  Suppose $a,b\to\infty$, $a/b\to\theta>0$, and
+$R\subseteq[b]$, $|R|=r$, satisfies
+\[
+ \sup_{0\le z\le b}
+ \left|\,|R\cap[z]|-\frac rbz\right|=O(1).
+\]
+For
+\[
+ F=([a]\times[b])\cup(\{a+1\}\times R),
+ \qquad N=2|F|,
+\]
+one has, uniformly over $\tau\in\Ssym_k$,
+\begin{equation}\label{eq:boundary-leading}
+ \frac{\#_\tau(\Pi(F))-\binom Nk/k!}{N^{k-1}}
+ =\frac{h_{k,\tau}(\theta)}{2k!(k-2)!}
+  +\frac{2}{(k-1)!}q_{k,\tau(k)}(b,R)+o(1).
+\end{equation}
+Thus the target in this proposition is always the uniform profile entry
+$\binom Nk/k!$ for each individual pattern $\tau$.
+\end{proposition}
+
+\begin{proof}
+Let $C$ be a fixed bound for the prefix discrepancy in the hypothesis.
+We use the exact composition--colour-word partition from
+Theorem~\ref{thm:exact-rectangle}.  For a composition
+$\alpha=(\alpha_1,\ldots,\alpha_p)$, let
+\[
+ I_\alpha=\{k-\alpha_p+1,\ldots,k\}
+\]
+be its last $X$-block.  If a term uses the partial row, that block has
+abscissa $a+1$.  For compositions $\alpha,\beta\vDash k$, put
+\[
+ Q_{\alpha,\beta,\tau}
+ =\{p_\beta(\tau(i)):i\in I_\alpha\}\subseteq[\ell(\beta)]
+\]
+and, for $Q\subseteq[q]$, define
+\[
+ S_Q(b,R)=\sum_{1\le y_1<\cdots<y_q\le b}
+               \prod_{j\in Q}{\bf1}_R(y_j).
+\]
+The contribution of $(\alpha,\beta)$ from subsets using the partial row
+is exactly
+\begin{equation}\label{eq:partial-composition}
+ \binom a{p-1}w_\tau(\alpha,\beta)
+ S_{Q_{\alpha,\beta,\tau}}(b,R),
+ \qquad p=\ell(\alpha),\quad q=\ell(\beta).
+\end{equation}
+Indeed, the other $p-1$ abscissae lie in $[a]$, and a distinct ordinate
+level must lie in $R$ precisely when it meets the last $X$-block.  This
+condition depends on the coordinate blocks, not on the admissible colour
+word, so the complete colour sum $w_\tau(\alpha,\beta)$ remains intact.
+This is the point at which summing the colours is essential.
+
+For reference, the complete degree-and-centering audit of the partial-row
+terms is
+\[
+\begin{array}{c|c|c}
+ (p,q)&\text{coordinate defect}&
+ \text{centred contribution after division by }N^{k-1}\\ \hline
+ (k,k)&\text{none}&
+ \dfrac{2}{(k-1)!}q_{k,\tau(k)}(b,R)+o(1)\\[3pt]
+ (k-1,k)&\text{one }X\text{-pair}&o(1)\\
+ (k,k-1)&\text{one }Y\text{-pair}&o(1)\\
+ p+q\le2k-2&\text{at least two}&o(1)
+\end{array}
+\]
+The next three paragraphs prove the four rows of this table.  In particular,
+the two defect-one rows vanish only after density replacement and the full
+admissible-colour sum; they are not being discarded termwise.
+
+The summand \eqref{eq:partial-composition} is
+$O_k(a^{p-1}b^q)$.  Hence all terms with $p+q\le2k-2$ are
+$O_k(b^{2k-3})=o(N^{k-1})$.  If $p=q=k$, then
+$w_\tau(1^k,1^k)=2^k$ and
+$Q=\{\tau(k)\}$, so the clean contribution is exactly
+\[
+ 2^k\binom a{k-1}
+ \sum_{y\in R}f_{k,\tau(k)}^{(b)}(y).
+\]
+Vandermonde's identity replaces the profile average of the last sum by
+$(r/b)\binom bk$; after division by $N^{k-1}$ its centred part is the
+second term of \eqref{eq:boundary-leading}.
+
+It remains to treat $p+q=2k-1$.  In these terms
+$|Q_{\alpha,\beta,\tau}|\le2$.  We claim that, uniformly for every fixed
+$Q\subseteq[q]$ with $|Q|\le2$,
+\begin{equation}\label{eq:density-replacement}
+ S_Q(b,R)=\left(\frac rb\right)^{|Q|}\binom bq
+          +O_{k,C}(b^{q-1}).
+\end{equation}
+For one indicator, put $A_z=|R\cap[z]|-rz/b$.  If its rank is $j$, the
+completion weight is
+\[
+ W_{q,j}(y)=\binom{y-1}{j-1}\binom{b-y}{q-j}.
+\]
+Since $A_0=A_b=0$, summation by parts gives
+\[
+ \sum_y\left({\bf1}_R(y)-\frac rb\right)W_{q,j}(y)
+ =-\sum_{z=1}^{b-1}A_z
+       \bigl(W_{q,j}(z+1)-W_{q,j}(z)\bigr).
+\]
+The weight has total variation $O_k(b^{q-1})$, so the error is
+$O_{k,C}(b^{q-1})$.  For two indicators, write
+$Q=\{j,\ell\}$ with $j<\ell$ and expand
+$\mathbf1_R=r/b+g$.  The two one-$g$ terms have the preceding
+bound.  For the two-$g$ term fix $v=y_\ell$.  Its inner sum over
+$u=y_j<v$ has weight
+\[
+ U_v(u)=\binom{u-1}{j-1}
+        \binom{v-u-1}{\ell-j-1}
+        \binom{b-v}{q-\ell},
+\]
+with the convention that inadmissible binomial coefficients vanish.
+Because
+\[
+ \sum_{u=s+1}^{t}g(u)=A_t-A_s,
+\]
+every interval sum of $g$ has absolute value at most $2C$.  The nonzero
+support of $U_v$ is the integer interval
+$\{j,\ldots,v-(\ell-j)\}$.  For fixed $v$, the weight $U_v$ has degree
+at most $q-2$, supremum $O_k(b^{q-2})$, and total variation
+$O_k(b^{q-2})$ on this support.  Abel summation there retains one endpoint
+term; bounding that term by $2C\lVert U_v\rVert_\infty$ and the increment
+sum by $2C\operatorname{Var}(U_v)$ gives
+\[
+ \left|\sum_{u<v}g(u)U_v(u)\right|
+ \leq 2C\bigl(\lVert U_v\rVert_\infty+
+                   \operatorname{Var}(U_v)\bigr)
+ =O_{k,C}(b^{q-2})
+\]
+uniformly in $v$.  Since $|g(v)|\le1$, summing over the at most $b$
+choices of $v$ gives $O_{k,C}(b^{q-1})$ for the two-$g$ term.  This
+proves \eqref{eq:density-replacement} for $|Q|=2$ and completes the
+claim for every $|Q|\le2$.
+
+There are two leading composition types.  If $(p,q)=(k-1,k)$, then
+$\beta=1^k$, $\alpha$ has one part of size two, and
+$|Q|=\alpha_p\in\{1,2\}$, independently of $\tau$.  After
+\eqref{eq:density-replacement}, its main term is
+$(r/b)^{\alpha_p}$ times the corresponding complete-row class with the
+largest abscissa fixed at $a+1$.  For each fixed original
+$x$-multiset and set of distinct ordinates, the first part of
+Lemma~\ref{lem:core-uniform} makes this vector pattern-uniform after summing
+all admissible colour words.  Equation~\eqref{eq:partial-composition} retains
+exactly that complete colour sum; no uniformity for an individual sign word is
+asserted.  The scalar $(r/b)^{\alpha_p}$ depends only on the composition.
+If $(p,q)=(k,k-1)$, then $\alpha=1^k$ and $|Q|=1$; the main term is
+$r/b$ times the corresponding class with distinct abscissae and one
+repeated ordinate, which is pattern-uniform by the symmetric part of
+that lemma.  Crucially, uniformity is invoked only after the full
+admissible colour sum in \eqref{eq:partial-composition}, never for a fixed
+sign word.
+
+For either type the replacement error in one composition is
+\[
+ O_{k,C}(a^{p-1}b^{q-1})=O_{k,C}(b^{2k-3}),
+\]
+and there are only finitely many compositions at fixed $k$.  In each
+leading class, density replacement multiplies a complete-row profile vector
+by a scalar that is independent of $\tau$.  Since that complete-row vector
+is uniform, the main term has zero centred part; it changes only the common
+profile average.  All nonuniform replacement errors are
+$o(N^{k-1})$.  The complete core contributes the first term of
+\eqref{eq:boundary-leading} by \eqref{eq:rectangular-leading}, completing
+the proof.
+\end{proof}
+
+\begin{lemma}[midpoint quadrature]\label{lem:midpoint-quadrature}
+Suppose $b,r\to\infty$ and $r/b\to\lambda\in(0,1)$ is irrational.  For
+every fixed $k$ and $t$,
+\[
+ q_{k,t}\bigl(b,R_{1/2}(b,r)\bigr)\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ A_z=|R_{1/2}(b,r)\cap[z]|-\frac rbz
+ \qquad(0\le z\le b).
+\]
+Vandermonde's identity and summation by parts give
+\begin{equation}\label{eq:midpoint-abel}
+ q_{k,t}\bigl(b,R_{1/2}(b,r)\bigr)
+ =-\frac1{b^{k-1}}\sum_{z=1}^{b-1}
+ A_z\bigl(f_{k,t}^{(b)}(z+1)-f_{k,t}^{(b)}(z)\bigr).
+\end{equation}
+Write $\langle x\rangle=x-\lceil x\rceil+1$, so that
+$A_z=\frac12-\langle\frac12+rz/b\rangle$.  The pairs
+\[
+ \left(\frac zb,\left(\frac12+\frac{rz}{b}\right)\!\!\pmod1\right),
+ \qquad 1\le z<b,
+\]
+are equidistributed in $[0,1]^2$: for fixed integers $m,n$ not both zero,
+the corresponding exponential sum is geometric with ratio
+$\exp(2\pi i(m+nr)/b)$, and its normalized magnitude tends to zero; an
+exact ratio-one subsequence would force $n\lambda\in\mathbb Z$.  The exceptional
+integer endpoints in $\langle\cdot\rangle$ are $o(b)$ because the reduced
+denominators tend to infinity.
+
+Put
+$g_{k,t}(x)=x^{t-1}(1-x)^{k-t}/((t-1)!(k-t)!)$.  Uniformly for
+$0\le z<b$,
+\[
+ \frac{f_{k,t}^{(b)}(z+1)-f_{k,t}^{(b)}(z)}{b^{k-2}}
+ =g'_{k,t}(z/b)+O_k(1/b).
+\]
+Equation \eqref{eq:midpoint-abel} is therefore a Riemann sum for the
+bounded test function $(\frac12-u)g'_{k,t}(x)$.  Its integral is zero because
+$\int_0^1(\frac12-u)\,du=0$; the bounded remainder and the exceptional
+indices contribute $o(1)$.  Hence the asserted limit follows.
+\end{proof}
+
+We first isolate the only Diophantine input.  For $u\in\mathbb R$, write
+$\{u\}=u-\lfloor u\rfloor$ and
+$\|u\|=\min_{m\in\mathbb Z}|u-m|$; on $\mathbb R/\mathbb Z$ put
+\[
+ d_{\mathbb R/\mathbb Z}(u,v)=\min_{m\in\mathbb Z}|u-v-m|.
+\]
+
+\subsection{Independent aspect and row-density targets}
+
+\begin{lemma}[dimension search]\label{lem:dimension-search}
+Fix $\theta>0$ and $\lambda\in(0,1)$.  For sufficiently large integers $E$,
+put $B=\lfloor\sqrt{E/\theta}\rfloor$ and $L=\lceil B^{2/3}\rceil$.
+Among $b=B,B+1,\ldots,B+L$, choose the smallest minimizer of
+$d_{\mathbb R/\mathbb Z}(E/b,\lambda)$, and set
+$a=\lfloor E/b\rfloor$ and $r=E-ab$.  Then
+\begin{equation}\label{eq:dimension-search}
+ a/b\longrightarrow\theta,\qquad r/b\longrightarrow\lambda.
+\end{equation}
+In particular, $0<r<b$ for all sufficiently large $E$.
+\end{lemma}
+
+\begin{proof}
+Because $L=o(B)$, every candidate has $b/B\to1$ and $a/b\to\theta$.
+If $\theta$ is irrational, a finite $\varepsilon$-net among
+$\{-\theta j:0\le j\le M\}$, together with
+\[
+ \frac E{B+j}=\frac EB-\theta j+O_{\theta,M}(B^{-1}),
+\]
+shows that the minimum distance to $\lambda$ tends to zero.
+
+If $\theta=u/v$ is rational, use $b_j=B+vj$ for
+$0\le j\le J=\lfloor2\sqrt B\rfloor$ and set
+$F_j=E/(B+vj)+uj$.  Uniformly in this range,
+\[
+ F_j=E/B+uvj^2/B+O_{u,v}(B^{-1/2}),
+ \qquad F_{j+1}-F_j=O_{u,v}(B^{-1/2}),
+\]
+while $F_J-F_0\to4uv$.  The sequence therefore crosses an interval
+of length greater than one with vanishing steps, so some $F_j$ approaches
+$\mathbb Z+\lambda$.  Since $uj\in\mathbb Z$, the same holds for $E/b_j$.
+As $\lambda\in(0,1)$, this is exactly $r/b\to\lambda$ rather than a
+wraparound.  The lemma follows.
+\end{proof}
+
+\subsection{Uniform fixed-\texorpdfstring{$k$}{k} insertion expansion}
+A \emph{point insertion} adjoins an element to each defining total order,
+without changing the relative order of old elements.  If there are $n$ old
+elements, its normalized insertion ranks are $u=x/n$ and $v=y/n$, where
+$x,y$ count old elements preceding it in the two orders.  Every insertion
+slot is allowed, including slots inside coordinate blocks and the partial
+row; geometric ties, when used to display a slot, are resolved by the total
+orders.
+
+For fixed $k$, put
+\[
+ A_k=2k!(k-2)!,\qquad s_k=((k-1)!)^2,
+ \qquad B^{(k)}_j(u)=\binom{k-1}{j}u^j(1-u)^{k-1-j}
+ \quad(0\leq j\leq k-1).
+\]
+The following lemma is the uniform insertion statement used both by the
+explicit four-point construction and by the fixed-$k$ theorem.
+
+\begin{lemma}[uniform fixed-$k$ insertion expansion]\label{lem:finite-padding}
+Fix $k\ge2$.  Suppose $a,b\to\infty$, $a/b\to\theta>0$, and
+\[
+ F=([a]\times[b])\cup(\{a+1\}\times R),
+ \qquad n=2|F|,
+\]
+where $R\subseteq[b]$ has bounded prefix discrepancy as in
+Proposition~\ref{prop:boundary-leading}.  Fix $M$, and make $m\le M$ point
+insertions with normalized ranks $(u_j,v_j)\in[0,1]^2$, or with arbitrary
+slots having those normalized ranks.  If $N=n+m$ is the resulting size,
+then, uniformly over the list, the slots, and $\tau\in\Ssym_k$,
+\begin{equation}\label{eq:insertion-leading}
+\begin{aligned}
+ \frac{\#_\tau(\sigma)-\binom Nk/k!}{N^{k-1}}
+ &=\frac{h_{k,\tau}(\theta)}{A_k}
+  +\frac{2}{(k-1)!}q_{k,\tau(k)}(b,R)\\[-2pt]
+ &\quad+\sum_{j=1}^m\left[
+    \frac1{s_k}\sum_{i=1}^k
+      B^{(k)}_{i-1}(u_j)B^{(k)}_{\tau(i)-1}(v_j)
+    -\frac1{k!(k-1)!}\right]+o(1).
+\end{aligned}
+\end{equation}
+For asymptotic purposes, a slot with normalized ranks $(u_j,v_j)$ may,
+when $m\ge1$, be represented by the point
+\begin{equation}\label{eq:inserted-points}
+ p_j=\left(\lfloor u_ja\rfloor+\frac{j}{m+1},
+            \lfloor v_jb\rfloor+\frac{j}{m+1},0\right),
+ \qquad 1\le j\le m.
+\end{equation}
+The fractional offsets separate the displayed inserted points; arbitrary
+slots, including endpoints and slots inside coordinate blocks, are handled
+by the movement estimate in the proof.  The old points use the same
+coordinate keys as in \eqref{eq:keys}.
+\end{lemma}
+
+\begin{proof}
+First use the displayed asymptotic representatives; the case $m=0$ is
+empty.  Configurations containing at least two inserted points number
+$O_{k,M}(n^{k-2})$.  For one inserted point $p_j$, suppose it occupies
+position $i$ in the selected $X$-order and value position $\tau(i)$ in the
+selected $Y$-order.  After excluding a partial-row point and all old
+coordinate collisions, its leading coordinate-set term is
+\[
+ 2^{k-1}\binom{\lfloor u_ja\rfloor}{i-1}
+              \binom{a-\lfloor u_ja\rfloor}{k-i}
+              \binom{\lfloor v_jb\rfloor}{\tau(i)-1}
+              \binom{b-\lfloor v_jb\rfloor}{k-\tau(i)}.
+\]
+Changing the four cuts by the $O_k(1)$ offsets contributes only the uniform
+lower-order error estimated below.  The factor $2^{k-1}$ is the independent
+choice of old colours; once the two coordinate sets and the insertion's two
+ranks are fixed, the pattern fixes the cell bijection.
+
+For every fixed $d\ge1$, uniformly for $0\le u\le1$,
+\[
+ \binom{\lfloor ua\rfloor+O(1)}d
+ =\frac{(ua)^d}{d!}+O_d(a^{d-1}),
+\]
+and the analogous estimate holds for $b$ and $v$; the $d=0$ factor is
+exactly one.  These are absolute estimates, so they remain valid at
+$u,v=0,1$.  Summing over $i$ and dividing by
+$N^{k-1}\sim(2ab)^{k-1}$ gives
+\[
+ \frac1{s_k}\sum_{i=1}^k
+ B^{(k)}_{i-1}(u_j)B^{(k)}_{\tau(i)-1}(v_j)
+ +O_k(a^{-1}+b^{-1}).
+\]
+The omitted collision and partial-row configurations are
+\[
+ O_k(a^{k-2}b^{k-1}+a^{k-1}b^{k-2}+a^{k-2}rb^{k-2})
+ =O_{k,\theta}(n^{k-3/2}),
+\]
+uniformly in the cuts.  The first two terms count repeated old coordinates;
+the third explicitly counts a choice from the $O(r)$ partial row.  Since
+$r<b$ and $a/b\to\theta$, they are $o(n^{k-1})$; the same is true of all
+multi-insertion configurations.
+
+Adding $m$ points changes the uniform target by
+\[
+ \frac1{k!}\left(\binom{n+m}{k}-\binom nk\right)
+ =\frac{m\,n^{k-1}}{k!(k-1)!}+O_{k,M}(n^{k-2}),
+\]
+which gives the bracket in \eqref{eq:insertion-leading}.  Proposition~\ref{prop:boundary-leading}
+provides the core and row terms, and its bounded-prefix Abel estimate makes
+$q_{k,t}(b,R)=O_k(1)$.  This proves the formula for the representative
+points, uniformly over all macro-coordinates.
+
+It remains to pass to arbitrary slots.  A cut at $x=ua$ has $2b$ old
+points per complete column, plus at most $2|R|=O(b)$ partial-row points, so
+its old rank differs from the prescribed slot by $O(a+b)$.  The analogous
+statement for a $y$ cut follows from the column masses $2a$ and the possible
+extra two points.  Moving an insertion through $d=O(a+b)=O(\sqrt n)$ old
+positions changes at most
+$\binom{n+m-2}{k-2}=O_{k,M}(n^{k-2})$ configurations per crossed position.
+Configurations containing two inserted points contribute only
+$O_{k,M}(n^{k-2})$ in total.  Hence the movement error is
+$O_{k,M}(n^{k-3/2})=o(n^{k-1})$.  Finally, perturbing finitely many repeated
+geometric coordinates by $o(1)$ in normalized units avoids all old and new
+coordinate ties; continuity of the Bernstein factors makes no change to the
+leading term.  This also proves the asserted uniformity at endpoints.
+\end{proof}
+
+\subsection{Bounded moment realization}
+For the general fixed-$k$ theorem we must realize, with a bounded number of
+insertions, any bounded centered correction.  Let
+\[
+ \mathbf1=(1,\ldots,1)^{\mathsf T},\qquad
+ \mathcal P_k=I_k-\frac1k\mathbf1\mathbf1^{\mathsf T},\qquad
+ \mathcal V_k=\{T\in\mathbb R^{k\times k}:T\mathbf1=0,\ \mathbf1^{\mathsf T}T=0\}.
+\]
+For a finite ordered list $Z=((u_\ell,v_\ell))_{\ell=1}^m$ in $[0,1]^2$, define
+\[
+ \Phi_k(Z)=\mathcal P_k\left(\sum_{\ell=1}^m
+ B^{(k)}(u_\ell)B^{(k)}(v_\ell)^{\mathsf T}\right)\mathcal P_k,
+ \qquad
+ B^{(k)}(u)=(B^{(k)}_0(u),\ldots,B^{(k)}_{k-1}(u))^{\mathsf T}.
+\]
+Then $\Phi_k(Z)\in\mathcal V_k$.  If
+$Q=\sum_{\ell=1}^mB^{(k)}(u_\ell)B^{(k)}(v_\ell)^{\mathsf T}$, then
+$\sum_{i,j}Q_{ij}=m$ and, for every $\tau\in\Ssym_k$,
+\begin{equation}\label{eq:centered-assignment}
+ \sum_{i=1}^k(\mathcal P_kQ\mathcal P_k)_{i,\tau(i)}
+ =\sum_{i=1}^kQ_{i,\tau(i)}-\frac mk.
+\end{equation}
+
+\begin{lemma}[compact centered moment realization]\label{lem:moment-realization}
+For every compact set $K\subset\mathcal V_k$, there are an integer $m$ and a
+continuous choice of an $m$-point list $Z(T)$, $T\in K$, with all coordinates
+in a fixed compact subset of $(0,1)^2$, such that
+\[
+ \Phi_k(Z(T))=T\qquad(T\in K).
+\]
+The integer $m$ may be chosen even.  There is also an odd integer $h$ and an
+$h$-point neutral list $Z_{\rm odd}$ with $\Phi_k(Z_{\rm odd})=0$.
+\end{lemma}
+
+\begin{proof}
+For general background on equal-weight averaging sets, see
+Seymour--Zaslavsky~\cite{SeymourZaslavsky}; the local construction here is
+instead tailored to centered insertion moments.  Take a positive $k$-node
+Gauss rule for Lebesgue measure on $[0,1]$, with
+interior distinct nodes $x_1,\ldots,x_k$ and positive weights $w_i$.  It is
+exact through degree $2k-1$, in particular through degree $k-1$.  For every
+sufficiently large integer $L$, choose positive integers $n_i$ with
+$\sum_i n_i=L$ and $n_i/L=w_i+O(1/L)$.  Starting at the Gaussian nodes,
+fix one node and vary the other $k-1$ nodes.  The Jacobian of the moments
+$\sum_i(n_i/L)x_i^d$ for $d=1,\ldots,k-1$ is the matrix
+\[
+ \left(d\frac{n_i}{L}x_i^{d-1}\right)_{{1\le d\le k-1},\ i\ne i_0},
+\]
+a nonzero diagonal scaling of a Vandermonde matrix.  The implicit-function
+theorem therefore moves these nodes by $O(1/L)$ so that the first
+$k-1$ moments equal $1/(d+1)$ exactly.  The degree-zero equation is automatic.
+Thus the resulting equal-weight list $U_L$ of cardinality $L$ integrates
+every Bernstein basis function exactly and
+\[
+ \sum_{u\in U_L}B^{(k)}(u)=\frac Lk\mathbf1.
+\]
+This construction works for all sufficiently large $L$, including odd $L$,
+and its support stays in a fixed compact subinterval of $(0,1)$.
+
+The product list $Z_0=U_L\times U_L$ is neutral, since its uncentered
+moment matrix is $L^2\mathbf1\mathbf1^{\mathsf T}/k^2$.  At this list,
+move the $u$-coordinate of one indexed copy at each distinct support pair
+independently.  The derivative vectors are
+\[
+ B^{(k)\prime}(x_i)\,\bigl(\mathcal P_kB^{(k)}(y_j)\bigr)^{\mathsf T}.
+\]
+The vectors $B^{(k)\prime}(x_i)$ span the zero-sum hyperplane: a linear
+combination orthogonal to all of them gives a Bernstein polynomial whose
+derivative vanishes at $k$ distinct points, hence is constant.  The vectors
+$\mathcal P_kB^{(k)}(y_j)$ also span that hyperplane, because the Bernstein
+evaluation matrix at distinct nodes is invertible.  Consequently the derivative
+of $\Phi_k$ is onto $\mathcal V_k$, of dimension $(k-1)^2$.  Fixing a
+complementary set of coordinates and applying the inverse-function theorem
+produces a continuous local right inverse of $\Phi_k$ near $0$ with a fixed
+list size and interior coordinates.
+
+Given compact $K$, choose an even integer $L_0$ so large that $K/L_0$ lies
+in this local inverse neighbourhood.  For $T\in K$, realize $T/L_0$ by
+the local list and concatenate $L_0$ copies.  Additivity of $\Phi_k$ realizes
+$T$ with one fixed even number $m$ of points, continuously in $T$.  Choosing
+instead a sufficiently large odd $L_1$ in the first paragraph gives the odd
+neutral product list $Z_{\rm odd}=U_{L_1}\times U_{L_1}$ with
+$h=L_1^2$ odd.  All coordinates remain in one fixed interior compact set.
+\end{proof}
+
+\subsection{The fixed-\texorpdfstring{$k$}{k} bounded-insertion theorem}
+For fixed $k\ge4$ and $\theta>0$, call a sequence of permutations a
+\emph{prescribed-aspect bounded-insertion completion sequence} if, after deleting
+at most $M$ inserted points (for one constant $M$), its old order is the
+two-sheet order $\Pi(F)$ with
+\[
+ F=([a]\times[b])\cup(\{a+1\}\times R),\qquad
+ a,b\to\infty,\quad a/b\to\theta,
+\]
+where $R\subseteq[b]$, $|R|=r$, and
+\[
+ \sup_{0\le z\le b}\left|\,|R\cap[z]|-\frac rbz\right|\le C
+\]
+for one constant $C$.  Insertion ranks are arbitrary, including endpoints;
+no geometric separation or limiting location is required.
+
+For a matrix $D\in\mathbb R^{k\times k}$ write
+$\mathsf A_D(\tau)=\sum_{i=1}^kD_{i,\tau(i)}$.  Define
+\[
+ q_k(\theta)=\min_{\substack{D\in\mathbb R^{k\times k}\\
+                       \sum_{i,j}D_{ij}=0}}
+       \max_{\tau\in\Ssym_k}|h_{k,\tau}(\theta)-\mathsf A_D(\tau)|.
+\]
+The minimum is attained: the vectors $\mathsf A_D$ form a finite-dimensional
+closed subspace of $\mathbb R^{k!}$ as $D$ ranges over total-sum-zero
+matrices, and $q_k(\theta)$ is the $\ell_\infty$ distance from the fixed vector
+$(h_{k,\tau}(\theta))_\tau$ to that subspace.  Replacing $D$ by
+$\mathcal P_kD\mathcal P_k$ does not change any assignment sum when
+$\sum D_{ij}=0$.
+
+\begin{theorem}[prescribed-aspect bounded-insertion optimum]\label{thm:fixed-k-insertion}
+Fix $k\ge4$ and $\theta>0$. There is a constant $M_{k,\theta}$ and, for every sufficiently large
+integer $N$, a permutation $\Xi_N^{(k,\theta)}\in\Ssym_N$ obtained from a
+two-sheet row completion with $a/b\to\theta$ by at most $M_{k,\theta}$ point insertions such
+that
+\[
+ \lim_{N\to\infty}\frac{\delta_{\Xi_N^{(k,\theta)},k}}{N^{k-1}}
+ =\frac{q_k(\theta)}{2k!(k-2)!}.
+\]
+The family may depend on $k$ and $\theta$; the construction is nonconstructive. It
+need not have rational or efficiently computable insertion coordinates.
+Conversely, every prescribed-aspect bounded-insertion completion sequence has
+\[
+ \liminf_{\nu\to\infty}
+ \frac{\delta_{\pi_\nu,k}}{N_\nu^{k-1}}
+ \geq\frac{q_k(\theta)}{2k!(k-2)!}.
+\]
+This is an optimum only within the displayed completion class, not over all
+permutations or all aspects.
+\end{theorem}
+
+\begin{proof}
+Choose a total-sum-zero matrix $D$ attaining $q_k(\theta)$. For the upper
+construction use the ceiling selector $R=R_{b,r}$ when $r>0$ and
+$R=\varnothing$ when $r=0$, from Section~\ref{sec:construction}; its prefix
+discrepancy is at most $1$.  The bounded-prefix Abel estimate in
+Lemma~\ref{lem:bounded-prefix-abel} and
+Proposition~\ref{prop:boundary-leading} therefore give a constant $C_k'$
+such that, for every resulting old order with even size
+$n=2|F|$, the matrix $E_n$ whose last row is
+\[
+ (E_n)_{k,t}=\frac{2}{(k-1)!}q_{k,t}(b,R),\qquad
+ (E_n)_{i,t}=0\quad(i<k),
+\]
+has uniformly bounded entries.  Moreover
+$\sum_{t=1}^kq_{k,t}(b,R)=0$ by Vandermonde's identity, so $E_n$ has total
+sum zero and its assignment sum is exactly the row term in
+\eqref{eq:boundary-leading}.
+
+Let $K$ be a compact ball in $\mathcal V_k$ containing all matrices
+\[
+ T_n=-s_k\mathcal P_k\left(\frac D{A_k}+E_n\right)\mathcal P_k.
+\]
+Lemma~\ref{lem:moment-realization} supplies one even list size $m$ and a
+continuous realization of every $T_n\in K$, as well as one odd neutral list
+of size $h$.  There is no circularity: the bound defining $K$ holds for all
+admissible old sizes before $m$ and $h$ are chosen.
+
+For even $N$ use $n=N-m$; for odd $N$ use $n=N-m-h$. Put $E=n/2$ and choose
+\[
+ b=\lfloor\sqrt{E/\theta}\rfloor,\qquad
+ a=\left\lfloor\frac E b\right\rfloor,\qquad
+ r=E-ab,
+ \qquad R=R_{b,r}
+\]
+with $R=\varnothing$ if $r=0$. For large sizes, $0\le r<b$ and $a/b\to\theta$.
+The ceiling selector satisfies $|R\cap[z]|=\lfloor rz/b\rfloor$, so its prefix bound is uniform. Realize
+$T_n$ by $m$ insertions; in the odd case append the $h$ neutral insertions.
+Perturb the finitely many macro-coordinates by $o(1)$ to make both total
+orders injective.  For the finitely many smaller sizes choose any
+permutation.
+
+At the old size $n$, Proposition~\ref{prop:boundary-leading} gives, uniformly in $\tau$,
+\[
+ \frac{\#_\tau(\Pi(F))-\binom nk/k!}{n^{k-1}}
+ =\frac{h_{k,\tau}(\theta)}{A_k}+\mathsf A_{E_n}(\tau)+o(1).
+\]
+Lemma~\ref{lem:finite-padding} shows that $\Phi_k(Z)=T_n$ changes this vector by
+$-\mathsf A_{D/A_k+E_n}(\tau)+o(1)$: centering does not change the assignment
+sum of a total-sum-zero matrix. The row term cancels, leaving
+\[
+ \frac{h_{k,\tau}(\theta)-\mathsf A_D(\tau)}{A_k}+o(1).
+\]
+The new size is $N=n+O_{k,\theta}(1)$, so taking the maximum and then the limit gives
+the upper equality in the theorem.
+
+For the converse, apply Lemma~\ref{lem:finite-padding} to any sequence in
+the stated class.  The bounded-prefix hypothesis controls the row term and
+all errors uniformly, while the bounded insertion list contributes a centered
+moment matrix of bounded mass.  After multiplying that matrix by the fixed
+factor $A_k/s_k$ and absorbing the row matrix $E_n$ into it, the leading
+profile has the form
+\[
+ \frac{h_{k,\tau}(\theta)+\mathsf A_{D_\nu}(\tau)}{A_k}+o(1)
+\]
+for some total-sum-zero matrix $D_\nu$ (which may depend on $\nu$ and need
+not converge). Replacing $D_\nu$ by $-D_\nu$ in the definition of $q_k(\theta)$
+gives a pointwise lower bound $q_k(\theta)/A_k-o(1)$ on the maximum discrepancy.
+Taking the liminf proves the converse.
+\end{proof}
+
+\subsection{Finite exact computation of the LP constants}
+The values below are finite exact computations at the listed rational
+aspects, not outputs of a floating point optimizer. A rational matrix $D$ is a primal certificate for a value
+$q$ if $\sum_{i,j}D_{ij}=0$ and, for every $\tau\in\Ssym_k$,
+\[
+ \left|h_{k,\tau}(\theta)-\sum_iD_{i,\tau(i)}\right|\le q.
+\]
+A rational signed vector $(w_\tau)_{\tau\in\Ssym_k}$ is a dual certificate if
+\[
+ \sum_{\tau}|w_\tau|\le1,\qquad
+ \sum_{\tau:\,\tau(i)=j}w_\tau
+ \text{ is independent of }(i,j),
+ \qquad
+ \sum_{\tau}w_\tau h_{k,\tau}(\theta)=q.
+\]
+The constant-marginal condition annihilates every assignment sum coming
+from a total-sum-zero matrix.  Thus the primal inequalities give the upper
+bound and the signed dual gives the matching lower bound by
+$\ell_\infty$--$\ell_1$ duality.  An exact-arithmetic checker enumerates all
+patterns for each listed $(k,\theta)$ and verifies these rational conditions; the
+certificates and checker are supplied in the accompanying validation package.
+\begin{equation}\label{eq:fixed-k-optima}
+\begin{array}{c|c|c|c}
+ k&\theta&q_k(\theta)&q_k(\theta)/(2k!(k-2)!)\\ \hline
+ 4&1&\dfrac{2}{3}&\dfrac{1}{144}\\
+ 5&1&\dfrac{5}{4}&\dfrac{1}{1152}\\
+ 6&1&2&\dfrac{1}{17280}\\
+ 7&1&\dfrac{62}{21}&\dfrac{31}{12700800}\\
+ 8&1&\dfrac{109}{28}&\dfrac{109}{1625702400}\\
+ 6&\dfrac{6}{7}&\dfrac{419}{210}&\dfrac{419}{7257600}
+\end{array}
+\end{equation}
+For a square-aspect dual, average $w_\tau$ with $w_{\tau^{-1}}$. Its norm is
+still at most one and its assignment marginals remain constant. Inversion
+swaps $T_x,T_y$ and preserves $S$, so the dual bound becomes
+\[
+ q_k(\theta)\ge q_k(1)+\alpha_k(\theta+\theta^{-1}-2),\qquad
+ \alpha_k=\frac12\sum_\tau w_\tau(T_x(\tau)+T_y(\tau)-2\mu_k).
+\]
+The supplied square duals have $\alpha_k=0,0,-1/5,13/42,3/8$ for
+$k=4,\ldots,8$, respectively. Thus square aspect is optimal within these
+completion classes for $k=4,5,7,8$. In contrast, the last row gives
+$q_6(6/7)=419/210<2=q_6(1)$; it is not a minimization over all aspects.
+For the explicit $k=4$ design below, write $B=B^{(4)}$ and abbreviate
+\[
+ B_s(v)=B^{(4)}_s(v),\qquad
+ K_\tau(u,v)=\frac1{36}\sum_{i=1}^4
+ B_{i-1}(u)B_{\tau(i)-1}(v)-\frac1{144}.
+\]
+
+\subsection{A cubic moment design}
+
+Set $u_i=i/3$ for $0\le i\le3$, and define
+\[
+ D=\frac1{192}\begin{pmatrix}
+ 24&29&-34&-19\\
+ 27&-18&9&-18\\
+ -54&9&36&9\\
+ 3&-20&-11&28
+ \end{pmatrix},\qquad
+ \beta_{is}=\frac34+\frac{D_{i+1,s+1}}2\quad(0\le s\le3).
+\]
+Each row of $D$ sums to zero.  Put
+\[
+ \mu_{i1}=\frac{\beta_{i1}+2\beta_{i2}+3\beta_{i3}}3,
+ \qquad \mu_{i2}=\frac{\beta_{i2}}3+\beta_{i3},
+ \qquad \mu_{i3}=\beta_{i3},
+\]
+and let $V_i$ consist of the three roots of
+\[
+ f_i(z)=z^3-\mu_{i1}z^2
+       +\frac{\mu_{i1}^2-\mu_{i2}}2z
+       -\frac{\mu_{i1}^3-3\mu_{i1}\mu_{i2}+2\mu_{i3}}6.
+\]
+For every $i$, the signs of $f_i$ at the successive endpoints of
+\[
+ (1/10,1/4),\qquad(1/3,3/5),\qquad(4/5,9/10)
+\]
+are $-,+,+,-,-,+$.  Thus each interval contains one root, and these
+are all three roots of the cubic.  In particular they are distinct and lie
+in $(0,1)$.  Newton identities give
+\[
+ \sum_{v\in V_i}v^j=\mu_{ij}\quad(1\le j\le3),
+ \qquad \sum_{v\in V_i}B_s(v)=\beta_{is}\quad(0\le s\le3).
+\]
+Use two copies of each pair $(u_i,v)$, $v\in V_i$.  This gives $24$ insertion
+locations.  List them by increasing $i$ and then increasing root, with the
+two copies consecutive.
+
+For odd orders append the five points in $H$, in lexicographic order, where
+\[
+ \begin{gathered}
+ G_2=\left\{\frac12-\frac1{2\sqrt3},\ \frac12+\frac1{2\sqrt3}\right\},\\[-2pt]
+ G_3=\left\{\frac12-\frac1{2\sqrt2},\ \frac12,\ \frac12+\frac1{2\sqrt2}\right\},\\[-2pt]
+ H=(\{0\}\times G_2)\cup(\{1\}\times G_3).
+ \end{gathered}
+\]
+The identities $\sum_{v\in G_2}B(v)=\frac12\mathbf1$ and
+$\sum_{v\in G_3}B(v)=\frac34\mathbf1$ give $\mathcal P Q_H\mathcal P=0$.
+The mass-$5$ identity then gives
+$\sum_{(u,v)\in H}K_\tau(u,v)=\frac1{36}(\frac12+\frac34)-\frac5{144}=0$,
+so this padding is neutral for every pattern.
+
+Here is the exact moment calculation.  With $A_{s+1,i+1}=B_s(i/3)$ for $0\le s,i\le3$,
+\[
+ 27A=\begin{pmatrix}27&8&1&0\\0&12&6&0\\0&6&12&0\\0&1&8&27\end{pmatrix},
+ \qquad
+ AD=\frac1{32}C,\qquad
+ C=\begin{pmatrix}5&4&-5&-4\\0&-1&2&-1\\-3&0&3&0\\-2&-3&0&5\end{pmatrix}.
+\]
+The last identity follows by multiplying the displayed integer matrices:
+$(27A)(192D)=162C$.  Write
+$\mathcal P=I_4-\mathbf1\mathbf1^{\mathsf T}/4$, where
+$\mathbf1=(1,1,1,1)^{\mathsf T}$.  The $24$-point moment matrix is
+$Q=A(\tfrac32\mathbf1\mathbf1^{\mathsf T}+D)$, so
+$\mathcal P Q\mathcal P=C/32$.  Adding the neutral five-point rule does not
+change this identity.  For any moment matrix $Q$ of mass $m$,
+\[
+ \sum_{i=1}^4(\mathcal P Q\mathcal P)_{i,\tau(i)}
+ =\sum_{i=1}^4Q_{i,\tau(i)}-\frac m4.
+\]
+Consequently both insertion lists have the same total correction
+\begin{equation}\label{eq:interior-correction}
+ \sum_j K_\tau(u_j,v_j)=\frac1{1152}\sum_{i=1}^4C_{i,\tau(i)}.
+\end{equation}
+
+The construction is now explicit at every size.  Use $m=24$ when $N$ is even
+and $m=29$ when $N$ is odd.  Set $\Sigma_N=\Pi_N$ if $N-m<100$.
+Otherwise apply Lemma~\ref{lem:dimension-search} to $E=(N-m)/2$ with
+$\theta=1$ and $\lambda=3-\sqrt5$.  Only the irrationality of $\lambda$ is needed for the profile limit.  If $r=0$, again use $\Pi_N$; this occurs
+only finitely often.  In all other cases use the row $R_{1/2}(b,r)$ and
+insert the listed $m$ points by \eqref{eq:inserted-points}, keeping one global
+index $j$ for all locations, including the five appended points at odd orders.
+The final point count is exactly $N$.
+
+\begin{theorem}[all-size four-point constant]\label{thm:sharp-four}
+The explicit family $(\Sigma_N)$ satisfies
+\[
+ \lim_{N\to\infty}\frac{\delta_{\Sigma_N,4}}{N^3}=\frac1{144},
+ \qquad
+ \limsup_{N\to\infty}\frac{\delta_4(N)}{N^3}\le\frac1{144}.
+\]
+Conversely, let $\pi_\nu\in\Ssym_{N_\nu}$ be obtained by at most $M$ point
+insertions into a sequence of two-sheet row completions satisfying
+Proposition~\ref{prop:boundary-leading} with $k=4$, where $M$ is fixed.  Then
+\[
+ \liminf_{\nu\to\infty}\frac{\delta_{\pi_\nu,4}}{N_\nu^3}\ge\frac1{144}.
+\]
+Thus optimality is within this completion class, not over all permutations.
+\end{theorem}
+
+\begin{proof}
+The dimension search gives $a/b\to1$ and $r/b\to3-\sqrt5$.
+Lemma~\ref{lem:midpoint-quadrature} with $\delta=1/2$ makes the row term in
+\eqref{eq:insertion-leading} tend to zero.  By
+\eqref{eq:interior-correction}, both parities have the same limiting vector
+\[
+ L_\tau=\frac{h_{4,\tau}(1)}{96}
+       +\frac1{1152}\sum_{i=1}^4 C_{i,\tau(i)}.
+\]
+Substitution in the local formula gives the following complete ledger:
+\[
+\begin{array}{c|l}
+288L_\tau&\tau\\\hline
+-2&1234,1243,1432,3214,3412,3421,4312,4321\\
+-1&3142,4123\\
+0&1324,3124,4132,4231\\
+1&2341,2413\\
+2&1342,1423,2134,2143,2314,2431,3241,4213
+\end{array}
+\]
+All $24$ patterns occur, so the limiting maximum is $2/288=1/144$.
+
+For optimality, use the four-pattern contrast
+\[
+ \mathcal C(z)=-z_{1243}+z_{1423}+z_{3241}-z_{3421}.
+\]
+Its position--value incidence matrix is zero: in each of the four positions
+and each of the four values, the positive and negative coefficients have the
+same total multiplicity.  Hence $\mathcal C$ annihilates every assignment
+correction in \eqref{eq:insertion-leading}.  It also annihilates the row
+term, because the two negative and two positive patterns have the same last
+value (three for $1243,1423$ and one for $3241,3421$).  Direct substitution
+in the local formula gives
+\[
+ \mathcal C\bigl((h_{4,\tau}(\theta))_\tau\bigr)=\frac83
+ \qquad(\theta>0).
+\]
+Therefore every completion in the stated class has contrast
+$1/36+o(1)$ after normalization: the core factor is
+$1/(2\cdot4!\cdot2!)=1/96$.  Since the $\ell_1$ norm of the contrast is
+$4$, its normalized discrepancy has liminf at least $1/(36\cdot4)=1/144$.
+The explicit ledger above gives the matching upper limit, and completes the
+proof.
+\end{proof}

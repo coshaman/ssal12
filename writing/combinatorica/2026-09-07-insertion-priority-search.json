@@ -1,0 +1,335 @@
+[
+  {
+    "query": "[[lanes:research]] \"permutations\" \"balanced\" \"1/144\"",
+    "result": {
+      "success": true,
+      "data": {
+        "web": [
+          {
+            "title": "Distribution of maxima and minima statistics on alternating permutations, Springer numbers, and avoidance of flat POPs",
+            "url": "http://arxiv.org/abs/2408.12865v2",
+            "description": "\u2026 ributions of the left-to-right maxima, right-to-left maxima, left-to-right minima and right-to-left-minima statistics on up-down and down-up permutations of even and odd lengths. \u2026 For instance, we show that the distribution of right-to-left maxima on up-down permutations of even length is given by $(\\sec (t))^{q}$. \u2026 Consequently, we refine classic enumeration results of Andr\u00e9 by introducing new $q$-analogues and $(p,q)$ \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 1,
+            "description_chars": 1256,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/2408.12865v2"
+            }
+          },
+          {
+            "title": "Balanced Gray Codes for Permutations and Rainbow Cycles for Associahedra",
+            "url": "https://arxiv.org/pdf/2507.19293.pdf",
+            "description": "We settle the problem of constructing a balanced transposition Gray code for permutations of $[n] := \\{1, \\dots, n\\}$ with $n \\in \\mathbb{N}\\setminus\\{0\\}$. \u2026 More generally, we obtain a~$2(m-2)!$-rainbow cycle for the permutations of $[n]$ for $m \\in [n]$, a notion recently introduced by Felsner, Kleist, M\\\"utze, and Sering. \u2026 For even $n$, we also construct a balanced Gray code for permutations of $[n]$, using only cycl \u2026 [truncated; use description_ref for the full source]",
+            "source": "semantic scholar",
+            "position": 2,
+            "description_chars": 812,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "https://arxiv.org/pdf/2507.19293.pdf"
+            }
+          },
+          {
+            "title": "Plane permutations and applications to a result of Zagier-Stanley and distances of permutations",
+            "url": "http://arxiv.org/abs/1502.07674v4",
+            "description": "In this paper, we introduce plane permutations, i.e. \u2026 pairs $\\mathfrak{p}=(s,\u03c0)$ where $s$ is an $n$-cycle and $\u03c0$ is an arbitrary permutation, represented as a two-row array. \u2026 Accordingly a plane permutation gives rise to three distinct permutations: the permutation induced by the upper horizontal ($s$), the vertical $\u03c0$) and the diagonal ($D_{\\mathfrak{p}}$) of the array. \u2026 As applications of this framework, we presen \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 3,
+            "description_chars": 1521,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/1502.07674v4"
+            }
+          },
+          {
+            "title": "Quadratic-like balanced functions and permutations",
+            "url": "https://eprint.iacr.org/2024/1484",
+            "description": "We study those ( n, n )-permutations, and more generally those balanced ( n, m )-functions, whose component functions all admit a derivative equal to constant function 1 (this property itself implies balancedness). \u2026 We show that all Feistel permutations, all crooked permutations and (more generally) all balanced strongly plateaued functions have this same property and we observe that the notion is a\ufb03ne invariant. \u2026 We al \u2026 [truncated; use description_ref for the full source]",
+            "source": "semantic scholar",
+            "position": 4,
+            "description_chars": 1301,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "https://eprint.iacr.org/2024/1484"
+            }
+          },
+          {
+            "title": "Balanced Permutation Codes",
+            "url": "http://arxiv.org/abs/1601.06887v1",
+            "description": "Motivated by charge balancing constraints for rank modulation schemes, we introduce the notion of balanced permutations and derive the capacity of balanced permutation codes. We also describe simple interleaving methods for permutation code constructions and show that they approach capacity",
+            "source": "arxiv",
+            "position": 5
+          }
+        ]
+      },
+      "meta": {
+        "provider": "local-cs-search",
+        "lanes": [
+          "research",
+          "exa",
+          "web"
+        ],
+        "supplementary_lanes": [],
+        "fallback_used": false,
+        "cache_hit": false,
+        "description_max_chars": 480,
+        "worker_limit": 12,
+        "fetch_limit_per_lane": 20,
+        "complete": false,
+        "primary_complete": false,
+        "supplementary_complete": true,
+        "cacheable_complete": false,
+        "lane_status": {
+          "research": {
+            "success": true,
+            "complete": true,
+            "results": 20,
+            "status": null
+          },
+          "exa": {
+            "success": false,
+            "complete": false,
+            "results": 0,
+            "status": null
+          },
+          "web": {
+            "success": false,
+            "complete": false,
+            "results": 0,
+            "status": null
+          }
+        },
+        "specialist_escalation": {},
+        "federated": false,
+        "deadline_truncated": false,
+        "routing_source": "model",
+        "requested_intents": [
+          "general",
+          "research"
+        ]
+      }
+    }
+  },
+  {
+    "query": "[[lanes:research]] \"permutation\" \"profile discrepancy\" padding",
+    "result": {
+      "success": true,
+      "data": {
+        "web": [
+          {
+            "title": "Padding Tone: A Mechanistic Analysis of Padding Tokens in T2I Models",
+            "url": "http://arxiv.org/abs/2501.06751v2",
+            "description": "\u2026 on models rely on encoded prompts to guide the image generation process. \u2026 Typically, these prompts are extended to a fixed length by adding padding tokens before text encoding. \u2026 Despite being a default practice, the influence of padding tokens on the image generation process has not been investigated. \u2026 In this work, we conduct the first in-depth analysis of the role padding tokens play in T2I models. \u2026 Using these tech \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 1,
+            "description_chars": 1201,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/2501.06751v2"
+            }
+          },
+          {
+            "url": "https://www.mdpi.com/2313-0105/9/3/152",
+            "title": "Lithium-Ion Battery Management System for Electric Vehicles: Constraints, Challenges, and Recommendations",
+            "description": "Flexible, manageable, and more efficient energy storage solutions have increased the demand for electric vehicles.",
+            "category": null,
+            "position": 2
+          },
+          {
+            "title": "On Sorting and Padding Multiple Targets for Sound Event Localization and Detection with Permutation Invariant and Location-based Training",
+            "url": "http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9979815",
+            "description": "We explore the performance of permutation invariant and location-based training (PIT and LBT, respectively) for sound event localization and detection (SELD). \u2026 We give two ways of padding the unused tracks, with zeros or by repeating the last event. \u2026 We find that ordering by Cartesian coordinates with repeat padding is best for LBT. \u2026 [truncated; use description_ref for the full source]",
+            "source": "semantic scholar",
+            "position": 3,
+            "description_chars": 1652,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9979815"
+            }
+          },
+          {
+            "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/vllm-neuron/docs/design/vllm/padding-batching-block-kv.html",
+            "title": "Padding and Batching with Block KV \u2014 AWS Neuron Documentation",
+            "description": "",
+            "category": null,
+            "position": 4
+          },
+          {
+            "title": "Right-jumps and pattern avoiding permutations",
+            "url": "http://arxiv.org/abs/1512.02171v5",
+            "description": "We study the iteration of the process \"a particle jumps to the right\" in permutations. \u2026 We prove that the set of permutations obtained in this model after a given number of iterations from the identity is a class of pattern avoiding permutations. \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 5,
+            "description_chars": 992,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/1512.02171v5"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "provider": "local-cs-search",
+        "lanes": [
+          "research",
+          "exa",
+          "web"
+        ],
+        "supplementary_lanes": [],
+        "fallback_used": false,
+        "cache_hit": false,
+        "description_max_chars": 480,
+        "worker_limit": 12,
+        "fetch_limit_per_lane": 20,
+        "complete": false,
+        "primary_complete": false,
+        "supplementary_complete": true,
+        "cacheable_complete": false,
+        "lane_status": {
+          "research": {
+            "success": true,
+            "complete": true,
+            "results": 20,
+            "status": null
+          },
+          "exa": {
+            "success": false,
+            "complete": false,
+            "results": 0,
+            "status": null
+          },
+          "web": {
+            "success": true,
+            "complete": true,
+            "results": 20,
+            "status": null
+          }
+        },
+        "specialist_escalation": {},
+        "federated": false,
+        "deadline_truncated": false,
+        "routing_source": "model",
+        "requested_intents": [
+          "general",
+          "research"
+        ]
+      }
+    }
+  },
+  {
+    "query": "[[lanes:research]] \"near-balanced permutations\" patterns construction",
+    "result": {
+      "success": true,
+      "data": {
+        "web": [
+          {
+            "title": "Right-jumps and pattern avoiding permutations",
+            "url": "http://arxiv.org/abs/1512.02171v5",
+            "description": "We study the iteration of the process \"a particle jumps to the right\" in permutations. \u2026 We prove that the set of permutations obtained in this model after a given number of iterations from the identity is a class of pattern avoiding permutations. \u2026 We characterize the elements of the basis of this class and we enumerate these \"forbidden minimal patterns\" by giving their bivariate exponential generating function: we achie \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 1,
+            "description_chars": 992,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/1512.02171v5"
+            }
+          },
+          {
+            "url": "https://www.flickr.com/photos/peapod_/55487596079",
+            "title": "Patterns | Crazy Tuesday - Patterns \"Patterns don't lie; and\u2026 | Flickr",
+            "description": "Crazy Tuesday - Patterns 'Patterns don't lie; and at the center of every pattern is YOU.' Would that be the same as, wherever you go, there you are?",
+            "category": null,
+            "position": 2
+          },
+          {
+            "title": "Mapping the patterns of cost and time overruns in the U.S. highway construction projects: a regional risk analysis",
+            "url": "https://doi.org/10.1080/15623599.2025.2526140",
+            "description": "Abstract Highway construction projects are inherently complex, with time and cost as risk factors requiring effective management for successful completion. \u2026 As part of that goal, this research aims to map the cost and time overrun risk patterns across various regions in U.S. \u2026 Data from 186 highway construction projects across the four AASHTO regions were analyzed statistically to evaluate the risks of time delays and co \u2026 [truncated; use description_ref for the full source]",
+            "source": "semantic scholar",
+            "position": 3,
+            "description_chars": 1397,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "https://doi.org/10.1080/15623599.2025.2526140"
+            }
+          },
+          {
+            "url": "https://www.flickr.com/photos/197332717@N04/55485635337",
+            "title": "Patterns | Peacock feather pattern | Leanne HS | Flickr",
+            "description": "",
+            "category": null,
+            "position": 4
+          },
+          {
+            "title": "Pattern Avoidance for Fibonacci Sequences using $k$-Regular Words",
+            "url": "http://arxiv.org/abs/2312.16052v4",
+            "description": "\u2026 b_k(n-1) + b_k(n-2)$. \u2026 We provide a simple proof that $a_k(n)$ is the number of $k$-regular words over $[n] = \\{1,2,\\ldots,n\\}$ that avoid patterns $\\{121, 123, 132, 213\\}$ when using base cases $a_k(0) = a_k(1) = 1$ for any $k \\geq 1$. \u2026 This was previously proven by Kuba and Panholzer in the context of Wilf-equivalence for restricted Stirling permutations, and it creates Simion and Schmidt's classic result on the Fibo \u2026 [truncated; use description_ref for the full source]",
+            "source": "arxiv",
+            "position": 5,
+            "description_chars": 981,
+            "description_truncated": true,
+            "description_ref": {
+              "tool": "web_extract",
+              "url": "http://arxiv.org/abs/2312.16052v4"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "provider": "local-cs-search",
+        "lanes": [
+          "research",
+          "exa",
+          "web"
+        ],
+        "supplementary_lanes": [],
+        "fallback_used": false,
+        "cache_hit": false,
+        "description_max_chars": 480,
+        "worker_limit": 12,
+        "fetch_limit_per_lane": 20,
+        "complete": false,
+        "primary_complete": false,
+        "supplementary_complete": true,
+        "cacheable_complete": false,
+        "lane_status": {
+          "research": {
+            "success": true,
+            "complete": true,
+            "results": 20,
+            "status": null
+          },
+          "exa": {
+            "success": false,
+            "complete": false,
+            "results": 0,
+            "status": null
+          },
+          "web": {
+            "success": true,
+            "complete": true,
+            "results": 20,
+            "status": null
+          }
+        },
+        "specialist_escalation": {},
+        "federated": false,
+        "deadline_truncated": false,
+        "routing_source": "model",
+        "requested_intents": [
+          "general",
+          "research"
+        ]
+      }
+    }
+  }
+]

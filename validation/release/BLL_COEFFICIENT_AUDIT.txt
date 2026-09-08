@@ -1,0 +1,11 @@
+m	N	delta	maximizing patterns	direct check
+2	8	61/12	3241,4213	profile match
+3	18	141/2	3241,4213	profile match
+4	32	1375/3	1234	profile match
+5	50	11375/6	1234	profile match
+6	72	23625/4	1234	profile match
+7	98	45815/3	1234	profile match
+m=4 #1234=1040
+grid-side leading coefficient=5/36
+permutation-size leading coefficient=5/288
+BLL_COEFFICIENT_AUDIT_OK

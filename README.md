@@ -2,9 +2,9 @@
 
 ## Active writing package
 
-The sole writable submission source is:
+The active submission sources are:
 
-`writing/combinatorica/main.tex`
+`writing/combinatorica/main.tex` and its included `sharp_four.tex`.
 
 Target: **Combinatorica**.
 
@@ -16,7 +16,13 @@ cd writing/combinatorica
 ./package.sh
 ```
 
-The clean paper is a focused 30-page article proving the all-size fixed-pattern discrepancy theorem (with an explicit fixed-pattern limsup coefficient, the quantitative growing-pattern prefactor `14/3+O(1/k+k^2/N)` for `k->infinity` and `k=o(N^(1/2))`, absolute density balance for `k=o(N^(1/3))`, and relative balance for `k! k^3=o(N)`), exact complete-rectangle profiles, square-aspect optimality for every `k >= 5`, the exceptional four-point aspect optimum, and an aspect-optimized all-size four-profile limsup bound. The former growing-pattern factorial ledgers, perturbation calculus, packet transport, and square-obstruction program are not claims of this submission.
+The current article keeps one explicit, k-independent family Pi_N with the optimal fixed-k discrepancy exponent at every size. It also proves relative profile-density balance for k=o(N^(1/4)), with error O(k^2/sqrt(N)); the absolute-density guarantee for k=o(N^(1/3)) remains. The fixed-k limsup coefficient is bounded by Lambda_k/2^(k-1)+(3k-1)/(k!(k-1)!), where Lambda_k is the exact square coefficient.
+
+Exact rectangular profiles lead to a separate explicit Sigma_N family. Its eventual 24/29-point insertion rule has four-pattern limit 1/144, and a four-pattern contrast proves optimality within the stated bounded-prefix-row, bounded-insertion class, not over arbitrary permutations.
+
+A separate nonconstructive theorem characterizes the best constant at each fixed k and prescribed positive aspect by an exact additive LP. Within these completion classes, square aspect is optimal for k=4,5,7,8; at k=6 the minimizing aspects are 2-2*sqrt(3)/3 and its reciprocal. The finite values have exact rational or Q(sqrt(3)) certificates. This moment-realization theorem remains fixed-k and does not give small or efficient insertion lists.
+
+Displaced weighted-rank, independent dimension-target, extremal-square, and complete-aspect derivations are preserved in companion material and frozen predecessors. Current artifacts and review status are recorded in `writing/combinatorica/IMPROVEMENT_2026-09-07.md`; only artifact-matched full gates can close the revision.
 
 ## Active validation package
 

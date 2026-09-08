@@ -1,0 +1,16 @@
+{
+  "candidate": "2026-09-08-generalized-rc4",
+  "pages": 30,
+  "verification_at_freeze": {
+    "writing": "fresh rebuild byte-identical",
+    "validation": "59 tests live/fresh passed"
+  },
+  "files": {
+    "main.tex": "6fcac3048b8f39989f91efe11cd5a54cbbeae7bc6a588c4524eb393ee51a50ea",
+    "sharp_four.tex": "c99f3c8f4a26f629576e8d21b11e0699a3257f5e8d4709e0206c08e2c32e183d",
+    "main.pdf": "6715683a872da64a9cf59225caba1bc96d88cda45e20c0e0f932f530b65e5a79",
+    "SOURCE_README.txt": "1fc3f8b3d9a6f8ea994d718e1f6e2d55e85842faff206feb13ce2957cf90edef",
+    "submission-source.zip": "79e9bca73f48649ff83fa5ceebaa7059ebefb0f8802a92b5136865cdd49f356c",
+    "validation-source.zip": "6984ddb7e1bc8a245d70dbdaf2993cca3f21f8247466ac701e89e49f2f450762"
+  }
+}

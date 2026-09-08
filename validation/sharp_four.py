@@ -1,22 +1,25 @@
-"""Exact finite checks for the all-size four-pattern completion.
+"""Exact validation oracles for the 24/29-point four-pattern family.
 
-The manuscript's asymptotic arguments remain the proof.  This module makes the
-shifted selectors, deterministic dimension search, all-size permutation, and
-limiting constants independently executable using only the standard library.
+The active family uses a fixed finite list of algebraic insertion pairs.  The
+list is intentionally materialized: it has 24 points in the even case and 29
+in the odd case.  All arithmetic used to select dimensions, isolate roots,
+compute floors, and audit moments is exact and uses only the standard library.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from fractions import Fraction
-from math import comb, factorial, floor, isqrt
+from math import comb, floor, isqrt
+from typing import Iterator, Mapping
+
 from .construction import permutation as universal_permutation
 from .profiles import _local_statistics, all_patterns
 
 
 @dataclass(frozen=True)
 class QuadraticFive:
-    """The exact number ``rational + radical * sqrt(5)``."""
+    """An exact number of the form ``rational + radical * sqrt(5)``."""
 
     rational: Fraction = Fraction(0)
     radical: Fraction = Fraction(0)
@@ -55,7 +58,7 @@ class QuadraticFive:
         return QuadraticFive(self.rational / divisor, self.radical / divisor)
 
     def sign(self) -> int:
-        """Return the exact sign without a floating-point approximation."""
+        """Return the exact sign without converting to floating point."""
 
         a, b = self.rational, self.radical
         if b == 0:
@@ -74,14 +77,599 @@ class QuadraticFive:
         return (self - other).sign() < 0
 
 
-KAPPA = QuadraticFive(Fraction(3), Fraction(-1))
-KAPPA_INVERSE = QuadraticFive(Fraction(3, 4), Fraction(1, 4))
-C_STAR = QuadraticFive(Fraction(1, 192), Fraction(1, 192))
-D_STAR = QuadraticFive(Fraction(5, 2304), Fraction(1, 192))
+# ---------------------------------------------------------------------------
+# Exact algebraic roots and floors.
+
+
+@dataclass(frozen=True)
+class IsolatedRoot:
+    """A real algebraic root isolated by rational bounds.
+
+    ``coefficients`` are in descending order.  The interval is expected to
+    contain exactly the represented root.  The floor routine does not use a
+    numerical approximation: it binary-searches an integer between the scaled
+    isolating bounds and compares the polynomial at ``k/scale``.  The endpoint
+    orientation identifies which polynomial sign is the lower side of the
+    root, and an exact zero handles rational-root equality.
+    """
+
+    coefficients: tuple[int, ...]
+    lower: Fraction
+    upper: Fraction
+    label: str = ""
+
+    def __post_init__(self) -> None:
+        coefficients = tuple(self.coefficients)
+        if len(coefficients) < 2 or coefficients[0] == 0:
+            raise ValueError("an isolated root needs a nonconstant polynomial")
+        if any(not isinstance(value, int) or isinstance(value, bool)
+               for value in coefficients):
+            raise TypeError("polynomial coefficients must be integers")
+        try:
+            lower = Fraction(self.lower)
+            upper = Fraction(self.upper)
+        except (TypeError, ValueError, ZeroDivisionError) as error:
+            raise TypeError("isolating bounds must be rational") from error
+        if not lower < upper:
+            raise ValueError("isolating bounds must be strictly increasing")
+        object.__setattr__(self, "coefficients", coefficients)
+        object.__setattr__(self, "lower", lower)
+        object.__setattr__(self, "upper", upper)
+
+    @property
+    def degree(self) -> int:
+        return len(self.coefficients) - 1
+
+    def evaluate(self, value: Fraction) -> Fraction:
+        """Evaluate the defining polynomial at an exact rational value."""
+
+        value = Fraction(value)
+        result = Fraction(0)
+        for coefficient in self.coefficients:
+            result = result * value + coefficient
+        return result
+
+    def endpoint_signs(self) -> tuple[int, int]:
+        """Return the exact signs at the two isolating endpoints."""
+
+        return (_sign(self.evaluate(self.lower)), _sign(self.evaluate(self.upper)))
+
+    def _strict_orientation(self) -> tuple[int, int, int]:
+        lower_value = self.evaluate(self.lower)
+        upper_value = self.evaluate(self.upper)
+        lower_sign = _sign(lower_value)
+        upper_sign = _sign(upper_value)
+        if lower_sign == 0 or upper_sign == 0:
+            raise AssertionError("the interval has a rational root endpoint")
+        if lower_sign == upper_sign:
+            raise AssertionError("isolating endpoints do not have opposite signs")
+        # +1 means the polynomial changes from negative to positive as x grows.
+        orientation = 1 if lower_sign < upper_sign else -1
+        return lower_sign, upper_sign, orientation
+
+    def compare_to_rational(self, value: Fraction) -> int:
+        """Compare this root with ``value``: -1, 0, or +1."""
+
+        value = Fraction(value)
+        lower_value = self.evaluate(self.lower)
+        upper_value = self.evaluate(self.upper)
+
+        # A rational endpoint is itself the represented root.  This branch is
+        # also what makes rational-root equality explicit rather than relying
+        # on interval refinement eventually landing on it.
+        if lower_value == 0:
+            return 0 if value == self.lower else (-1 if value > self.lower else 1)
+        if upper_value == 0:
+            return 0 if value == self.upper else (-1 if value > self.upper else 1)
+
+        lower_sign, upper_sign, orientation = self._strict_orientation()
+        if value <= self.lower:
+            return 1
+        if value >= self.upper:
+            return -1
+        polynomial_sign = _sign(self.evaluate(value))
+        if polynomial_sign == 0:
+            return 0
+        if polynomial_sign == -orientation:
+            return 1
+        if polynomial_sign == orientation:
+            return -1
+        # Keep the names in the local scope as a defensive consistency check:
+        # an isolated interval can only expose its two endpoint signs.
+        if polynomial_sign in (lower_sign, upper_sign):
+            raise AssertionError("endpoint orientation is inconsistent")
+        raise AssertionError("polynomial sign is inconsistent with isolation")
+
+    def floor_scaled(self, scale: int) -> int:
+        """Return ``floor(scale * root)`` with exact integer bisection."""
+
+        if not isinstance(scale, int) or isinstance(scale, bool) or scale <= 0:
+            raise ValueError("scale must be a positive integer")
+
+        lower_value = self.evaluate(self.lower)
+        upper_value = self.evaluate(self.upper)
+        if lower_value == 0:
+            return floor(self.lower * scale)
+        if upper_value == 0:
+            return floor(self.upper * scale)
+        self._strict_orientation()
+
+        # The root is at least lower_index/scale and strictly below
+        # upper_index/scale.  Search for the largest integer k with
+        # root >= k/scale; equality is accepted, so it is precisely the floor.
+        lower_index = floor(self.lower * scale)
+        upper_index = floor(self.upper * scale) + 1
+        while lower_index + 1 < upper_index:
+            middle = (lower_index + upper_index) // 2
+            comparison = self.compare_to_rational(Fraction(middle, scale))
+            if comparison >= 0:
+                lower_index = middle
+            else:
+                upper_index = middle
+        return lower_index
+
+
+# Descriptive aliases used by callers that refer to a root rather than its
+# isolating certificate.
+AlgebraicRoot = IsolatedRoot
+CubicRoot = IsolatedRoot
+
+
+def _sign(value: Fraction) -> int:
+    return (value > 0) - (value < 0)
+
+
+def algebraic_floor(value: Fraction | IsolatedRoot | int, scale: int) -> int:
+    """Return ``floor(scale*value)`` for a rational or isolated root."""
+
+    if not isinstance(scale, int) or isinstance(scale, bool) or scale <= 0:
+        raise ValueError("scale must be a positive integer")
+    if isinstance(value, IsolatedRoot):
+        return value.floor_scaled(scale)
+    return floor(Fraction(value) * scale)
+
+
+# The four rows below and their precise rational isolating intervals are the
+# contents of writing/combinatorica/2026-09-07-small-exact-optimal-design.json.
+CUBIC_POLYNOMIALS: tuple[tuple[int, ...], ...] = (
+    (82944, -117504, 45036, -4561),
+    (524288, -761856, 301632, -24951),
+    (65536, -104448, 48672, -6033),
+    (42467328, -65249280, 27547200, -2629399),
+)
+
+COMMON_ROOT_INTERVALS: tuple[tuple[Fraction, Fraction], ...] = (
+    (Fraction(1, 10), Fraction(1, 4)),
+    (Fraction(1, 3), Fraction(3, 5)),
+    (Fraction(4, 5), Fraction(9, 10)),
+)
+
+ROOT_ENDPOINT_SIGNS: tuple[tuple[int, int], ...] = (
+    (-1, 1),
+    (1, -1),
+    (-1, 1),
+)
+# Flattened form is convenient when checking the six signs in the reference
+# description from left to right.
+ROOT_ENDPOINT_SIGN_SEQUENCE = tuple(
+    sign for pair in ROOT_ENDPOINT_SIGNS for sign in pair
+)
+COMMON_ENDPOINT_SIGNS = ROOT_ENDPOINT_SIGN_SEQUENCE
+
+ROOT_ISOLATING_INTERVALS: tuple[tuple[tuple[Fraction, Fraction], ...], ...] = (
+    (
+        (Fraction(38, 235), Fraction(11, 68)),
+        (Fraction(74, 187), Fraction(93, 235)),
+        (Fraction(61, 71), Fraction(177, 206)),
+    ),
+    (
+        (Fraction(16, 143), Fraction(15, 134)),
+        (Fraction(55, 107), Fraction(73, 142)),
+        (Fraction(110, 133), Fraction(67, 81)),
+    ),
+    (
+        (Fraction(12, 61), Fraction(37, 188)),
+        (Fraction(59, 106), Fraction(54, 97)),
+        (Fraction(121, 144), Fraction(100, 119)),
+    ),
+    (
+        (Fraction(128, 951), Fraction(7, 52)),
+        (Fraction(219, 418), Fraction(208, 397)),
+        (Fraction(151, 172), Fraction(187, 213)),
+    ),
+)
+
+# Short aliases make the reference data easy to inspect from a test or REPL.
+ROOT_INTERVALS = ROOT_ISOLATING_INTERVALS
+ROOT_POLYNOMIALS = CUBIC_POLYNOMIALS
+POLYS = CUBIC_POLYNOMIALS
+INTERVALS = ROOT_ISOLATING_INTERVALS
+
+
+def _make_cubic_root_groups() -> tuple[tuple[IsolatedRoot, ...], ...]:
+    return tuple(
+        tuple(
+            IsolatedRoot(
+                polynomial,
+                lower,
+                upper,
+                label=f"cubic-{group}-{root}",
+            )
+            for root, (lower, upper) in enumerate(intervals)
+        )
+        for group, (polynomial, intervals) in enumerate(
+            zip(CUBIC_POLYNOMIALS, ROOT_ISOLATING_INTERVALS)
+        )
+    )
+
+
+CUBIC_ROOT_GROUPS = _make_cubic_root_groups()
+CUBIC_ROOTS = CUBIC_ROOT_GROUPS
+ROOT_GROUPS = CUBIC_ROOT_GROUPS
+
+
+def cubic_root_groups() -> tuple[tuple[IsolatedRoot, ...], ...]:
+    """Return the four groups of three increasingly isolated cubic roots."""
+
+    return CUBIC_ROOT_GROUPS
+
+
+def root_group(group: int) -> tuple[IsolatedRoot, ...]:
+    """Return one zero-based cubic-root group."""
+
+    if not isinstance(group, int) or isinstance(group, bool) or not 0 <= group < 4:
+        raise ValueError("cubic root group must be in [0,3]")
+    return CUBIC_ROOT_GROUPS[group]
+
+
+def padding_roots(group: int | None = None) -> tuple[IsolatedRoot, ...] | tuple[tuple[IsolatedRoot, ...], ...]:
+    """Return all cubic groups, or one zero-based group when requested."""
+
+    return CUBIC_ROOT_GROUPS if group is None else root_group(group)
+
+
+def padding_polynomial(group: int) -> tuple[int, ...]:
+    """Return the integer polynomial for one zero-based root group."""
+
+    root_group(group)  # validate the index
+    return CUBIC_POLYNOMIALS[group]
+
+
+def validate_root_certificates() -> None:
+    """Validate the exact endpoint signs and disjoint cubic isolation data."""
+
+    for polynomial, intervals in zip(CUBIC_POLYNOMIALS, ROOT_ISOLATING_INTERVALS):
+        if len(intervals) != 3:
+            raise AssertionError("every cubic must have three root intervals")
+        previous_upper: Fraction | None = None
+        for interval, common, expected_signs in zip(
+            intervals, COMMON_ROOT_INTERVALS, ROOT_ENDPOINT_SIGNS
+        ):
+            common_lower, common_upper = common
+            common_root = IsolatedRoot(polynomial, common_lower, common_upper)
+            if common_root.endpoint_signs() != expected_signs:
+                raise AssertionError("common root endpoints have the wrong exact signs")
+            lower, upper = interval
+            if not common_lower < lower < upper < common_upper:
+                raise AssertionError("root interval is outside its common isolating interval")
+            if previous_upper is not None and not previous_upper < lower:
+                raise AssertionError("root intervals are not disjoint and ordered")
+            root = IsolatedRoot(polynomial, lower, upper)
+            if root.endpoint_signs() != expected_signs:
+                raise AssertionError(
+                    f"unexpected endpoint signs {root.endpoint_signs()} != {expected_signs}"
+                )
+            previous_upper = upper
+
+    for outer, expected in zip((G2_MINUS, G2_PLUS), ((1, -1), (-1, 1))):
+        if outer.endpoint_signs() != expected:
+            raise AssertionError("outer quadratic G2 root is not correctly isolated")
+        if outer.degree != 2 or outer.coefficients != G2_POLYNOMIAL:
+            raise AssertionError("outer G2 root has the wrong defining polynomial")
+
+    for outer, expected in zip((G3_MINUS, G3_PLUS), ((1, -1), (-1, 1))):
+        if outer.endpoint_signs() != expected:
+            raise AssertionError("outer quadratic G3 root is not correctly isolated")
+        if outer.degree != 2 or outer.coefficients != G3_POLYNOMIAL:
+            raise AssertionError("outer G3 root has the wrong defining polynomial")
+
+
+# ---------------------------------------------------------------------------
+# Newton identities and exact Bernstein moments.
+
+
+def newton_power_sums(
+    coefficients: tuple[int, ...] | list[int],
+    count: int | None = None,
+) -> tuple[Fraction, ...]:
+    """Return exact root power sums from Newton identities.
+
+    Coefficients are descending and need not be monic.  When ``count`` exceeds
+    the degree, the recurrence continues with the usual zero ``k*c_k`` term.
+    """
+
+    if len(coefficients) < 2 or coefficients[0] == 0:
+        raise ValueError("Newton identities need a nonconstant polynomial")
+    degree = len(coefficients) - 1
+    if any(not isinstance(value, int) or isinstance(value, bool)
+           for value in coefficients):
+        raise TypeError("polynomial coefficients must be integers")
+    if count is None:
+        count = degree
+    if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+        raise ValueError("power-sum count must be a nonnegative integer")
+
+    monic = [Fraction(value, coefficients[0]) for value in coefficients]
+    powers: list[Fraction] = []
+    for k in range(1, count + 1):
+        recurrence = Fraction(0)
+        for j in range(1, min(k, degree) + 1):
+            if j == k:
+                recurrence += k * monic[j]
+            else:
+                recurrence += monic[j] * powers[k - j - 1]
+        powers.append(-recurrence)
+    return tuple(powers)
+
+
+def bernstein3(index: int, value: Fraction) -> Fraction:
+    """Evaluate the cubic Bernstein basis ``B_{3,index}`` exactly."""
+
+    if not 0 <= index <= 3:
+        raise ValueError("Bernstein index must lie in [0,3]")
+    value = Fraction(value)
+    return Fraction(comb(3, index)) * value**index * (1 - value) ** (3 - index)
+
+
+def bernstein_sums_from_power_sums(
+    powers: tuple[Fraction, Fraction, Fraction],
+    root_count: int,
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Convert the first three power sums into four cubic Bernstein sums."""
+
+    if root_count < 0:
+        raise ValueError("root count must be nonnegative")
+    p1, p2, p3 = powers
+    return (
+        Fraction(root_count) - 3 * p1 + 3 * p2 - p3,
+        3 * (p1 - 2 * p2 + p3),
+        3 * (p2 - p3),
+        p3,
+    )
+
+
+def root_power_sums(group: int) -> tuple[Fraction, Fraction, Fraction]:
+    """Return the first three power sums for one cubic root group."""
+
+    powers = newton_power_sums(padding_polynomial(group), 3)
+    return powers[0], powers[1], powers[2]
+
+
+def root_bernstein_sums(group: int) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Return ``sum_root B_{3,s}(root)`` for one cubic group."""
+
+    return bernstein_sums_from_power_sums(root_power_sums(group), 3)
+
+
+def padding_bernstein_sums(group: int) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Compatibility name for the Bernstein sums of one cubic group."""
+
+    return root_bernstein_sums(group)
+
+
+def root_bernstein_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """Return the four-by-four matrix of cubic-group Bernstein sums."""
+
+    return tuple(root_bernstein_sums(group) for group in range(4))
+
+
+# The reference JSON records this row-centered matrix.  It is also derived
+# below from the Newton sums, so the recorded values cannot mask a bad root
+# calculation.
+ROOT_DEVIATION: tuple[tuple[Fraction, ...], ...] = (
+    (Fraction(1, 8), Fraction(29, 192), -Fraction(17, 96), -Fraction(19, 192)),
+    (Fraction(9, 64), -Fraction(3, 32), Fraction(3, 64), -Fraction(3, 32)),
+    (-Fraction(9, 32), Fraction(3, 64), Fraction(3, 16), Fraction(3, 64)),
+    (Fraction(1, 64), -Fraction(5, 48), -Fraction(11, 192), Fraction(7, 48)),
+)
+DESIGN_D = ROOT_DEVIATION
+D = ROOT_DEVIATION
+
+
+def root_deviation_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """Return ``2*(root_bernstein_matrix - 3/4)`` row by row."""
+
+    return tuple(
+        tuple(2 * (value - Fraction(3, 4)) for value in row)
+        for row in root_bernstein_matrix()
+    )
+
+
+# The projected matrix used by the old signed certificate, now realized by the
+# 24 algebraic points.  It is C/32 in the notation of the paper.
+PROJECTED_C: tuple[tuple[int, ...], ...] = (
+    (5, 4, -5, -4),
+    (0, -1, 2, -1),
+    (-3, 0, 3, 0),
+    (-2, -3, 0, 5),
+)
+INTERIOR_CORRECTION_UNITS = PROJECTED_C
+INTERIOR_TARGET_MOMENTS: tuple[tuple[Fraction, ...], ...] = tuple(
+    tuple(Fraction(value, 32) for value in row) for row in PROJECTED_C
+)
+
+
+def node_bernstein_vector(value: Fraction) -> tuple[Fraction, ...]:
+    return tuple(bernstein3(index, Fraction(value)) for index in range(4))
+
+
+def root_moment_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """Return the uncentered 4-by-4 moments of the 24-point root list."""
+
+    return tuple(
+        tuple(
+            Fraction(2) * sum(
+                node_bernstein_vector(FOUR_U[group])[row]
+                * root_bernstein_sums(group)[column]
+                for group in range(4)
+            )
+            for column in range(4)
+        )
+        for row in range(4)
+    )
+
+
+def centered_moment_matrix(
+    matrix: tuple[tuple[Fraction, ...], ...],
+) -> tuple[tuple[Fraction, ...], ...]:
+    """Apply ``P=I-J/4`` on both sides of a four-by-four matrix."""
+
+    if len(matrix) != 4 or any(len(row) != 4 for row in matrix):
+        raise ValueError("expected a 4-by-4 matrix")
+    row_sums = [sum(matrix[row], Fraction(0)) for row in range(4)]
+    column_sums = [
+        sum((matrix[row][column] for row in range(4)), Fraction(0))
+        for column in range(4)
+    ]
+    total = sum(row_sums, Fraction(0))
+    return tuple(
+        tuple(
+            matrix[row][column]
+            - row_sums[row] / 4
+            - column_sums[column] / 4
+            + total / 16
+            for column in range(4)
+        )
+        for row in range(4)
+    )
+
+
+def projected_root_moments() -> tuple[tuple[Fraction, ...], ...]:
+    """Return the centered Bernstein moments of the 24-point root list."""
+
+    return centered_moment_matrix(root_moment_matrix())
+
+
+# The two-point rule $G_2$ and the three-point rule $G_3$ are used in the
+# odd-order neutral tail.  Their outer roots are represented by exact
+# quadratic certificates; the middle point of $G_3$ is 1/2.
+G2_POLYNOMIAL: tuple[int, ...] = (6, -6, 1)
+G2_MINUS = IsolatedRoot(G2_POLYNOMIAL, Fraction(0), Fraction(1, 2), "G2-minus")
+G2_PLUS = IsolatedRoot(G2_POLYNOMIAL, Fraction(1, 2), Fraction(1), "G2-plus")
+G2: tuple[Fraction | IsolatedRoot, ...] = (G2_MINUS, G2_PLUS)
+
+G3_POLYNOMIAL: tuple[int, ...] = (8, -8, 1)
+G3_MINUS = IsolatedRoot(G3_POLYNOMIAL, Fraction(0), Fraction(1, 2), "G3-minus")
+G3_MIDDLE = Fraction(1, 2)
+G3_PLUS = IsolatedRoot(G3_POLYNOMIAL, Fraction(1, 2), Fraction(1), "G3-plus")
+G3: tuple[Fraction | IsolatedRoot, ...] = (G3_MINUS, G3_MIDDLE, G3_PLUS)
+
+def g2_power_sums() -> tuple[Fraction, Fraction, Fraction]:
+    powers = newton_power_sums(G2_POLYNOMIAL, 3)
+    return (powers[0], powers[1], powers[2])
+
+
+def g2_bernstein_sums() -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    return bernstein_sums_from_power_sums(g2_power_sums(), 2)
+
+
+def g_power_sums() -> tuple[Fraction, Fraction, Fraction]:
+    """Return the first three power sums of the three-point set G3."""
+
+    outer = newton_power_sums(G3_POLYNOMIAL, 3)
+    return (
+        outer[0] + Fraction(1, 2),
+        outer[1] + Fraction(1, 2) ** 2,
+        outer[2] + Fraction(1, 2) ** 3,
+    )
+
+
+def g_bernstein_sums() -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Return the four exact Bernstein sums over G3."""
+
+    return bernstein_sums_from_power_sums(g_power_sums(), 3)
+
+
+def neutral_five_moment_matrix() -> tuple[tuple[Fraction, ...], ...]:
+    """Return the uncentered Bernstein moments of the five-point H tail."""
+
+    g2_sums = g2_bernstein_sums()
+    g3_sums = g_bernstein_sums()
+    u0 = node_bernstein_vector(Fraction(0))
+    u1 = node_bernstein_vector(Fraction(1))
+    return tuple(
+        tuple(
+            u0[row] * g2_sums[column] + u1[row] * g3_sums[column]
+            for column in range(4)
+        )
+        for row in range(4)
+    )
+
+
+def projected_neutral_moments() -> tuple[tuple[Fraction, ...], ...]:
+    return centered_moment_matrix(neutral_five_moment_matrix())
+
+
+# ---------------------------------------------------------------------------
+# The exact 24/29 lists and their coordinates.
+
+
+AlgebraicCoordinate = Fraction | IsolatedRoot
+PaddingPair = tuple[AlgebraicCoordinate, AlgebraicCoordinate]
+
+
+def _make_even_padding_pairs() -> tuple[PaddingPair, ...]:
+    pairs: list[PaddingPair] = []
+    for group, roots in enumerate(CUBIC_ROOT_GROUPS):
+        u = Fraction(group, 3)
+        for root in roots:
+            pair = (u, root)
+            pairs.extend((pair, pair))
+    return tuple(pairs)
+
+
+def _make_odd_padding_pairs(
+    even_pairs: tuple[PaddingPair, ...],
+) -> tuple[PaddingPair, ...]:
+    tail = tuple((Fraction(0), value) for value in G2)
+    tail += tuple((Fraction(1), value) for value in G3)
+    return even_pairs + tail
+
+
+EVEN_PADDING_PAIRS = _make_even_padding_pairs()
+ODD_PADDING_PAIRS = _make_odd_padding_pairs(EVEN_PADDING_PAIRS)
+EVEN_PADDING_LIST = EVEN_PADDING_PAIRS
+ODD_PADDING_LIST = ODD_PADDING_PAIRS
+EVEN_LIST = EVEN_PADDING_PAIRS
+ODD_LIST = ODD_PADDING_PAIRS
+PADDING_PAIRS: dict[int, tuple[PaddingPair, ...]] = {
+    0: EVEN_PADDING_PAIRS,
+    1: ODD_PADDING_PAIRS,
+}
+
+# Active-family constants.
+L = 2
+ASPECT = Fraction(1)
+THETA = ASPECT
+FOUR_U: tuple[Fraction, ...] = tuple(Fraction(index, 3) for index in range(4))
+U_NODES = FOUR_U
+U = FOUR_U
+KAPPA = QuadraticFive(Fraction(3), Fraction(-1))  # 3 - sqrt(5)
+ROW_SLOPE = KAPPA
+PADDING_DELTA = Fraction(1, 2)
+PADDING_COUNTS = {0: 24, 1: 29}
+FOUR_PATTERN_CONTRAST_WEIGHTS: dict[str, int] = {
+    "1243": -1,
+    "1423": 1,
+    "3241": 1,
+    "3421": -1,
+}
 
 
 @dataclass(frozen=True)
 class SharpDimensions:
+    """The selected ``a x b`` core dimensions for ``E`` cells."""
+
     cells: int
     rows: int
     columns: int
@@ -89,12 +677,165 @@ class SharpDimensions:
     search_start: int
     search_length: int
 
+    @property
+    def base(self) -> int:
+        return self.search_start
+
+    @property
+    def window(self) -> int:
+        return self.search_length
+
+    @property
+    def row_distance(self) -> QuadraticFive:
+        return circular_distance(self.remainder, self.columns)
+
 
 @dataclass(frozen=True)
 class SharpPoint:
-    x: int
+    x: Fraction
     y: Fraction
     colour: int
+
+
+@dataclass(frozen=True)
+class SharpFamilySpec:
+    """The exact branch metadata for one ``Sigma_N`` order."""
+
+    order: int
+    parity: int
+    padding_mass: int
+    core_size: int
+    dimensions: SharpDimensions | None
+    fallback: bool
+
+    @property
+    def active(self) -> bool:
+        return not self.fallback
+
+
+def _check_parity(parity: int) -> int:
+    if not isinstance(parity, int) or isinstance(parity, bool) or parity not in (0, 1):
+        raise ValueError("parity must be 0 (even) or 1 (odd)")
+    return parity
+
+
+def padding_pairs(parity: int) -> tuple[PaddingPair, ...]:
+    """Return the ordered even/odd algebraic insertion list."""
+
+    parity = _check_parity(parity)
+    pairs = PADDING_PAIRS[parity]
+    if len(pairs) != PADDING_COUNTS[parity]:
+        raise AssertionError("padding list has the wrong cardinality")
+    return pairs
+
+
+def even_padding_pairs() -> tuple[PaddingPair, ...]:
+    return padding_pairs(0)
+
+
+def odd_padding_pairs() -> tuple[PaddingPair, ...]:
+    return padding_pairs(1)
+
+
+def validate_padding_lists() -> None:
+    """Check ordering, repeated root pairs, and the odd neutral tail."""
+
+    even = even_padding_pairs()
+    if len(even) != 24:
+        raise AssertionError("even padding must have 24 pairs")
+    for index in range(0, 24, 2):
+        if even[index] != even[index + 1]:
+            raise AssertionError("each even pair must occur twice consecutively")
+    expected_even = tuple(
+        (Fraction(group, 3), root)
+        for group, roots in enumerate(CUBIC_ROOT_GROUPS)
+        for root in roots
+        for _ in range(2)
+    )
+    if even != expected_even:
+        raise AssertionError("even padding is not in group/root order")
+
+    odd = odd_padding_pairs()
+    expected_tail = tuple((Fraction(0), value) for value in G2)
+    expected_tail += tuple((Fraction(1), value) for value in G3)
+    if odd[:24] != even or len(odd[24:]) != 5:
+        raise AssertionError("odd padding does not extend the even list by five pairs")
+    if odd[24:] != expected_tail:
+        raise AssertionError("odd G2/G3 tail is not lexicographic")
+
+
+def padding_mass(parity: int) -> int:
+    return len(padding_pairs(parity))
+
+
+def padding_floor_bases(
+    rows: int,
+    columns: int,
+    parity: int,
+) -> tuple[tuple[int, int], ...]:
+    """Return all ``(floor(u*rows), floor(v*columns))`` base cells."""
+
+    if rows <= 0 or columns <= 0:
+        raise ValueError("rows and columns must be positive")
+    return tuple(
+        (algebraic_floor(u, rows), algebraic_floor(v, columns))
+        for u, v in padding_pairs(parity)
+    )
+
+
+def padding_point_at(
+    rows: int,
+    columns: int,
+    parity: int,
+    index: int,
+) -> SharpPoint:
+    """Return the one-based indexed insertion point exactly."""
+
+    if rows <= 0 or columns <= 0:
+        raise ValueError("rows and columns must be positive")
+    if not isinstance(index, int) or isinstance(index, bool):
+        raise TypeError("padding index must be an integer")
+    pairs = padding_pairs(parity)
+    mass = len(pairs)
+    if not 1 <= index <= mass:
+        raise IndexError("padding index must lie in [1,m]")
+    u, v = pairs[index - 1]
+    offset = Fraction(index, mass + 1)
+    return SharpPoint(
+        Fraction(algebraic_floor(u, rows)) + offset,
+        Fraction(algebraic_floor(v, columns)) + offset,
+        0,
+    )
+
+
+def iter_padding_points(
+    rows: int,
+    columns: int,
+    parity: int,
+) -> Iterator[SharpPoint]:
+    """Yield all 24 or 29 insertion points in their global-index order."""
+
+    for index in range(1, padding_mass(parity) + 1):
+        yield padding_point_at(rows, columns, parity, index)
+
+
+# ---------------------------------------------------------------------------
+# Exact selectors, dimensions, and the all-size construction.
+
+
+def circular_distance(
+    remainder: int,
+    columns: int,
+    target: QuadraticFive = ROW_SLOPE,
+) -> QuadraticFive:
+    """Return the exact distance of ``remainder/columns`` to ``target`` modulo 1."""
+
+    if columns <= 0 or not (0 <= remainder < columns):
+        raise ValueError("remainder must lie in [0, columns)")
+    difference = QuadraticFive.scalar(Fraction(remainder, columns)) - target
+    direct = difference.absolute()
+    wrapped = (QuadraticFive.scalar(1) - direct).absolute()
+    return direct if direct < wrapped else wrapped
 
 
 def shifted_partial_columns(
@@ -102,7 +843,7 @@ def shifted_partial_columns(
     remainder: int,
     delta: Fraction,
 ) -> tuple[int, ...]:
-    """Return the manuscript's exact shifted mechanical set ``R_delta``."""
+    """Return the exact shifted mechanical set ``R_delta``."""
 
     if columns < 2 or not (0 < remainder < columns):
         raise ValueError("require 0 < remainder < columns")
@@ -152,8 +893,10 @@ def boundary_quadrature(
 
 
 def _integer_cube_root(value: int) -> int:
-    """Return floor(value ** (1/3)) without floating-point rounding."""
+    """Return ``floor(value ** (1/3))`` without floating-point arithmetic."""
 
+    if value < 0:
+        raise ValueError("cube-root input must be nonnegative")
     low = 0
     high = 1 << ((value.bit_length() + 2) // 3)
     while low + 1 < high:
@@ -165,89 +908,145 @@ def _integer_cube_root(value: int) -> int:
     return low
 
 
-def sharp_dimensions(cells: int) -> SharpDimensions:
-    """Execute the manuscript's deterministic aspect-selection search."""
+def _ceil_cube_root(value: int) -> int:
+    root = _integer_cube_root(value)
+    return root if root**3 == value else root + 1
 
-    if cells < 50:
-        raise ValueError("the sharp dimension search is defined for E >= 50")
-    # Find floor(sqrt(cells/kappa)) by exact comparisons in Q(sqrt(5)).
-    low, high = 0, isqrt(2 * cells) + 2  # 1/2 < kappa < 1.
-    while low + 1 < high:
-        middle = (low + high) // 2
-        comparison = KAPPA * QuadraticFive.scalar(middle * middle)
-        if (comparison - QuadraticFive.scalar(cells)).sign() <= 0:
-            low = middle
-        else:
-            high = middle
-    midpoint_square = (2 * low + 1) ** 2
-    midpoint_comparison = (
-        KAPPA * QuadraticFive.scalar(midpoint_square)
-        - QuadraticFive.scalar(4 * cells)
+
+def dimension_search_base(cells: int) -> int:
+    """Return the exact selected-family base ``B=isqrt(E)``."""
+
+    if cells < 1:
+        raise ValueError("the dimension search requires E >= 1")
+    return isqrt(cells)
+
+
+def dimension_search_window(base: int) -> int:
+    """Return the exact public window ``ceil(base**(2/3))``."""
+
+    if base < 1:
+        raise ValueError("search base must be positive")
+    return _ceil_cube_root(base * base)
+
+
+def sharp_dimensions(cells: int) -> SharpDimensions:
+    """Select ``a,b,r`` by the exact circular search in the public window."""
+
+    base = dimension_search_base(cells)
+    window = dimension_search_window(base)
+    best: tuple[QuadraticFive, int, int, int] | None = None
+    for columns in range(base, base + window + 1):
+        rows, remainder = divmod(cells, columns)
+        score = circular_distance(remainder, columns)
+        candidate = (score, columns, rows, remainder)
+        if best is None or score < best[0] or (score == best[0] and columns < best[1]):
+            best = candidate
+    assert best is not None
+    _, columns, rows, remainder = best
+    return SharpDimensions(cells, rows, columns, remainder, base, window)
+
+
+def _fallback_point_orders(
+    order: int,
+) -> tuple[list[SharpPoint], dict[SharpPoint, int], None]:
+    values = universal_permutation(order)
+    points = [
+        SharpPoint(Fraction(index + 1), Fraction(value + 1), 0)
+        for index, value in enumerate(values)
+    ]
+    return points, {point: int(point.y) - 1 for point in points}, None
+
+
+def sharp_family_spec(order: int) -> SharpFamilySpec:
+    """Return branch metadata without changing the fallback convention."""
+
+    if not isinstance(order, int) or isinstance(order, bool) or order <= 0:
+        raise ValueError("order must be a positive integer")
+    parity = order % 2
+    mass = PADDING_COUNTS[parity]
+    core_size = order - mass
+    if core_size < 100:
+        return SharpFamilySpec(order, parity, mass, core_size, None, True)
+    if core_size % 2:
+        raise AssertionError("parity-matched padding must leave an even core")
+    dimensions = sharp_dimensions(core_size // 2)
+    # The zero-remainder branch is intentionally retained as an exact Pi_N
+    # fallback; it is a finite exceptional case, not part of the limit.
+    return SharpFamilySpec(
+        order,
+        parity,
+        mass,
+        core_size,
+        dimensions,
+        dimensions.remainder == 0,
     )
-    start = low + (midpoint_comparison.sign() < 0)
-    start = max(1, start)
-    length = _integer_cube_root(start)
-    candidates: list[tuple[QuadraticFive, int, int, int]] = []
-    for columns in range(start, start + length + 1):
-        rows = cells // columns
-        remainder = cells - rows * columns
-        score = (
-            QuadraticFive(Fraction(remainder, columns) - 3, Fraction(1))
-        ).absolute()
-        candidates.append((score, columns, rows, remainder))
-    _, columns, rows, remainder = min(candidates, key=lambda item: (item[0], item[1]))
-    return SharpDimensions(cells, rows, columns, remainder, start, length)
+
+
+def _active_point_orders(
+    spec: SharpFamilySpec,
+) -> tuple[list[SharpPoint], dict[SharpPoint, int], SharpDimensions]:
+    if spec.fallback or spec.dimensions is None:
+        raise AssertionError("active point construction needs nonzero remainder dimensions")
+    dimensions = spec.dimensions
+    selected = shifted_partial_columns(
+        dimensions.columns,
+        dimensions.remainder,
+        PADDING_DELTA,
+    )
+    points = [
+        SharpPoint(Fraction(x), Fraction(y), colour)
+        for x in range(1, dimensions.rows + 1)
+        for y in range(1, dimensions.columns + 1)
+        for colour in (-1, 1)
+    ]
+    points.extend(
+        SharpPoint(Fraction(dimensions.rows + 1), Fraction(y), colour)
+        for y in selected
+        for colour in (-1, 1)
+    )
+    points.extend(iter_padding_points(dimensions.rows, dimensions.columns, spec.parity))
+
+    if len(points) != spec.order or len(set(points)) != spec.order:
+        raise AssertionError("Sigma_N point construction has the wrong cardinality")
+    padding = [point for point in points if point.colour == 0]
+    if len(padding) != spec.padding_mass:
+        raise AssertionError("Sigma_N padding has the wrong cardinality")
+    if len({point.x for point in padding}) != spec.padding_mass:
+        raise AssertionError("padding X coordinates must be distinct")
+    if len({point.y for point in padding}) != spec.padding_mass:
+        raise AssertionError("padding Y coordinates must be distinct")
+    if any(point.x.denominator == 1 or point.y.denominator == 1 for point in padding):
+        raise AssertionError("padding coordinates must be nonintegral")
+
+    x_order = sorted(
+        points,
+        key=lambda point: (point.x, -point.colour * point.y, point.colour),
+    )
+    y_order = sorted(
+        points,
+        key=lambda point: (point.y, point.colour * point.x, point.colour),
+    )
+    ranks = {point: index for index, point in enumerate(y_order)}
+    if len(x_order) != spec.order or len(ranks) != spec.order:
+        raise AssertionError("Sigma_N orders have the wrong cardinality")
+    return x_order, ranks, dimensions
 
 
 def sharp_point_orders(
     order: int,
 ) -> tuple[list[SharpPoint], dict[SharpPoint, int], SharpDimensions | None]:
-    """Return the exact point orders defining the manuscript's ``Sigma_N``."""
+    """Return the exact X-order, Y-ranks, and dimensions for ``Sigma_N``."""
 
-    if order <= 0:
-        raise ValueError("order must be positive")
-    if order < 100:
-        values = universal_permutation(order)
-        points = [SharpPoint(index + 1, Fraction(value + 1), 0) for index, value in enumerate(values)]
-        return points, {point: point.y.numerator - 1 for point in points}, None
-
-    even_order = order if order % 2 == 0 else order - 1
-    dimensions = sharp_dimensions(even_order // 2)
-    if dimensions.remainder == 0:
-        values = universal_permutation(order)
-        points = [SharpPoint(index + 1, Fraction(value + 1), 0) for index, value in enumerate(values)]
-        return points, {point: point.y.numerator - 1 for point in points}, dimensions
-
-    delta = Fraction(1, 2) if order % 2 == 0 else Fraction(3, 10)
-    selected = shifted_partial_columns(
-        dimensions.columns,
-        dimensions.remainder,
-        delta,
-    )
-    cells = [
-        (x, Fraction(y))
-        for x in range(1, dimensions.rows + 1)
-        for y in range(1, dimensions.columns + 1)
-    ]
-    cells.extend((dimensions.rows + 1, Fraction(y)) for y in selected)
-    points = [SharpPoint(x, y, colour) for x, y in cells for colour in (-1, 1)]
-    if order % 2:
-        points.append(
-            SharpPoint(
-                dimensions.rows + 2,
-                Fraction(dimensions.columns, 4) + Fraction(1, 3),
-                0,
-            )
-        )
-    x_order = sorted(points, key=lambda point: (point.x, -point.colour * point.y, point.colour))
-    y_order = sorted(points, key=lambda point: (point.y, point.colour * point.x, point.colour))
-    ranks = {point: index for index, point in enumerate(y_order)}
-    if len(x_order) != order or len(ranks) != order:
-        raise AssertionError("Sigma_N point construction has the wrong cardinality")
-    return x_order, ranks, dimensions
+    spec = sharp_family_spec(order)
+    if spec.fallback:
+        points, ranks, _ = _fallback_point_orders(order)
+        return points, ranks, spec.dimensions
+    return _active_point_orders(spec)
 
 
 def sharp_permutation(order: int) -> tuple[int, ...]:
+    """Return the zero-based permutation induced by the two exact orders."""
+
     points, ranks, _ = sharp_point_orders(order)
     result = tuple(ranks[point] for point in points)
     if sorted(result) != list(range(order)):
@@ -255,58 +1054,190 @@ def sharp_permutation(order: int) -> tuple[int, ...]:
     return result
 
 
-def even_limiting_four_vector() -> dict[tuple[int, ...], QuadraticFive]:
-    """Return the exact aspect-kappa vector normalized by ``N^3``."""
+# ---------------------------------------------------------------------------
+# Exact four-pattern limits and the scoped contrast.
 
+
+def core_four_vector(
+    aspect: Fraction = ASPECT,
+) -> dict[tuple[int, ...], Fraction]:
+    """Return ``h_{4,tau}(aspect)/96`` for all 24 patterns."""
+
+    if not isinstance(aspect, Fraction) or aspect <= 0:
+        raise ValueError("aspect must be a positive Fraction")
     mean = Fraction(4, 3)
-    result: dict[tuple[int, ...], QuadraticFive] = {}
+    result: dict[tuple[int, ...], Fraction] = {}
     for pattern in all_patterns(4):
         t_x, t_y, _, _, interaction = _local_statistics(pattern)
         h_value = (
-            KAPPA_INVERSE * QuadraticFive.scalar(Fraction(t_x) - mean)
-            + QuadraticFive.scalar(Fraction(1) - Fraction(4, 3) * interaction)
-            + KAPPA * QuadraticFive.scalar(Fraction(t_y) - mean)
+            Fraction(t_x) / aspect
+            - mean / aspect
+            + 1
+            - Fraction(4, 3) * interaction
+            + aspect * (Fraction(t_y) - mean)
         )
-        result[pattern] = h_value.divide_scalar(96)
+        result[pattern] = h_value / 96
     return result
 
 
-def odd_limiting_four_vector() -> dict[tuple[int, ...], QuadraticFive]:
-    """Return the exact limiting odd-order centered profile vector."""
+def insertion_correction(
+    pattern: tuple[int, ...],
+    parity: int = 0,
+) -> Fraction:
+    """Return the exact summed ``K_tau`` correction for one padding list."""
 
-    result: dict[tuple[int, ...], QuadraticFive] = {}
-    even = even_limiting_four_vector()
-    delta = Fraction(3, 10)
-    v = Fraction(1, 4)
-    for pattern, base in even.items():
-        t = pattern[-1] + 1
-        shifted = (
-            Fraction(2 * delta - 1, 36) if t == 1 else
-            Fraction(1 - 2 * delta, 36) if t == 4 else
-            Fraction(0)
+    if len(pattern) != 4 or set(pattern) != set(range(4)):
+        raise ValueError("pattern must be a zero-based permutation of four values")
+    matrix = projected_padding_moments(parity)
+    return sum((matrix[row][pattern[row]] for row in range(4)), Fraction(0)) / 36
+
+
+def projected_padding_moments(
+    parity: int,
+) -> tuple[tuple[Fraction, ...], ...]:
+    """Return centered moments for either the 24- or 29-point design."""
+
+    parity = _check_parity(parity)
+    matrix = root_moment_matrix()
+    if parity:
+        neutral = neutral_five_moment_matrix()
+        matrix = tuple(
+            tuple(matrix[row][column] + neutral[row][column] for column in range(4))
+            for row in range(4)
         )
-        unpaired = (
-            v ** (t - 1) * (1 - v) ** (4 - t)
-            / (6 * factorial(t - 1) * factorial(4 - t))
-            - Fraction(1, 144)
-        )
-        result[pattern] = base + QuadraticFive.scalar(shifted + unpaired)
-    return result
+    return centered_moment_matrix(matrix)
+
+
+def interior_limiting_four_vector(
+    aspect: Fraction = ASPECT,
+    parity: int = 0,
+) -> dict[tuple[int, ...], Fraction]:
+    """Return the exact limiting vector after the 24/29-point insertion."""
+
+    _check_parity(parity)
+    core = core_four_vector(aspect)
+    return {
+        pattern: value + insertion_correction(pattern, parity)
+        for pattern, value in core.items()
+    }
+
+
+def even_limiting_four_vector() -> dict[tuple[int, ...], Fraction]:
+    """Compatibility name for the active even limiting vector."""
+
+    return interior_limiting_four_vector(parity=0)
+
+
+def odd_limiting_four_vector() -> dict[tuple[int, ...], Fraction]:
+    """Compatibility name for the active odd limiting vector."""
+
+    return interior_limiting_four_vector(parity=1)
 
 
 def maximum_absolute(
-    values: dict[tuple[int, ...], QuadraticFive],
-) -> tuple[QuadraticFive, tuple[tuple[int, ...], ...]]:
-    maximum = max(value.absolute() for value in values.values())
+    values: Mapping[tuple[int, ...], Fraction | QuadraticFive],
+) -> tuple[Fraction | QuadraticFive, tuple[tuple[int, ...], ...]]:
+    """Return the exact maximum absolute value and all attaining patterns."""
+
+    def absolute(value: Fraction | QuadraticFive) -> Fraction | QuadraticFive:
+        return value.absolute() if isinstance(value, QuadraticFive) else abs(value)
+
+    maximum = max((absolute(value) for value in values.values()))
     patterns = tuple(
-        pattern for pattern, value in values.items()
-        if value.absolute() == maximum
+        pattern
+        for pattern, value in values.items()
+        if absolute(value) == maximum
     )
     return maximum, patterns
 
 
-def grouped_odd_table() -> dict[QuadraticFive, tuple[tuple[int, ...], ...]]:
-    groups: dict[QuadraticFive, list[tuple[int, ...]]] = {}
-    for pattern, value in odd_limiting_four_vector().items():
+def grouped_limiting_table() -> dict[Fraction, tuple[tuple[int, ...], ...]]:
+    """Group the active limiting vector by exact value."""
+
+    groups: dict[Fraction, list[tuple[int, ...]]] = {}
+    for pattern, value in interior_limiting_four_vector().items():
         groups.setdefault(value, []).append(pattern)
     return {value: tuple(patterns) for value, patterns in groups.items()}
+
+
+def grouped_odd_table() -> dict[Fraction, tuple[tuple[int, ...], ...]]:
+    """Compatibility alias for the parity-independent active table."""
+
+    return grouped_limiting_table()
+
+
+def _contrast_pattern(text: str) -> tuple[int, ...]:
+    return tuple(int(value) - 1 for value in text)
+
+
+def four_pattern_contrast(
+    values: Mapping[tuple[int, ...], Fraction] | None = None,
+) -> Fraction:
+    """Return the four-pattern contrast, equal to ``1/36`` here."""
+
+    vector = interior_limiting_four_vector() if values is None else values
+    return sum(
+        (
+            Fraction(weight) * vector[_contrast_pattern(name)]
+            for name, weight in FOUR_PATTERN_CONTRAST_WEIGHTS.items()
+        ),
+        Fraction(0),
+    )
+
+
+def interior_lower_bound() -> Fraction:
+    """Return the scoped contrast lower bound ``(1/36)/4 = 1/144``."""
+
+    return abs(four_pattern_contrast()) / sum(
+        abs(weight) for weight in FOUR_PATTERN_CONTRAST_WEIGHTS.values()
+    )
+
+
+def validate_moment_certificate() -> None:
+    """Validate the exact root, neutral, ledger, and contrast certificate."""
+
+    if root_deviation_matrix() != D:
+        raise AssertionError("Newton moments do not reproduce the recorded D matrix")
+    if projected_root_moments() != INTERIOR_TARGET_MOMENTS:
+        raise AssertionError("the root list does not give C/32 after projection")
+    if g2_bernstein_sums() != (Fraction(1, 2),) * 4:
+        raise AssertionError("G2 is not neutral in cubic Bernstein moments")
+    if g_bernstein_sums() != (Fraction(3, 4),) * 4:
+        raise AssertionError("G3 is not neutral in cubic Bernstein moments")
+    if projected_neutral_moments() != tuple((Fraction(0),) * 4 for _ in range(4)):
+        raise AssertionError("the five-point G2/G3 tail is not neutral")
+    if projected_padding_moments(0) != INTERIOR_TARGET_MOMENTS:
+        raise AssertionError("the even 24-point list has the wrong projection")
+    if projected_padding_moments(1) != INTERIOR_TARGET_MOMENTS:
+        raise AssertionError("the odd 29-point list has the wrong projection")
+    if sum((sum(row) for row in root_moment_matrix()), Fraction(0)) != 24:
+        raise AssertionError("the root list does not have mass 24")
+    if sum((sum(row) for row in neutral_five_moment_matrix()), Fraction(0)) != 5:
+        raise AssertionError("the neutral tail does not have mass 5")
+    maximum, _ = maximum_absolute(interior_limiting_four_vector())
+    if maximum != Fraction(1, 144):
+        raise AssertionError("the 24-pattern ledger does not have maximum 1/144")
+    if interior_lower_bound() != Fraction(1, 144):
+        raise AssertionError("the four-pattern contrast does not certify 1/144")
+
+
+validate_moments = validate_moment_certificate
+
+
+def terminal_rank_ranges(
+    values: Mapping[tuple[int, ...], Fraction | QuadraticFive],
+) -> dict[int, tuple[Fraction | QuadraticFive, Fraction | QuadraticFive]]:
+    """Return the exact min/max in each terminal-rank class."""
+
+    result: dict[int, tuple[Fraction | QuadraticFive, Fraction | QuadraticFive]] = {}
+    for terminal in range(4):
+        class_values = [value for pattern, value in values.items() if pattern[-1] == terminal]
+        result[terminal + 1] = (min(class_values), max(class_values))
+    return result
+
+
+# Validate static root metadata once at import.  This is a small exact check,
+# not a package/build step and catches accidental transcription errors early.
+validate_root_certificates()
+validate_padding_lists()
+validate_moment_certificate()

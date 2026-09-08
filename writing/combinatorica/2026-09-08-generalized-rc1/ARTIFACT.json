@@ -1,0 +1,11 @@
+{
+  "candidate": "2026-09-08-generalized-rc1",
+  "status": "paper frozen; independent full gates and validation package pending",
+  "files": {
+    "main.tex": "4d4dba27f51d1f66dacee90a5bfe4ee7e2b6e8b6f4856499c83c7abcb4abbf74",
+    "sharp_four.tex": "ddd0d5f0e80bc9637a721a9c908d5e4703a29a99fd98a6510ff95c946b5dee78",
+    "main.pdf": "28ca44ff4548fc7d4f5ab5a1ba201276cb9157b9c436b5aa2ab0a9e23739e6cf",
+    "SOURCE_README.txt": "9b6211ca510c4269508da8334f3799c70a5e88a8ad5c2df6cb6aa9bf134c902d",
+    "submission-source.zip": "46ef1757bdd845e7f886603b7e948f7e2b57972bdae133757268d67f0d2597fb"
+  }
+}

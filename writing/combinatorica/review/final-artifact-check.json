@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "scope": "final immutable/live/archive identity and packaging hygiene; not universal proof verification",
+  "candidate": "/home/jihoon/paper_ssal/ssal12/writing/combinatorica/2026-09-08-generalized-rc4",
+  "pdf_sha256": "6715683a872da64a9cf59225caba1bc96d88cda45e20c0e0f932f530b65e5a79",
+  "archive_checks": [
+    {
+      "path": "/home/jihoon/paper_ssal/ssal12/writing/combinatorica/release",
+      "output": "manuscript.pdf: OK\nsubmission-source.zip: OK\nCOVER_LETTER_DRAFT.md: OK\nAUTHOR_CONFIRMATION_REQUIRED.md: OK"
+    },
+    {
+      "path": "/home/jihoon/paper_ssal/ssal12/validation/release",
+      "output": "validation-source.zip: OK\nTEST_RESULTS.txt: OK\nCERTIFICATE_AUDIT.txt: OK\nBLL_COEFFICIENT_AUDIT.txt: OK\nMANUSCRIPT_AGREEMENT_AUDIT.txt: OK\nPAPER_ARTIFACT.sha256: OK"
+    }
+  ],
+  "git_diff_check": true,
+  "working_tree_entries": 71,
+  "committed_or_submitted_by_this_task": false
+}

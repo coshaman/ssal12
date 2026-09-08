@@ -1,0 +1,10 @@
+{
+  "state": "immutable full-paper review candidate; no acceptance claim",
+  "files": {
+    "main.tex": "e1acc91aafc8d5fca33eed5e136bf179e1c2d476964b218fa0b5b4a2069708be",
+    "sharp_four.tex": "890813c83f8464a62c4093bfe6c44b26fa8c602e743a19f6d18edf96c1b71627",
+    "main.pdf": "754c47204264166538391bed520bbc806a0aa984ff01bbb59da0027a7e35e1c5",
+    "SOURCE_README.txt": "39d7369456dfdc9862d9240661231752d07d6d9673c3de5180be3f4dca2acce6"
+  },
+  "pages": 30
+}

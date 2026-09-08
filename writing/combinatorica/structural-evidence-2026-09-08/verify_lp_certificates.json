@@ -1,0 +1,54 @@
+{
+  "status": "pass",
+  "scope": "Exact finite square-aspect additive LP only, not realizability or all-size theorem verification",
+  "input_sha256": "83a7b81bff00843b88d3846bf442578487648a2322d0550ea5eff31d4de256a2",
+  "current_source_sha256": {
+    "main.tex": "43bb2ca400c07cf09a04288091903eaf8ae27901170ea9c72d7c2f5791706111",
+    "sharp_four.tex": "b26abdd91cc9b1397de5755d6a2321771d36ea92dbb35831bdc88862b02a2892",
+    "main.pdf": "25a3f53638774edd6aa4f1df7362162bb567ade4a7b575f3f6d237606f90e197"
+  },
+  "formula_code_sha256": "5923de6387bc9ad027c6e9ace592b9b0c8e5f8503f2757e4f06fd02c41f162fa",
+  "certificates": [
+    {
+      "k": 4,
+      "q": "2/3",
+      "normalized_constant": "1/144",
+      "patterns": 24,
+      "dual_support": 4,
+      "verified": true
+    },
+    {
+      "k": 5,
+      "q": "5/4",
+      "normalized_constant": "1/1152",
+      "patterns": 120,
+      "dual_support": 4,
+      "verified": true
+    },
+    {
+      "k": 6,
+      "q": "2",
+      "normalized_constant": "1/17280",
+      "patterns": 720,
+      "dual_support": 10,
+      "verified": true
+    },
+    {
+      "k": 7,
+      "q": "62/21",
+      "normalized_constant": "31/12700800",
+      "patterns": 5040,
+      "dual_support": 14,
+      "verified": true
+    },
+    {
+      "k": 8,
+      "q": "109/28",
+      "normalized_constant": "109/1625702400",
+      "patterns": 40320,
+      "dual_support": 28,
+      "verified": true
+    }
+  ],
+  "negative_mutations_detected": 2
+}

@@ -1,0 +1,86 @@
+{
+  "status": "parent independently verified exact projected moments and24patterncorrections",
+  "q": 36,
+  "signed_counts": [
+    [
+      8462,
+      128983,
+      25205,
+      -8181
+    ],
+    [
+      2843,
+      -484704,
+      -702,
+      1848
+    ],
+    [
+      -132861,
+      899370,
+      -400410,
+      133470
+    ],
+    [
+      -28585,
+      -76296,
+      -110058,
+      41616
+    ]
+  ],
+  "neutral_simpson_multiplier": 100103,
+  "even_padding_mass": 1167601392,
+  "odd_padding_mass": 1167601473,
+  "projected_moment_matrix": [
+    [
+      "5/32",
+      "1/8",
+      "-5/32",
+      "-1/8"
+    ],
+    [
+      "0",
+      "-1/32",
+      "1/16",
+      "-1/32"
+    ],
+    [
+      "-3/32",
+      "0",
+      "3/32",
+      "0"
+    ],
+    [
+      "-1/16",
+      "-3/32",
+      "0",
+      "5/32"
+    ]
+  ],
+  "raw_rank_correction_units_288": [
+    [
+      0,
+      0,
+      0,
+      -2
+    ],
+    [
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      -1,
+      0,
+      3,
+      0
+    ],
+    [
+      -2,
+      -2,
+      1,
+      0
+    ]
+  ],
+  "caveat": "fixed padding count is not optimized; no finiteN bound with coefficient1/144"
+}

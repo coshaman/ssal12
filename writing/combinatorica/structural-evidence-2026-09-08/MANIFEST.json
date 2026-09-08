@@ -1,0 +1,29 @@
+{
+  "assessed_predecessor_artifacts": {
+    "main.pdf": "25a3f53638774edd6aa4f1df7362162bb567ade4a7b575f3f6d237606f90e197",
+    "main.tex": "43bb2ca400c07cf09a04288091903eaf8ae27901170ea9c72d7c2f5791706111",
+    "sharp_four.tex": "b26abdd91cc9b1397de5755d6a2321771d36ea92dbb35831bdc88862b02a2892"
+  },
+  "files": {
+    "2026-09-07-rc4-expansion-structural.md": "19b2eb1ef9df285e254e30b4a7730435ea24b861f88d2d6309082bf12fa594a1",
+    "2026-09-08-generalized-insertion-candidate.md": "e1e245ca217f108f17066534dff1c0ef9314f3a5546a729f2735bb1d7a3b3327",
+    "2026-09-08-generalized-insertion-review.md": "fb88d0537821c357ba2ca5886d1320bf005064e1a621ba90ad2c473f4030121c",
+    "2026-09-08-structural-assessment.md": "f4f62314297eab46d857f9b6ee252138bf3747f19155fc88fcdde40cdc45955e",
+    "2026-09-08-structural-lp-resolution.md": "ae97331c7a4d4a76e9add9ba16304a57d6a007b711acf4343ef369fad69da6b0",
+    "2026-09-08-structural-mesoscopic-resolution.md": "7b7882d8e7cbe12c39ce53e7ac21cc3c4faa03bfdaebe982cb5136578b50b979",
+    "structural-evidence-2026-09-08/README.md": "ff506cebc188165754295503c21a3a0991afec03aa95d30f9aec61f395b7e07a",
+    "structural-evidence-2026-09-08/boundary_certificate.json": "22606830c86daa3066ff56d68d77cf23d40763dc386a3231f03681657af80266",
+    "structural-evidence-2026-09-08/boundary_certificate.py": "8b49eea6a3e03b0fdf8420f0d9a921dfa2f6522e97dfa52756242725047eb84f",
+    "structural-evidence-2026-09-08/exact_certificates.py": "d35d1674ee0c0c69151fe0da05f2e0560de374099aa73e2dc384e9cd016af939",
+    "structural-evidence-2026-09-08/exact_lp_certificates.json": "83a7b81bff00843b88d3846bf442578487648a2322d0550ea5eff31d4de256a2",
+    "structural-evidence-2026-09-08/four_pattern_pair_certificate.json": "d77306df337bb8bc70d2e2e0a62d71d60c19bb00fde934c3915ab056e5e6e899",
+    "structural-evidence-2026-09-08/four_pattern_pair_certificate.py": "bca982afec21ea909ff88b4a17a7f1283772f2f7611dcd9a19f3d13fd1577e3b",
+    "structural-evidence-2026-09-08/h_pair_full_certificate.txt": "646630ba15e2dc2aa42477a9dce45d0b0778654a37d19162991b2fbe6b821d3f",
+    "structural-evidence-2026-09-08/one_insertion_countercheck.json": "a45a5953e7fdd108db0a5ff51abe7193baa0490638a1dc0e13fef097b6b15ff5",
+    "structural-evidence-2026-09-08/one_insertion_countercheck.py": "696ecd805d362f2f24b5aa4e14b6336e5dc6557749408b9d6cb264d8a92d8ff6",
+    "structural-evidence-2026-09-08/pair_kernel_formulas.txt": "fa2a397b7447aaa9f59e5c06dd032480ff90f02660a5ad3c2292b7c4e3b8baae",
+    "structural-evidence-2026-09-08/verify_lp_certificates.json": "204035543b0e35c28b42c71a8bf4f42b2c8e1f7136097f3252daddbce3668a6a",
+    "structural-evidence-2026-09-08/verify_lp_certificates.py": "15b90d6dee5c6086a988298184e4202269bb1211191e97e029603c6907e275d4"
+  },
+  "scope": "research follow-up on the named predecessor; integration now separately user-authorized; not manuscript closure"
+}

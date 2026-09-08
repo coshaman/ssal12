@@ -6,7 +6,28 @@ for the pre-revision candidate; no placeholder attestation is used.  The
 quantitative asymptotic bracket, with its direct witness-and-support derivation;
 it did not change the primary all-size theorem or any pre-existing proof
 conclusion.  All authors must approve the exact revised PDF and cover letter
-before submission.
+before submission. The 2026-09-07 revision additionally strengthens the
+four-pattern all-size construction to a limit of `1/144`, proves optimality
+within the bounded-prefix-row and bounded-insertion framework, and introduces
+independent aspect and row-density selection. The cubic moment design uses 24
+insertions at even sizes and 29 at odd sizes, with the latter formed by the
+exact five-point neutral rule in the manuscript. These new results require author verification
+and approval; prior approval does not cover them.
+
+Jihoon approved integrating the general fixed-k bounded-insertion theorem and
+the simpler four-pattern contrast on 2026-09-08. This is scope approval, not
+all-author attestation of the new proof. The general result is nonconstructive,
+asymptotic, and scoped to prescribed-positive-aspect cores with uniformly bounded-prefix
+rows and bounded insertions; it is separate from the explicit universal family.
+All authors must verify the moment-realization/implicit-function argument,
+arbitrary-size and parity step, general uniform insertion lemma, exact finite
+LP certificates, revised presentation, and exact final PDF before submission.
+
+The latest successor also determines the exact k=6 aspect optimum within the completion framework, using a certificate over Q(sqrt(3)), and sharpens the fixed-k upper coefficient for the unchanged universal family. These claims require independent author verification. At submission, attach `validation/release/validation-source.zip` as supplementary material: the PDF names this archive and its exact replay command, but no upload or public access has been performed by the assistant.
+
+Acceptance-stage production items from the venue instructions: separate vector figure source and a running title of at most 35 characters. These do not change the current 30-page author-format requirement.
+
+All authors must verify the new relative-balancing statement for the same universal family: k=o(N^(1/4)), with relative error O(k^2/sqrt(N)). Its proof uses nearby-grid containment and falling/rising-factorial bounds; no optimality of this range is asserted. The separate moment-realization theorem remains fixed-k. General weighted-rank and independent aspect/density-search lemmas were preserved in companion material while the article uses only the needed specializations.
 
 ## Confirmed project facts
 
@@ -51,6 +72,14 @@ on another author's behalf.
 
 Before any submission, record all four authors' approval of the exact candidate
 PDF and the final cover letter.
+
+## Current AI-disclosure approval
+
+The 2026-09-07 revision updates the disclosure to include GPT-6 Astra
+(`gpt-6-astra`), used in this revision cycle, alongside the previously recorded
+GPT-5.6 assistance. All authors must approve its scope and verify the sources,
+arguments, computations, and exact final text before the disclosure can be
+attested on submission. Automated review does not constitute that author approval.
 
 ## Optional or portal-dependent items
 

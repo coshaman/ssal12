@@ -1,0 +1,46 @@
+{
+  "weights": {
+    "1342": 1,
+    "1423": 1,
+    "3241": 1,
+    "4213": 1,
+    "1243": -2,
+    "3412": -1,
+    "4321": -1
+  },
+  "weighted_permutation_matrix": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "weighted_h_coefficients_for_theta_inverse_constant_theta": [
+    "0",
+    "16/3",
+    "0"
+  ],
+  "contrast": "1/18",
+  "l1_weight": "8",
+  "lower_bound": "1/144",
+  "scope": "fixed-aspect core plus arbitrary additive permutation-matrix corrections; no attainability asserted"
+}

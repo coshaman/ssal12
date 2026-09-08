@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "patterns": 24,
+  "aspect_Laurent_powers": [
+    -1,
+    0,
+    1
+  ],
+  "mean_polynomial_degrees_checked": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "exact_coefficient_checks": 360,
+  "claim": "corrected k4 local vector is a formal identity in theta and eta; periodic-sign averaging and allsize argument are separate analytic steps"
+}

@@ -2,18 +2,26 @@
 set -euo pipefail
 VALIDATION_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH= cd -- "$VALIDATION_ROOT/.." && pwd)
-TMP_BASE=${SSAL12_TMP_ROOT:-${TMPDIR:-${HOME:?}/tmp/tasks}}
+TMP_BASE=${SSAL12_TMP_ROOT:-${TMPDIR:-${HOME:?}/tmp/tasks}/ssal-aspect-validation}
 mkdir -p "$TMP_BASE"
-TMP_ROOT=$(mktemp -d "$TMP_BASE/ssal12-validation-package.XXXXXX")
+TMP_ROOT=$(mktemp -d "$TMP_BASE/package.XXXXXX")
 RELEASE="$VALIDATION_ROOT/release"
 FILES=(
   __init__.py
   bll_coefficient_audit.py
+  certificate_audit.py
   construction.py
+  exact_lp_certificates.json
   independent.py
+  lp_certificates.py
+  manuscript_agreement.py
+  manuscript_audit.py
   oracle.py
   profiles.py
+  quadratic.py
   sharp_four.py
+  test_lp_certificates.py
+  test_manuscript_agreement.py
   test_validation.py
   run.sh
   package.sh
@@ -23,7 +31,8 @@ FILES=(
 )
 
 rm -rf "$RELEASE"
-mkdir -p "$TMP_ROOT/source/validation" "$TMP_ROOT/fresh" "$RELEASE"
+mkdir -p "$TMP_ROOT/source/validation" "$TMP_ROOT/source/paper" \
+  "$TMP_ROOT/live-paper" "$TMP_ROOT/fresh" "$RELEASE"
 
 python3 - "$REPO_ROOT" "$VALIDATION_ROOT/PAPER_ARTIFACT.sha256" <<'PY'
 from hashlib import sha256
@@ -60,11 +69,33 @@ lines = [f"{sha256((root / name).read_bytes()).hexdigest()}  {name}" for name in
 output.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 PY
 
+cp -p "$REPO_ROOT/writing/combinatorica/main.tex" "$TMP_ROOT/live-paper/main.tex"
+cp -p "$REPO_ROOT/writing/combinatorica/sharp_four.tex" "$TMP_ROOT/live-paper/sharp_four.tex"
+cp -p "$TMP_ROOT/live-paper/main.tex" "$TMP_ROOT/source/paper/main.tex"
+cp -p "$TMP_ROOT/live-paper/sharp_four.tex" "$TMP_ROOT/source/paper/sharp_four.tex"
+
 if ! (
   cd "$REPO_ROOT"
-  PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest \
+    validation.test_validation validation.test_lp_certificates validation.test_manuscript_agreement -v
 ) >"$TMP_ROOT/live-tests.txt" 2>&1; then
   cat "$TMP_ROOT/live-tests.txt" >&2
+  exit 1
+fi
+if ! (
+  cd "$REPO_ROOT"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.manuscript_audit \
+    --main-source "$TMP_ROOT/live-paper/main.tex" \
+    --sharp-four-source "$TMP_ROOT/live-paper/sharp_four.tex"
+) >"$TMP_ROOT/live-manuscript-audit.txt" 2>&1; then
+  cat "$TMP_ROOT/live-manuscript-audit.txt" >&2
+  exit 1
+fi
+if ! (
+  cd "$REPO_ROOT"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.certificate_audit
+) >"$TMP_ROOT/live-certificate-audit.txt" 2>&1; then
+  cat "$TMP_ROOT/live-certificate-audit.txt" >&2
   exit 1
 fi
 if ! (
@@ -78,7 +109,8 @@ fi
 for file in "${FILES[@]}"; do
   cp -p "$VALIDATION_ROOT/$file" "$TMP_ROOT/source/validation/$file"
 done
-python3 - "$TMP_ROOT/source" "$RELEASE/validation-source.zip" "${FILES[@]/#/validation/}" <<'PY'
+ZIP_MEMBERS=("${FILES[@]/#/validation/}" paper/main.tex paper/sharp_four.tex)
+python3 - "$TMP_ROOT/source" "$RELEASE/validation-source.zip" "${ZIP_MEMBERS[@]}" <<'PY'
 from pathlib import Path
 import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -96,14 +128,35 @@ with ZipFile(archive, "w", compression=ZIP_DEFLATED, compresslevel=9) as handle:
         handle.writestr(info, path.read_bytes())
 PY
 unzip -q "$RELEASE/validation-source.zip" -d "$TMP_ROOT/fresh"
-(
+if ! (
   cd "$TMP_ROOT/fresh"
-  PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v
-) >"$TMP_ROOT/fresh-tests.txt" 2>&1
-(
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest \
+    validation.test_validation validation.test_lp_certificates validation.test_manuscript_agreement -v
+) >"$TMP_ROOT/fresh-tests.txt" 2>&1; then
+  cat "$TMP_ROOT/fresh-tests.txt" >&2
+  exit 1
+fi
+if ! (
+  cd "$TMP_ROOT/fresh"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.manuscript_audit
+) >"$TMP_ROOT/fresh-manuscript-audit.txt" 2>&1; then
+  cat "$TMP_ROOT/fresh-manuscript-audit.txt" >&2
+  exit 1
+fi
+if ! (
+  cd "$TMP_ROOT/fresh"
+  PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.certificate_audit
+) >"$TMP_ROOT/fresh-certificate-audit.txt" 2>&1; then
+  cat "$TMP_ROOT/fresh-certificate-audit.txt" >&2
+  exit 1
+fi
+if ! (
   cd "$TMP_ROOT/fresh"
   PYTHONDONTWRITEBYTECODE=1 python3 -B -m validation.bll_coefficient_audit
-) >"$TMP_ROOT/fresh-bll-audit.txt" 2>&1
+) >"$TMP_ROOT/fresh-bll-audit.txt" 2>&1; then
+  cat "$TMP_ROOT/fresh-bll-audit.txt" >&2
+  exit 1
+fi
 
 python3 - "$TMP_ROOT/live-tests.txt" "$TMP_ROOT/live-normalized.txt" <<'PY'
 import re
@@ -136,20 +189,24 @@ normalized = re.sub(r"Ran ([0-9]+) tests? in [0-9.]+s", r"Ran \1 tests", source)
 Path(sys.argv[2]).write_text(normalized, encoding="utf-8")
 PY
 cmp "$TMP_ROOT/live-normalized.txt" "$TMP_ROOT/fresh-normalized.txt"
+cmp "$TMP_ROOT/live-manuscript-audit.txt" "$TMP_ROOT/fresh-manuscript-audit.txt"
+cmp "$TMP_ROOT/live-certificate-audit.txt" "$TMP_ROOT/fresh-certificate-audit.txt"
 cmp "$TMP_ROOT/live-bll-audit.txt" "$TMP_ROOT/fresh-bll-audit.txt"
 {
   echo 'Validation command:'
-  echo 'PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation -v'
+  echo 'PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest validation.test_validation validation.test_lp_certificates validation.test_manuscript_agreement -v'
   echo
   cat "$TMP_ROOT/fresh-normalized.txt"
 } >"$RELEASE/TEST_RESULTS.txt"
+cp "$TMP_ROOT/fresh-manuscript-audit.txt" "$RELEASE/MANUSCRIPT_AGREEMENT_AUDIT.txt"
+cp "$TMP_ROOT/fresh-certificate-audit.txt" "$RELEASE/CERTIFICATE_AUDIT.txt"
 cp "$TMP_ROOT/fresh-bll-audit.txt" "$RELEASE/BLL_COEFFICIENT_AUDIT.txt"
 cp "$VALIDATION_ROOT/PAPER_ARTIFACT.sha256" "$RELEASE/PAPER_ARTIFACT.sha256"
 (
   cd "$RELEASE"
   unzip -t validation-source.zip >/dev/null
-  sha256sum validation-source.zip TEST_RESULTS.txt BLL_COEFFICIENT_AUDIT.txt \
-    PAPER_ARTIFACT.sha256 >CHECKSUMS.sha256
+  sha256sum validation-source.zip TEST_RESULTS.txt CERTIFICATE_AUDIT.txt \
+    BLL_COEFFICIENT_AUDIT.txt MANUSCRIPT_AGREEMENT_AUDIT.txt PAPER_ARTIFACT.sha256 >CHECKSUMS.sha256
   sha256sum -c CHECKSUMS.sha256 >/dev/null
 )
 tests=$(python3 -c 'import re,sys; text=open(sys.argv[1],encoding="utf-8").read(); print(re.search(r"Ran ([0-9]+) tests",text).group(1))' "$RELEASE/TEST_RESULTS.txt")

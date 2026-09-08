@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "lower_defect_word_mask_checks": 2112,
+  "cubic_endpoint_sign_checks": 24,
+  "scope": "finite exact identities supporting, not replacing, the all-size argument"
+}
